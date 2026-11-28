@@ -1,0 +1,659 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Bi from "../../components/sign/Bi.astro";
+import LangSwitch from "../../components/LangSwitch.astro";
+import { Image } from "astro:assets";
+import logo from "../../assets/laizy/wordmark.png";
+import shotClassic from "../../assets/laizy/classic.png";
+import shotBoss from "../../assets/laizy/boss.png";
+import shotDragon from "../../assets/laizy/towersDragon.png";
+import shotKnight from "../../assets/laizy/towersKnight.png";
+import shotRhythm from "../../assets/laizy/rhythm.png";
+import shotMenu from "../../assets/laizy/menu.png";
+import shotModes from "../../assets/laizy/modes.png";
+import "../../styles/laizy.css";
+
+const skins = [
+  { f: "laizy", n: "Laizy", r: "comun", en: "The original, sleepy", es: "El original, con sueño" },
+  { f: "mika", n: "Mika", r: "rara", en: "Cat girl", es: "Chica gata" },
+  { f: "kage", n: "Kage", r: "rara", en: "Shadow ninja", es: "Ninja de las sombras" },
+  { f: "kitsune", n: "Kitsune", r: "rara", en: "Fox spirit", es: "Espíritu zorro" },
+  { f: "lumi", n: "Lumi", r: "rara", en: "Magical girl", es: "Chica mágica" },
+  { f: "yuki", n: "Yuki", r: "epica", en: "Ice princess", es: "Princesa de hielo" },
+  { f: "glitch", n: "Glitch", r: "epica", en: "Cyberpunk hacker", es: "Hacker cyberpunk" },
+  { f: "akuma", n: "Akuma", r: "epica", en: "Fire oni", es: "Oni de fuego" },
+  { f: "capitan-cubo", n: "Capitán Cubo", r: "epica", en: "Superhero", es: "Superhéroe" },
+  { f: "doctor-cubico", n: "Doctor Cúbico", r: "epica", en: "Supervillain", es: "Supervillano" },
+  { f: "unidad-07", n: "Unidad-07", r: "epica", en: "Combat robot", es: "Robot de combate" },
+  { f: "conde-noct", n: "Conde Noct", r: "epica", en: "Vampire", es: "Vampiro" },
+  { f: "ronin", n: "Ronin", r: "epica", en: "Wandering samurai", es: "Samurái errante" },
+  { f: "seraphine", n: "Seraphine", r: "legendaria", en: "Guardian angel", es: "Ángel guardián" },
+  { f: "abismo", n: "Abismo", r: "legendaria", en: "Demon", es: "Demonio" },
+  { f: "shinigami", n: "Shinigami", r: "legendaria", en: "God of death", es: "Dios de la muerte" },
+  { f: "rey-dorado", n: "Rey Dorado", r: "mitica", en: "The ultimate reward", es: "La recompensa máxima" },
+];
+---
+
+<Layout
+  title="Laizy — Dodge everything · A game by YSC"
+  description="Laizy is a grid-dodging game by YSC: lasers, saws and bombs you read on the floor, boss fights, a castle to climb, levels built from your own music and online parties of up to 4."
+  image="/laizy/og.png"
+  imageWidth={1600}
+  imageHeight={900}
+  imageAlt="Laizy — a game by YSC"
+>
+  <div class="lz">
+    <header class="lz-head" id="lz-head">
+      <div class="lz-wrap lz-head-in">
+        <a href="#top" class="lz-brand" aria-label="Laizy">
+          <Image src={logo} alt="Laizy" width={240} height={80} quality={90} />
+        </a>
+        <nav class="lz-nav">
+          <a class="lz-nav-link" href="#modos"><Bi en="Modes" es="Modos" /></a>
+          <a class="lz-nav-link" href="#rhythm">Rhythm</a>
+          <a class="lz-nav-link" href="#party"><Bi en="Online" es="Online" /></a>
+          <a class="lz-nav-link" href="#skins">Skins</a>
+          <LangSwitch enId="lz-lang-en" esId="lz-lang-es" />
+        </nav>
+      </div>
+    </header>
+
+    <section class="lz-hero" id="top">
+      <div class="lz-sun" aria-hidden="true"></div>
+      <div class="lz-cloud" style="top:14%;width:160px;animation-duration:70s;animation-delay:-10s" aria-hidden="true"></div>
+      <div class="lz-cloud" style="top:28%;width:110px;animation-duration:54s;animation-delay:-34s;opacity:.8" aria-hidden="true"></div>
+      <div class="lz-cloud" style="top:8%;width:200px;animation-duration:90s;animation-delay:-60s" aria-hidden="true"></div>
+      <div class="lz-cloud" style="top:40%;width:130px;animation-duration:64s;animation-delay:-4s;opacity:.7" aria-hidden="true"></div>
+      <div class="lz-hills" aria-hidden="true">
+        <svg viewBox="0 0 1440 300" preserveAspectRatio="none">
+          <path d="M0 150 C 240 60 420 200 720 120 C 1000 50 1200 170 1440 100 L1440 300 L0 300 Z" fill="#8fd27f" />
+          <path d="M0 210 C 300 140 520 250 820 190 C 1100 140 1260 220 1440 180 L1440 300 L0 300 Z" fill="#6fc36a" />
+          <path d="M0 260 C 260 230 600 290 900 250 C 1150 220 1300 260 1440 245 L1440 300 L0 300 Z" fill="#4f9e5c" />
+        </svg>
+      </div>
+
+      <div class="lz-wrap lz-hero-in">
+        <div class="lz-hero-copy">
+          <Image src={logo} alt="Laizy" class="lz-logo" width={1040} height={347} quality={90} loading="eager" />
+          <h1 class="lz-h1">
+            <span class="lz-split"><Bi en="Dodge everything." es="Esquivá todo." /></span>
+            <span class="lz-split hl"><Bi en="Graze everything." es="Rozá todo." /></span>
+            <span class="lz-split"><Bi en="Hang in there." es="Aguantá lo que puedas." /></span>
+          </h1>
+          <p class="lz-lead">
+            <Bi
+              en="A grid-dodging game where every attack is written on the floor before it lands. Three modes, bosses, a castle to climb, levels built from your own music, and online parties of up to four."
+              es="Un juego de esquivar en una grilla donde cada ataque se avisa en el piso antes de pegar. Tres modos, jefes, un castillo para subir, niveles hechos con tu propia música y partidas online de hasta cuatro."
+            />
+          </p>
+          <div class="lz-cta">
+            <a class="lz-btn" href="#demo">▶ <Bi en="Try it here" es="Probalo acá" /></a>
+            <span class="lz-soon"><i></i><Bi en="Coming soon to Windows" es="Muy pronto en Windows" /></span>
+          </div>
+        </div>
+
+        <div class="lz-demo" id="demo" data-rv>
+          <div class="lz-demo-top">
+            <span class="lz-demo-title"><Bi en="Dodge it yourself" es="Esquivalo vos" /></span>
+            <span class="lz-demo-stats">
+              <span class="lz-chip"><Bi en="Dodged" es="Esquivados" /> <b id="lz-score">0</b></span>
+              <span class="lz-chip"><Bi en="Best" es="Récord" /> <b id="lz-best">0</b></span>
+            </span>
+          </div>
+          <canvas id="lz-game" tabindex="0" aria-label="Mini Laizy demo"></canvas>
+          <p class="lz-demo-hint">
+            <span><span class="lz-kbd">W</span> <span class="lz-kbd">A</span> <span class="lz-kbd">S</span> <span class="lz-kbd">D</span> <Bi en="or arrows" es="o flechas" /></span>
+            <span><Bi en="On touch: tap a cell next to you" es="En el celu: tocá una casilla al lado tuyo" /></span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="lz-marquee" aria-hidden="true">
+      <div class="lz-marquee-track" id="lz-marquee">
+        <span><Bi en="DODGE" es="ESQUIVÁ" /></span><span><Bi en="GRAZE" es="ROZÁ" /></span><span><Bi en="3 MODES" es="3 MODOS" /></span><span><Bi en="BOSSES" es="JEFES" /></span><span><Bi en="ONLINE PARTY" es="PARTY ONLINE" /></span><span><Bi en="YOUR MUSIC" es="TU MÚSICA" /></span><span><Bi en="17 SKINS" es="17 SKINS" /></span><span><Bi en="LIGHT TRAILS" es="ESTELAS DE LUZ" /></span>
+        <span><Bi en="DODGE" es="ESQUIVÁ" /></span><span><Bi en="GRAZE" es="ROZÁ" /></span><span><Bi en="3 MODES" es="3 MODOS" /></span><span><Bi en="BOSSES" es="JEFES" /></span><span><Bi en="ONLINE PARTY" es="PARTY ONLINE" /></span><span><Bi en="YOUR MUSIC" es="TU MÚSICA" /></span><span><Bi en="17 SKINS" es="17 SKINS" /></span><span><Bi en="LIGHT TRAILS" es="ESTELAS DE LUZ" /></span>
+      </div>
+    </div>
+
+    <section class="lz-sec lz-zones">
+      <div class="lz-wrap">
+        <div class="lz-head-block lz-center" data-rv>
+          <span class="lz-eyebrow"><Bi en="How to read danger" es="Cómo se lee el peligro" /></span>
+          <h2 class="lz-h2"><Bi en="You see it" es="Lo ves" /> <em><Bi en="before it hits." es="antes de que pegue." /></em></h2>
+          <p class="lz-p"><Bi en="No text, no arrows. The floor tells you everything with four states, and every attack in the game speaks the same language." es="Sin textos ni flechas. El piso te dice todo con cuatro estados, y todos los ataques del juego hablan el mismo idioma." /></p>
+        </div>
+        <div class="lz-zone-grid">
+          <div class="lz-zone" data-rv><div class="lz-tile warn"></div><b><Bi en="Warning" es="Aviso" /></b><p><Bi en="Something is about to activate here." es="Acá se va a activar algo." /></p></div>
+          <div class="lz-zone" data-rv><div class="lz-tile charge"></div><b><Bi en="Charge" es="Carga" /></b><p><Bi en="It fills up like a fuse, from where it comes." es="Se llena como una mecha, desde donde viene." /></p></div>
+          <div class="lz-zone" data-rv><div class="lz-tile hit"></div><b><Bi en="Impact" es="Impacto" /></b><p><Bi en="It hits now. Be anywhere else." es="Pega ahora. Estate en cualquier otro lado." /></p></div>
+          <div class="lz-zone" data-rv><div class="lz-tile safe"></div><b><Bi en="Safe" es="Segura" /></b><p><Bi en="Free area. Your way out." es="Área libre. Tu salida." /></p></div>
+        </div>
+        <div class="lz-progress" data-rv>
+          <div class="step"><div class="lz-cycle"></div><span><Bi en="Warning → Charge → Impact" es="Aviso → Carga → Impacto" /></span><small><Bi en="every attack, every time" es="todos los ataques, siempre" /></small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lz-sec lz-modes" id="modos">
+      <div class="lz-wrap">
+        <div class="lz-head-block" data-rv>
+          <span class="lz-eyebrow"><Bi en="Three ways to play" es="Tres formas de jugar" /></span>
+          <h2 class="lz-h2"><Bi en="Pick your" es="Elegí tu" /> <em><Bi en="chaos." es="caos." /></em></h2>
+        </div>
+        <div class="lz-tabs" role="tablist" data-rv>
+          <button class="lz-tab" role="tab" id="tab-classic" aria-controls="panel-classic" aria-selected="true" style="--tc:#ffd23f"><Bi en="Classic" es="Clásico" /></button>
+          <button class="lz-tab" role="tab" id="tab-towers" aria-controls="panel-towers" aria-selected="false" style="--tc:#7fb6ff">Towers</button>
+          <button class="lz-tab" role="tab" id="tab-rhythm" aria-controls="panel-rhythm" aria-selected="false" style="--tc:#ff3d9a">Rhythm</button>
+        </div>
+
+        <div class="lz-panel is-in" role="tabpanel" id="panel-classic" aria-labelledby="tab-classic" style="--tc:#ffd23f">
+          <div class="lz-shot" data-tilt style="--sc1:#3a2f6a;--sc2:#15141f;--sb:#ffd23f">
+            <span class="lz-shot-badge"><Bi en="Zone 4 · Neon" es="Zona 4 · Neón" /></span>
+            <Image src={shotClassic} alt="Laizy classic mode" width={1600} height={900} quality={82} />
+          </div>
+          <div class="lz-panel-copy">
+            <h3><Bi en="Classic" es="Clásico" /></h3>
+            <p class="lz-p"><Bi en="Zone by zone, from the Meadow to the Void. Lasers, saws and bombs keep coming faster, and graze combos multiply your score. At the end of every zone, a boss is waiting." es="Zona por zona, de la Pradera al Vacío. Láseres, sierras y bombas cada vez más rápido, y los roces multiplican tu puntaje. Al final de cada zona te espera un jefe." /></p>
+            <div class="lz-tags"><span class="lz-tag"><Bi en="6 zones" es="6 zonas" /></span><span class="lz-tag"><Bi en="5 bosses" es="5 jefes" /></span><span class="lz-tag"><Bi en="Graze combos" es="Combos de roce" /></span><span class="lz-tag">Power-ups</span></div>
+          </div>
+        </div>
+
+        <div class="lz-panel" role="tabpanel" id="panel-towers" aria-labelledby="tab-towers" style="--tc:#7fb6ff" hidden>
+          <div class="lz-shot" data-tilt style="--sc1:#3a1e2a;--sc2:#140a10;--sb:#7fb6ff">
+            <span class="lz-shot-badge"><Bi en="Floor 25 · Golden Knight" es="Piso 25 · Caballero Dorado" /></span>
+            <Image src={shotKnight} alt="Laizy towers mode" width={1600} height={900} quality={82} />
+          </div>
+          <div class="lz-panel-copy">
+            <h3>Towers</h3>
+            <p class="lz-p"><Bi en="Climb a castle floor by floor. Grab the weapons on the ground and take them down. Every 5 floors a knight, every 10 a dragon, each stage with new colors and chained attacks. From floor 20, bosses seal themselves and you break the seal by stepping on runes in order." es="Subí un castillo piso por piso. Agarrá las armas del suelo y bajalos. Cada 5 pisos un caballero, cada 10 un dragón, cada etapa con colores nuevos y ataques encadenados. Desde el piso 20, los jefes se sellan y rompés el sello pisando runas en orden." /></p>
+            <div class="lz-tags"><span class="lz-tag"><Bi en="9 enemies" es="9 enemigos" /></span><span class="lz-tag"><Bi en="Elites with traits" es="Élites con rasgos" /></span><span class="lz-tag"><Bi en="Bosses by stage" es="Jefes por etapa" /></span><span class="lz-tag"><Bi en="Seal puzzles" es="Sellos" /></span></div>
+          </div>
+        </div>
+
+        <div class="lz-panel" role="tabpanel" id="panel-rhythm" aria-labelledby="tab-rhythm" style="--tc:#ff3d9a" hidden>
+          <div class="lz-shot" data-tilt style="--sc1:#3a1060;--sc2:#0d0820;--sb:#ff3d9a">
+            <span class="lz-shot-badge">Hardcore</span>
+            <Image src={shotRhythm} alt="Laizy rhythm mode" width={1600} height={900} quality={82} />
+          </div>
+          <div class="lz-panel-copy">
+            <h3>Rhythm</h3>
+            <p class="lz-p"><Bi en="Pick any song on your computer and the whole level is built from its spectrum. Every kick, snare and hi-hat becomes an attack, right on the beat, and the lights dance with it." es="Elegí cualquier canción de tu compu y el nivel entero se arma con su espectro. Cada bombo, redoblante y platillo es un ataque, justo en el golpe, y las luces bailan con la música." /></p>
+            <div class="lz-tags"><span class="lz-tag"><Bi en="3 difficulties" es="3 dificultades" /></span><span class="lz-tag"><Bi en="15+ patterns" es="15+ patrones" /></span><span class="lz-tag"><Bi en="Your song never leaves your PC" es="Tu canción no sale de tu compu" /></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lz-sec lz-bosses">
+      <div class="lz-wrap">
+        <div class="lz-head-block" data-rv>
+          <span class="lz-eyebrow"><Bi en="Bosses" es="Jefes" /></span>
+          <h2 class="lz-h2"><Bi en="Big," es="Grandes," /> <em><Bi en="loud" es="ruidosos" /></em> <Bi en="and fair." es="y justos." /></h2>
+          <p class="lz-p"><Bi en="They chain attacks, change with every stage and always leave you a way out. You just have to read it in time." es="Encadenan ataques, cambian en cada etapa y siempre te dejan una salida. Solo tenés que leerla a tiempo." /></p>
+        </div>
+        <div class="lz-boss-row">
+          <article class="lz-boss" data-rv style="--bc:#ffd23f">
+            <div class="lz-shot" style="--sc1:#2f6a3a;--sc2:#14301a"><Image src={shotBoss} alt="Sunflower King boss" width={1600} height={900} quality={80} /></div>
+            <h4><Bi en="Sunflower King" es="Rey Girasol" /></h4>
+            <p><Bi en="Guardian of the Meadow. A sweeping beam that charges just ahead of where it turns." es="Guardián de la Pradera. Un rayo que barre y carga justo delante de donde gira." /></p>
+          </article>
+          <article class="lz-boss" data-rv style="--bc:#46ff8e">
+            <div class="lz-shot" style="--sc1:#3a1a12;--sc2:#120606"><Image src={shotDragon} alt="Emerald Dragon seal" width={1600} height={900} quality={80} /></div>
+            <h4><Bi en="Emerald Dragon" es="Dragón Esmeralda" /></h4>
+            <p><Bi en="Sealed behind a barrier: step on the runes 1 → 2 → 3 to stun it and hit it twice as hard." es="Sellado detrás de una barrera: pisá las runas 1 → 2 → 3 para aturdirlo y pegarle el doble." /></p>
+          </article>
+          <article class="lz-boss" data-rv style="--bc:#ffd23f">
+            <div class="lz-shot" style="--sc1:#4a1e3a;--sc2:#160810"><Image src={shotKnight} alt="Golden Knight" width={1600} height={900} quality={80} /></div>
+            <h4><Bi en="Golden Knight" es="Caballero Dorado" /></h4>
+            <p><Bi en="Drives his sword into the ground and rings of light burst out of him, one after another." es="Clava la espada y salen anillos de luz de él, uno tras otro." /></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="lz-sec lz-rhythm" id="rhythm">
+      <div class="lz-eq" id="lz-eq" aria-hidden="true"></div>
+      <div class="lz-wrap lz-rhythm-grid">
+        <div data-rv>
+          <span class="lz-eyebrow" style="color:#ff3d9a;background:rgba(255,61,154,.12);box-shadow:inset 0 0 0 1.5px rgba(255,61,154,.4)">Rhythm</span>
+          <h2 class="lz-h2"><Bi en="Your music" es="Tu música" /> <em style="color:#4ee6ff"><Bi en="is the level." es="es el nivel." /></em></h2>
+          <p class="lz-p"><Bi en="Drop in a song and Laizy listens: the lows, the mids and the highs each become a different kind of attack. When the drop hits, every light in the room changes." es="Soltá una canción y Laizy la escucha: los graves, los medios y los agudos se vuelven ataques distintos. Cuando entra el drop, cambian todas las luces." /></p>
+          <ul class="lz-list">
+            <li style="--lc:#ff3d9a"><Bi en="Built-up tension before every drop, then a flash and a shockwave" es="Crescendo antes de cada drop, después un destello y una onda expansiva" /></li>
+            <li style="--lc:#4ee6ff"><Bi en="Frames that close in, checkerboards you jump to the beat, sweeping columns with a gap" es="Marcos que se cierran, dameros que saltás al ritmo, columnas que barren con un hueco" /></li>
+            <li style="--lc:#ffd23f"><Bi en="The song is read on your computer. It is never uploaded or saved." es="La canción se lee en tu compu. Nunca se sube ni se guarda." /></li>
+          </ul>
+        </div>
+        <div class="lz-shot" data-tilt data-rv style="--sc1:#3a1060;--sc2:#0d0820;--sb:#4ee6ff">
+          <span class="lz-shot-badge">128 BPM</span>
+          <Image src={shotRhythm} alt="Laizy rhythm light show" width={1600} height={900} quality={82} />
+        </div>
+      </div>
+    </section>
+
+    <section class="lz-sec lz-party" id="party">
+      <div class="lz-wrap lz-party-grid">
+        <div class="lz-team" data-rv>
+          <div class="lz-member" style="--i:0;--mc:#ffd23f;--sc:#ffd23f">
+            <div class="lz-member-top"><img src="/laizy/skins/akuma.svg" alt="" width="52" height="52" loading="lazy" /><div><b>Fran</b><small><Bi en="YOU" es="VOS" /></small></div></div>
+            <div class="lz-pw"><span style="--pc:#6dff9e"><Bi en="Shield ×2" es="Escudo ×2" /></span><span style="--pc:#4ee6ff"><Bi en="Speed 11s" es="Veloc. 11s" /></span></div>
+          </div>
+          <div class="lz-member" style="--i:1">
+            <div class="lz-member-top"><img src="/laizy/skins/kitsune.svg" alt="" width="52" height="52" loading="lazy" /><div><b>Diego</b><small><Bi en="STANDING" es="EN PIE" /></small></div></div>
+            <div class="lz-pw"><span style="--pc:#ff7ad9"><Bi en="Decoy 6s" es="Señuelo 6s" /></span></div>
+          </div>
+          <div class="lz-member dead" style="--i:2;--mc:rgba(255,90,110,.75);--sc:#ff8a96">
+            <span class="lz-heart" aria-hidden="true">💚</span>
+            <div class="lz-member-top"><img src="/laizy/skins/glitch.svg" alt="" width="52" height="52" loading="lazy" /><div><b>Mono Juega</b><small><Bi en="DOWN · REVIVES 1ST" es="CAÍDO · REVIVE 1º" /></small></div></div>
+          </div>
+          <div class="lz-member" style="--i:3">
+            <div class="lz-member-top"><img src="/laizy/skins/seraphine.svg" alt="" width="52" height="52" loading="lazy" /><div><b>Mati</b><small><Bi en="STANDING" es="EN PIE" /></small></div></div>
+            <div class="lz-pw"><span style="--pc:#c8f4ff"><Bi en="Ghost 4s" es="Fantasma 4s" /></span></div>
+          </div>
+        </div>
+        <div data-rv>
+          <span class="lz-eyebrow" style="color:#7fb6ff;background:rgba(127,182,255,.12);box-shadow:inset 0 0 0 1.5px rgba(127,182,255,.4)"><Bi en="Online party" es="Party online" /></span>
+          <h2 class="lz-h2"><Bi en="Up to" es="Hasta" /> <em style="color:#7fb6ff"><Bi en="four friends." es="cuatro amigos." /></em></h2>
+          <p class="lz-p"><Bi en="Create a party, share a six-letter code and play Towers or Rhythm together, in real time. Everyone sees each other's skins, powers and shields." es="Creá una party, pasá un código de seis letras y jueguen Towers o Rhythm juntos, en tiempo real. Todos ven las skins, los poderes y los escudos de los demás." /></p>
+          <ul class="lz-list">
+            <li style="--lc:#6dff9e"><Bi en="In Rhythm, a heart revives whoever went down first, in order" es="En Rhythm, un corazón revive al primero que cayó, en orden" /></li>
+            <li style="--lc:#ffd23f"><Bi en="Hold TAB: time alive, damage, enemies and ACEs for everyone" es="Mantené TAB: tiempo vivo, daño, enemigos y ACE de todos" /></li>
+            <li style="--lc:#7fb6ff"><Bi en="An ACE is clearing a floor as the last one standing" es="Un ACE es pasar un piso siendo el último en pie" /></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="lz-sec lz-skins" id="skins">
+      <div class="lz-wrap">
+        <div class="lz-head-block" data-rv>
+          <span class="lz-eyebrow">Skins</span>
+          <h2 class="lz-h2"><Bi en="Seventeen ways" es="Diecisiete formas" /> <em><Bi en="to be sleepy." es="de tener sueño." /></em></h2>
+          <p class="lz-p"><Bi en="Earn them by reaching new zones or buy them with the coins you win. Tap one to try it on." es="Se ganan llegando a zonas nuevas o se compran con las monedas que ganás. Tocá una para probártela." /></p>
+          <p class="lz-p lz-creators"><b>Creators</b> · <Bi en="There is also a Creators collection: skins inspired by content creators, sold in the shop for 3000 coins each." es="Además existe la colección Creators: skins inspiradas en creadores de contenido, que se compran en la tienda a 3000 monedas cada una." /></p>
+        </div>
+        <div class="lz-skin-stage">
+          <div class="lz-skin-big" id="lz-skin-big" data-rv style="--rc:#ffd23f">
+            <img id="lz-skin-img" src="/laizy/skins/laizy.svg" alt="Laizy" width="240" height="240" />
+            <div class="lz-skin-name"><b id="lz-skin-name">Laizy</b><span id="lz-skin-rar"></span></div>
+          </div>
+          <div class="lz-skin-grid" id="lz-skin-grid" data-rv data-skins={JSON.stringify(skins)}></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lz-sec lz-trails">
+      <div class="lz-wrap">
+        <div class="lz-head-block lz-center" data-rv>
+          <span class="lz-eyebrow"><Bi en="Trails" es="Estelas" /></span>
+          <h2 class="lz-h2"><Bi en="Leave a" es="Dejá un" /> <em><Bi en="streak of light." es="rastro de luz." /></em></h2>
+          <p class="lz-p"><Bi en="Fifteen trails to buy, each with its own ribbon, aura and landing. Try a few right here." es="Quince estelas para comprar, cada una con su cinta, su aura y su aterrizaje. Probá algunas acá." /></p>
+        </div>
+        <div class="lz-trail-box" id="lz-trail" data-rv>
+          <canvas id="lz-trail-cv"></canvas>
+          <div class="lz-trail-hint"><Bi en="Move your mouse (or your finger) here" es="Mové el mouse (o el dedo) acá" /></div>
+          <div class="lz-trail-pick" id="lz-trail-pick">
+            <button type="button" data-t="comet" aria-pressed="true" style="--tc:#ffb347"><i></i><Bi en="Comet" es="Cometa" /></button>
+            <button type="button" data-t="rainbow" aria-pressed="false" style="--tc:#ff7ad9"><i></i><Bi en="Rainbow" es="Arcoíris" /></button>
+            <button type="button" data-t="storm" aria-pressed="false" style="--tc:#4ee6ff"><i></i><Bi en="Storm" es="Tormenta" /></button>
+            <button type="button" data-t="galaxy" aria-pressed="false" style="--tc:#a36bff"><i></i><Bi en="Galaxy" es="Galaxia" /></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lz-sec lz-final">
+      <div class="lz-wrap" data-rv>
+        <Image src={logo} alt="Laizy" class="lz-logo" width={920} height={307} quality={90} />
+        <h2 class="lz-h2"><Bi en="Ready to" es="¿Listo para" /> <em><Bi en="not get hit?" es="que no te peguen?" /></em></h2>
+        <p class="lz-p" style="margin:0 auto"><Bi en="Laizy is coming soon to Windows. Until then, keep practicing up there." es="Laizy llega muy pronto a Windows. Mientras tanto, seguí practicando ahí arriba." /></p>
+        <div class="lz-cta">
+          <a class="lz-btn" href="#demo">▶ <Bi en="Play the demo" es="Jugar la demo" /></a>
+          <span class="lz-soon"><i></i><Bi en="Coming soon to Windows" es="Muy pronto en Windows" /></span>
+        </div>
+        <p class="lz-credit"><Bi en="A game designed and developed by" es="Un juego diseñado y desarrollado por" /> <b>YSC</b> · Francisco Espindola</p>
+      </div>
+    </section>
+
+    <footer class="lz-foot">
+      <div class="lz-wrap lz-foot-in">
+        <span>© {new Date().getFullYear()} <b>Laizy</b> · <Bi en="Developed by YSC" es="Desarrollado por YSC" /></span>
+        <span>Francisco Espindola · Buenos Aires</span>
+      </div>
+    </footer>
+  </div>
+</Layout>
+
+<script>
+  const root = document.documentElement;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function setLang(lang) {
+    root.dataset.lang = lang;
+    root.lang = lang;
+    try { localStorage.setItem("ysc-lang", lang); } catch {}
+  }
+  document.getElementById("lz-lang-en")?.addEventListener("click", () => setLang("en"));
+  document.getElementById("lz-lang-es")?.addEventListener("click", () => setLang("es"));
+
+  const head = document.getElementById("lz-head");
+  const onScroll = () => head?.classList.toggle("is-solid", scrollY > 40);
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  document.querySelectorAll(".lz-split").forEach((block, b) => {
+    block.querySelectorAll("[data-en], [data-es]").forEach((span) => {
+      const words = (span.textContent || "").split(" ");
+      span.textContent = "";
+      let k = b * 14;
+      words.forEach((word, wi) => {
+        if (wi) span.appendChild(document.createTextNode(" "));
+        const w = document.createElement("span");
+        w.className = "w";
+        for (const c of word) {
+          const s = document.createElement("span");
+          s.className = "ch";
+          s.textContent = c;
+          s.style.setProperty("--i", String(k++));
+          w.appendChild(s);
+        }
+        span.appendChild(w);
+      });
+    });
+  });
+  setTimeout(() => document.querySelector(".lz-split.hl")?.classList.add("is-alive"), 1800);
+
+  const rvs = document.querySelectorAll("[data-rv]");
+  if (reduce) rvs.forEach((el) => el.classList.add("is-in"));
+  else {
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("is-in");
+      io.unobserve(e.target);
+    }), { rootMargin: "0px 0px -10% 0px" });
+    rvs.forEach((el) => {
+      const sibs = Array.from(el.parentElement?.children || []).filter((x) => x.hasAttribute("data-rv"));
+      el.style.setProperty("--d", Math.min(sibs.indexOf(el), 4) * 90 + "ms");
+      io.observe(el);
+    });
+  }
+
+  document.querySelectorAll("[data-tilt]").forEach((el) => {
+    if (reduce || matchMedia("(hover: none)").matches) return;
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      el.style.setProperty("--ry", (x - 0.5) * 10 + "deg");
+      el.style.setProperty("--rx", (0.5 - y) * 8 + "deg");
+      el.style.setProperty("--mx", x * 100 + "%");
+      el.style.setProperty("--my", y * 100 + "%");
+    });
+    el.addEventListener("pointerleave", () => { el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); });
+  });
+
+  const tabs = Array.from(document.querySelectorAll(".lz-tab"));
+  function selectTab(tab) {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      const p = document.getElementById(t.getAttribute("aria-controls"));
+      if (!p) return;
+      p.hidden = !on;
+      p.classList.remove("is-in");
+      if (on) { void p.offsetWidth; p.classList.add("is-in"); }
+    });
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => selectTab(t));
+    t.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+      n.focus(); selectTab(n);
+    });
+  });
+
+  const eq = document.getElementById("lz-eq");
+  if (eq) {
+    const cols = ["#ff3d9a", "#c48bff", "#4ee6ff", "#ffd23f"];
+    for (let i = 0; i < 48; i++) {
+      const b = document.createElement("i");
+      b.style.setProperty("--i", String(i));
+      b.style.setProperty("--h", 30 + Math.round(Math.abs(Math.sin(i * 1.7)) * 65) + "%");
+      b.style.setProperty("--c", cols[Math.floor(i / 12) % cols.length]);
+      eq.appendChild(b);
+    }
+  }
+
+  const RAR = {
+    comun: ["#c9c4d6", "Common", "Común"], rara: ["#4ea8ff", "Rare", "Rara"], epica: ["#c48bff", "Epic", "Épica"],
+    legendaria: ["#ffb347", "Legendary", "Legendaria"], mitica: ["#ffd23f", "Mythic", "Mítica"],
+  };
+  const grid = document.getElementById("lz-skin-grid");
+  const big = document.getElementById("lz-skin-big");
+  const bigImg = document.getElementById("lz-skin-img");
+  if (grid && big && bigImg) {
+    const skins = JSON.parse(grid.dataset.skins || "[]");
+    const show = (s, btn) => {
+      const [col, en, es] = RAR[s.r] || RAR.comun;
+      big.style.setProperty("--rc", col);
+      bigImg.src = `/laizy/skins/${s.f}.svg`;
+      bigImg.alt = s.n;
+      document.getElementById("lz-skin-name").textContent = s.n;
+      document.getElementById("lz-skin-rar").innerHTML = `<span data-en>${en} · ${s.en}</span><span data-es>${es} · ${s.es}</span>`;
+      grid.querySelectorAll(".lz-skin").forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+      big.classList.remove("pop"); void big.offsetWidth; big.classList.add("pop");
+    };
+    skins.forEach((s, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "lz-skin";
+      b.style.setProperty("--rc", (RAR[s.r] || RAR.comun)[0]);
+      b.setAttribute("aria-label", s.n);
+      b.innerHTML = `<img src="/laizy/skins/${s.f}.svg" alt="" width="60" height="60" loading="lazy" />`;
+      b.addEventListener("click", () => show(s, b));
+      grid.appendChild(b);
+      if (i === 0) show(s, b);
+    });
+  }
+
+  const cv = document.getElementById("lz-game");
+  if (cv) {
+    const ctx = cv.getContext("2d");
+    const COLS = 8, ROWS = 5;
+    let W = 0, H = 0, cell = 0, dpr = 1;
+    const P = { c: 3, r: 2, x: 3, y: 2, hit: 0 };
+    let hz = [], spawn = 1, score = 0, best = 0, shake = 0, last = performance.now(), flash = 0, sparks = [];
+    try { best = Number(localStorage.getItem("laizy-demo-best")) || 0; } catch {}
+    const elScore = document.getElementById("lz-score"), elBest = document.getElementById("lz-best");
+    if (elBest) elBest.textContent = String(best);
+    const resize = () => {
+      dpr = Math.min(2, devicePixelRatio || 1);
+      const r = cv.getBoundingClientRect();
+      W = r.width; H = r.height; cell = W / COLS;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    };
+    resize();
+    new ResizeObserver(resize).observe(cv);
+    const move = (dx, dy) => {
+      const c = Math.max(0, Math.min(COLS - 1, P.c + dx)), r = Math.max(0, Math.min(ROWS - 1, P.r + dy));
+      P.c = c; P.r = r;
+    };
+    cv.addEventListener("keydown", (e) => {
+      const k = e.key.toLowerCase();
+      const d = { arrowup: [0, -1], w: [0, -1], arrowdown: [0, 1], s: [0, 1], arrowleft: [-1, 0], a: [-1, 0], arrowright: [1, 0], d: [1, 0] }[k];
+      if (!d) return;
+      e.preventDefault(); move(d[0], d[1]);
+    });
+    cv.addEventListener("pointerdown", (e) => {
+      cv.focus({ preventScroll: true });
+      const r = cv.getBoundingClientRect();
+      const c = Math.floor((e.clientX - r.left) / cell), rr = Math.floor((e.clientY - r.top) / cell);
+      const dx = c - P.c, dy = rr - P.r;
+      if (dx === 0 && dy === 0) return;
+      if (Math.abs(dx) >= Math.abs(dy)) move(Math.sign(dx), 0); else move(0, Math.sign(dy));
+    });
+    const newHazard = () => {
+      const t = Math.random(), warn = Math.max(0.55, 0.95 - score * 0.01);
+      if (t < 0.6) {
+        const horiz = Math.random() < 0.5, lane = Math.random() < 0.55 ? (horiz ? P.r : P.c) : Math.floor(Math.random() * (horiz ? ROWS : COLS));
+        const cells = [];
+        for (let i = 0; i < (horiz ? COLS : ROWS); i++) cells.push(horiz ? [i, lane] : [lane, i]);
+        hz.push({ kind: "laser", horiz, lane, cells, t: 0, warn, life: 0.28 });
+      } else {
+        const c0 = Math.max(0, Math.min(COLS - 2, P.c - Math.floor(Math.random() * 2))), r0 = Math.max(0, Math.min(ROWS - 2, P.r - Math.floor(Math.random() * 2)));
+        hz.push({ kind: "bomb", cells: [[c0, r0], [c0 + 1, r0], [c0, r0 + 1], [c0 + 1, r0 + 1]], c0, r0, t: 0, warn: warn + 0.1, life: 0.25 });
+      }
+    };
+    const rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); };
+    const loop = (now) => {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      spawn -= dt;
+      if (spawn <= 0) { newHazard(); spawn = Math.max(0.45, 1.15 - score * 0.012) * (0.75 + Math.random() * 0.5); }
+      P.x += (P.c - P.x) * Math.min(1, dt * 18); P.y += (P.r - P.y) * Math.min(1, dt * 18);
+      if (P.hit > 0) P.hit -= dt;
+      shake *= Math.exp(-dt * 10); flash *= Math.exp(-dt * 6);
+      for (const h of hz) {
+        h.t += dt;
+        if (!h.boom && h.t >= h.warn) {
+          h.boom = true; shake = 7;
+          for (const [c, r] of h.cells) for (let k = 0; k < 3; k++) sparks.push({ x: (c + 0.5) * cell, y: (r + 0.5) * cell, vx: (Math.random() - 0.5) * 300, vy: (Math.random() - 0.5) * 300, l: 0.5, col: h.kind === "laser" ? "#ff3d9a" : "#ff9a3c" });
+          if (h.cells.some(([c, r]) => c === P.c && r === P.r) && P.hit <= 0) {
+            P.hit = 0.9; flash = 1; score = 0; hz = []; break;
+          }
+        }
+        if (h.t > h.warn + h.life && !h.done) {
+          h.done = true; score++;
+          if (score > best) { best = score; try { localStorage.setItem("laizy-demo-best", String(best)); } catch {} }
+        }
+      }
+      hz = hz.filter((h) => !h.done);
+      sparks = sparks.filter((s) => (s.l -= dt) > 0);
+      for (const s of sparks) { s.x += s.vx * dt; s.y += s.vy * dt; s.vx *= 0.92; s.vy *= 0.92; }
+      if (elScore) elScore.textContent = String(score);
+      if (elBest) elBest.textContent = String(best);
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      ctx.save();
+      if (shake > 0.3) ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
+      for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+        ctx.fillStyle = (r + c) % 2 ? "#232136" : "#29273f";
+        rr(c * cell + 3, r * cell + 3, cell - 6, cell - 6, 10); ctx.fill();
+      }
+      const T = now / 1000;
+      for (const h of hz) {
+        const k = h.t / h.warn;
+        for (const [c, r] of h.cells) {
+          const x = c * cell + 5, y = r * cell + 5, s = cell - 10;
+          if (h.t < h.warn * 0.5) {
+            ctx.fillStyle = "rgba(14,12,26,.35)"; rr(x, y, s, s, 9); ctx.fill();
+            ctx.setLineDash([7, 5]); ctx.lineDashOffset = -T * 26; ctx.strokeStyle = "#ffd23f"; ctx.lineWidth = 2; rr(x, y, s, s, 9); ctx.stroke(); ctx.setLineDash([]);
+          } else if (h.t < h.warn) {
+            const lv = s * Math.min(1, (k - 0.5) * 2);
+            ctx.save(); rr(x, y, s, s, 9); ctx.clip();
+            ctx.fillStyle = "rgba(58,30,8,.5)"; ctx.fillRect(x, y, s, s);
+            ctx.fillStyle = "rgba(255,154,60,.45)"; ctx.fillRect(x, y + s - lv, s, lv);
+            ctx.strokeStyle = "rgba(255,154,60,.6)"; ctx.lineWidth = 3;
+            const off = (T * 34) % 14;
+            ctx.beginPath(); for (let i = -s; i < s * 2; i += 14) { ctx.moveTo(x + i + off, y + s); ctx.lineTo(x + i + off + s, y); } ctx.stroke();
+            ctx.restore();
+            ctx.strokeStyle = "#ffd23f"; ctx.lineWidth = 2.4; rr(x, y, s, s, 9); ctx.stroke();
+          } else {
+            const a = 1 - (h.t - h.warn) / h.life;
+            ctx.fillStyle = `rgba(255,75,92,${0.75 * a})`; rr(x, y, s, s, 9); ctx.fill();
+            ctx.strokeStyle = `rgba(255,190,190,${a})`; ctx.lineWidth = 2.4; rr(x, y, s, s, 9); ctx.stroke();
+          }
+        }
+        if (h.kind === "laser" && h.t >= h.warn) {
+          const a = 1 - (h.t - h.warn) / h.life;
+          ctx.save(); ctx.globalCompositeOperation = "lighter";
+          const th = cell * 0.32 * a;
+          ctx.fillStyle = `rgba(255,61,154,${0.5 * a})`;
+          if (h.horiz) ctx.fillRect(0, (h.lane + 0.5) * cell - th, W, th * 2); else ctx.fillRect((h.lane + 0.5) * cell - th, 0, th * 2, H);
+          ctx.fillStyle = `rgba(255,255,255,${0.85 * a})`;
+          if (h.horiz) ctx.fillRect(0, (h.lane + 0.5) * cell - th * 0.3, W, th * 0.6); else ctx.fillRect((h.lane + 0.5) * cell - th * 0.3, 0, th * 0.6, H);
+          ctx.restore();
+        }
+        if (h.kind === "bomb" && h.t < h.warn) {
+          const cx = (h.c0 + 1) * cell, cy = (h.r0 + 1) * cell, R = cell * (0.12 + 0.12 * k);
+          const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 2.4);
+          g.addColorStop(0, "rgba(255,255,255,.9)"); g.addColorStop(0.35, "rgba(255,154,60,.7)"); g.addColorStop(1, "rgba(255,154,60,0)");
+          ctx.fillStyle = g; ctx.fillRect(cx - R * 2.4, cy - R * 2.4, R * 4.8, R * 4.8);
+        }
+      }
+      ctx.save(); ctx.globalCompositeOperation = "lighter";
+      for (const s of sparks) { ctx.fillStyle = s.col; ctx.globalAlpha = s.l * 2; ctx.fillRect(s.x, s.y, 3, 3); }
+      ctx.restore();
+      const px = (P.x + 0.5) * cell, py = (P.y + 0.5) * cell, ps = cell * 0.56;
+      const bob = Math.sin(T * 4) * 2;
+      ctx.fillStyle = "rgba(0,0,0,.3)"; ctx.beginPath(); ctx.ellipse(px, py + ps * 0.55, ps * 0.42, ps * 0.12, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = P.hit > 0 && Math.floor(P.hit * 12) % 2 ? 0.35 : 1;
+      ctx.fillStyle = "#f5efe4"; ctx.strokeStyle = "#1b1a2e"; ctx.lineWidth = 3;
+      rr(px - ps / 2, py - ps / 2 + bob, ps, ps, ps * 0.26); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#1b1a2e";
+      const ey = py - ps * 0.05 + bob;
+      if (P.hit > 0) { ctx.font = `800 ${ps * 0.3}px 'Bricolage Grotesque'`; ctx.textAlign = "center"; ctx.fillText("x x", px, ey + ps * 0.08); }
+      else { ctx.fillRect(px - ps * 0.26, ey - ps * 0.02, ps * 0.18, ps * 0.07); ctx.fillRect(px + ps * 0.08, ey - ps * 0.02, ps * 0.18, ps * 0.07); }
+      ctx.fillStyle = "rgba(255,122,154,.55)";
+      ctx.beginPath(); ctx.ellipse(px - ps * 0.28, ey + ps * 0.14, ps * 0.08, ps * 0.05, 0, 0, Math.PI * 2); ctx.ellipse(px + ps * 0.28, ey + ps * 0.14, ps * 0.08, ps * 0.05, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.restore();
+      if (flash > 0.02) { ctx.fillStyle = `rgba(255,75,92,${flash * 0.35})`; ctx.fillRect(0, 0, W, H); }
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+
+  const box = document.getElementById("lz-trail");
+  const tcv = document.getElementById("lz-trail-cv");
+  if (box && tcv) {
+    const g = tcv.getContext("2d");
+    let tw = 0, th = 0, tdpr = 1, style = "comet", pts = [], parts = [];
+    const fit = () => { tdpr = Math.min(2, devicePixelRatio || 1); const r = box.getBoundingClientRect(); tw = r.width; th = r.height; tcv.width = Math.round(tw * tdpr); tcv.height = Math.round(th * tdpr); };
+    fit(); new ResizeObserver(fit).observe(box);
+    const pick = document.getElementById("lz-trail-pick");
+    pick?.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+      style = b.dataset.t || "comet";
+      pick.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    }));
+    const add = (x, y) => {
+      const t = performance.now() / 1000;
+      pts.push({ x, y, t, s: Math.random() });
+      box.classList.add("is-used");
+      const cols = { comet: ["#ffe08a", "#ffffff", "#ff9a3c"], rainbow: [`hsl(${(t * 240) % 360},95%,65%)`, "#ffffff"], storm: ["#4ee6ff", "#ffe14a", "#ffffff"], galaxy: ["#ffffff", "#ffe3a0", "#b8d8ff", "#ff5ac8"] }[style];
+      for (let i = 0; i < 2; i++) parts.push({ x, y, vx: (Math.random() - 0.5) * 120, vy: (Math.random() - 0.5) * 120 - 40, l: 0.8, c: cols[Math.floor(Math.random() * cols.length)], star: style !== "storm" });
+    };
+    box.addEventListener("pointermove", (e) => { const r = box.getBoundingClientRect(); add(e.clientX - r.left, e.clientY - r.top); });
+    let auto = 0;
+    const draw = (now) => {
+      const t = now / 1000;
+      if (!box.classList.contains("is-used")) { auto += 0.016; add(tw / 2 + Math.cos(auto * 1.4) * tw * 0.32, th * 0.45 + Math.sin(auto * 2.8) * th * 0.22); box.classList.remove("is-used"); }
+      pts = pts.filter((p) => t - p.t < 0.7).slice(-90);
+      parts = parts.filter((p) => (p.l -= 0.016) > 0);
+      g.setTransform(tdpr, 0, 0, tdpr, 0, 0);
+      g.clearRect(0, 0, tw, th);
+      g.save(); g.globalCompositeOperation = "lighter"; g.lineCap = "round"; g.lineJoin = "round";
+      for (let i = 1; i < pts.length; i++) {
+        const a = pts[i - 1], b = pts[i], k = 1 - (t - b.t) / 0.7;
+        if (k <= 0) continue;
+        const nx = -(b.y - a.y), ny = b.x - a.x, nl = Math.hypot(nx, ny) || 1;
+        const seg = (x0, y0, x1, y1, col, w) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); };
+        if (style === "comet") { seg(a.x, a.y, b.x, b.y, `rgba(255,154,60,${0.25 * k})`, 34 * k); seg(a.x, a.y, b.x, b.y, `rgba(255,224,138,${0.7 * k})`, 14 * k); seg(a.x, a.y, b.x, b.y, `rgba(255,255,255,${0.9 * k})`, 4 * k); }
+        else if (style === "rainbow") { const hue = (i * 9 - t * 240) % 360; seg(a.x, a.y, b.x, b.y, `hsla(${hue},95%,62%,${0.35 * k})`, 30 * k); seg(a.x, a.y, b.x, b.y, `hsla(${hue},95%,70%,${0.9 * k})`, 10 * k); }
+        else if (style === "storm") { const j0 = Math.sin(a.s * 97 + t * 40) * 12, j1 = Math.sin(b.s * 97 + t * 40) * 12; const ax = a.x + nx / nl * j0, ay = a.y + ny / nl * j0, bx = b.x + nx / nl * j1, by = b.y + ny / nl * j1; seg(ax, ay, bx, by, `rgba(78,230,255,${0.4 * k})`, 18 * k); seg(ax, ay, bx, by, `rgba(255,225,74,${k})`, 3); }
+        else { const o = Math.sin(i * 0.3 + t * 4) * 10; seg(a.x, a.y, b.x, b.y, `rgba(138,90,224,${0.25 * k})`, 36 * k); seg(a.x + nx / nl * o, a.y + ny / nl * o, b.x + nx / nl * o, b.y + ny / nl * o, `rgba(255,90,200,${0.9 * k})`, 2.5); seg(a.x - nx / nl * o, a.y - ny / nl * o, b.x - nx / nl * o, b.y - ny / nl * o, `rgba(184,216,255,${0.9 * k})`, 2.5); }
+      }
+      for (const p of parts) {
+        p.x += p.vx * 0.016; p.y += p.vy * 0.016; p.vy += 60 * 0.016;
+        g.globalAlpha = Math.min(1, p.l * 1.6); g.fillStyle = p.c;
+        if (p.star) { const s = 5 * p.l + 1; g.beginPath(); g.moveTo(p.x, p.y - s); g.lineTo(p.x + s * 0.35, p.y); g.lineTo(p.x, p.y + s); g.lineTo(p.x - s * 0.35, p.y); g.closePath(); g.fill(); }
+        else g.fillRect(p.x, p.y, 3, 3);
+      }
+      g.restore();
+      requestAnimationFrame(draw);
+    };
+    requestAnimationFrame(draw);
+  }
+</script>

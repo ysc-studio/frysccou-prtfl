@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -70 120 130" width="240" height="260"><path d="M-44,-14 L-50,24 L-34,16 Z M44,-14 L50,24 L34,16 Z" fill="#7a1a1f" stroke="#1c1726" stroke-width="3.5" stroke-linejoin="round"/>
+  <defs>
+    <linearGradient id="bd" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5e3cd"/><stop offset="0.5" stop-color="#f3dcc0"/><stop offset="1" stop-color="#ccb9a1"/>
+    </linearGradient>
+    <clipPath id="bc"><rect x="-40" y="-38" width="80" height="78" rx="17"/></clipPath>
+  </defs>
+  <rect x="-40" y="-38" width="80" height="78" rx="17" fill="url(#bd)"/>
+  <g clip-path="url(#bc)"><rect x="-44" y="26" width="88" height="20" fill="#000" opacity="0.13"/></g>
+  <rect x="-40" y="-38" width="80" height="78" rx="17" fill="none" stroke="#1c1726" stroke-width="5"/>
+  <path d="M-29,-29 q9,-5 21,-4" stroke="#fff" stroke-opacity="0.55" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M-6,2 L-28,-4 Q-29,12 -17,13 Q-5,11 -6,2 Z" fill="#fff" stroke="#1c1726" stroke-width="2.6" stroke-linejoin="round"/>
+      <circle cx="-16" cy="6" r="5.2" fill="#3a2416"/>
+      <circle cx="-16" cy="6.5" r="2.6" fill="#1c1726"/>
+      <circle cx="-14.4" cy="4" r="1.6" fill="#fff"/>
+      <path d="M-4,-2 L-30,-11" stroke="#1c1726" stroke-width="5" stroke-linecap="round"/><path d="M6,2 L28,-4 Q29,12 17,13 Q5,11 6,2 Z" fill="#fff" stroke="#1c1726" stroke-width="2.6" stroke-linejoin="round"/>
+      <circle cx="16" cy="6" r="5.2" fill="#3a2416"/>
+      <circle cx="16" cy="6.5" r="2.6" fill="#1c1726"/>
+      <circle cx="14.4" cy="4" r="1.6" fill="#fff"/>
+      <path d="M4,-2 L30,-11" stroke="#1c1726" stroke-width="5" stroke-linecap="round"/><path d="M-6,23 L6,23" stroke="#1c1726" stroke-width="3.2" stroke-linecap="round"/><defs><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2a8"/><stop offset="0.5" stop-color="#ffcf2e"/><stop offset="1" stop-color="#d48a08"/></linearGradient></defs>
+      <path d="M-46,-10 C-48,-48 48,-48 46,-10 C30,-18 -30,-18 -46,-10 Z" fill="#8e1f24" stroke="#1c1726" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M-44,-14 C-28,-22 28,-22 44,-14" stroke="#2a0a0a" stroke-width="3" fill="none"/>
+      <path d="M-20,-40 q12,-6 26,-2" stroke="#fff" stroke-opacity="0.3" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M0,-38 C-18,-40 -32,-50 -36,-64 C-24,-56 -12,-52 0,-52 C12,-52 24,-56 36,-64 C32,-50 18,-40 0,-38 Z" fill="url(#gold)" stroke="#1c1726" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="0" cy="-36" r="5" fill="url(#gold)" stroke="#1c1726" stroke-width="2.5"/></svg>
