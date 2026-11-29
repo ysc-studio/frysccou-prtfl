@@ -274,3 +274,13 @@
 .lz-dl-btn { width: 100%; justify-content: center; }
 .lz-dl-note { margin: 14px 0 0; font-size: 13px; line-height: 1.5; color: var(--mute); }
 .lz a.lz-btn, .lz a.lz-btn:hover { color: var(--navy); }
+
+.lz-btn-hero { padding: 20px 34px 20px 28px; gap: 14px; border-radius: 20px; overflow: hidden; animation: lz-hero-glow 2.4s ease-in-out infinite; }
+.lz-btn-hero svg { width: 30px; height: 30px; }
+.lz-btn-hero .lz-btn-txt { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.1; text-align: left; }
+.lz-btn-hero .lz-btn-txt b { font: 800 24px 'Bricolage Grotesque', sans-serif; letter-spacing: -.02em; }
+.lz-btn-hero .lz-btn-txt small { font: 700 13px 'Bricolage Grotesque', sans-serif; opacity: .75; letter-spacing: .02em; }
+.lz-btn-hero::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent); transform: skewX(-20deg); animation: lz-hero-shine 3.2s ease-in-out infinite; pointer-events: none; }
+@keyframes lz-hero-glow { 50% { box-shadow: inset 0 0 0 3px var(--navy), 0 6px 0 var(--navy), 0 16px 30px rgba(27, 26, 46, .28), 0 0 0 8px rgba(255, 210, 63, .35); } }
+@keyframes lz-hero-shine { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+@media (prefers-reduced-motion: reduce) { .lz-btn-hero, .lz-btn-hero::after { animation: none; } }
