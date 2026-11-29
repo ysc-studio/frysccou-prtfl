@@ -1,11 +1,19 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import LangSwitch from "../components/LangSwitch.astro";
+import ShotCarousel from "../components/ShotCarousel.astro";
 import { Image } from "astro:assets";
 
 import profile from "../assets/profile.jpg";
 
 import laizy from "../assets/laizy/titan-hydra.png";
+import laizyHome from "../assets/laizy/home.png";
+import laizyModes from "../assets/laizy/mode-select.png";
+import laizySkins from "../assets/laizy/skins.png";
+import laizyChallenges from "../assets/laizy/challenges.png";
+import laizyWeekly from "../assets/laizy/challenge-weekly.png";
+import laizyDaily from "../assets/laizy/challenge-daily.png";
+import laizyRhythm from "../assets/laizy/rhythm.png";
 import tiklivetts from "../assets/projects/tiklivetts.png";
 import tokenit from "../assets/projects/tokenit.png";
 import tokenitApp from "../assets/projects/app-tokenit.png";
@@ -35,6 +43,17 @@ const PROJECTS = [
   {
     num: "01", title: "Laizy", stackShort: "Electron · Canvas · Workers", badge: true,
     img: laizy, alt: "Laizy — Towers mode, final boss fight",
+    shots: [
+      { img: laizyHome, alt: "Laizy — home screen" },
+      { img: laizyModes, alt: "Laizy — game mode select" },
+      { img: laizyDaily, alt: "Laizy — daily challenge boss fight" },
+      { img: laizyChallenges, alt: "Laizy — daily and weekly challenges" },
+      { img: laizyWeekly, alt: "Laizy — weekly challenge boss fight" },
+      { img: laizySkins, alt: "Laizy — skins collection" },
+      { img: laizy, alt: "Laizy — Towers mode, final boss fight" },
+      { img: laizyRhythm, alt: "Laizy — Rhythm mode" },
+    ],
+    landing: "/laizy",
     catEn: "Video Game · Windows, Linux & Web", catEs: "Videojuego · Windows, Linux y Web",
     descEn: "An arcade dodge game I designed and built solo: four game modes, 50-floor towers with titan bosses, rhythm levels generated from any song, daily challenges, online co-op parties and world leaderboards. Plays on desktop and in the browser, touch controls included.",
     descEs: "Un juego arcade de esquivar que diseñé y desarrollé solo: cuatro modos de juego, torres de 50 pisos con jefes titanes, niveles de ritmo generados a partir de cualquier canción, desafíos diarios, parties cooperativas online y rankings mundiales. Se juega en escritorio y en el navegador, con controles táctiles.",
@@ -223,6 +242,8 @@ const EMAIL_URL_ES = "mailto:franespindola71@gmail.com?subject=Hablemos%20sobre%
                     <button type="button" data-zb-dot="1" aria-label="Video" style="all:unset;cursor:pointer;font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:#8b8f87;padding:2px 6px;border-radius:999px;background:transparent;transition:all .3s">video</button>
                   </div>
                 </div>
+              ) : p.shots ? (
+                <ShotCarousel shots={p.shots} width={960} interval={2600} />
               ) : (
                 <div style="position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line)">
                   <Image src={p.img} alt={p.alt} width={960} height={600} style="width:100%;height:100%;object-fit:cover;display:block" />
@@ -243,7 +264,12 @@ const EMAIL_URL_ES = "mailto:franespindola71@gmail.com?subject=Hablemos%20sobre%
               )}
               <code style="font-family:'Martian Mono',monospace;font-size:12px;line-height:1.8;color:var(--mute)"><span style="color:var(--acc2)">stack</span> = [{p.stack.map((s, si) => <>{si > 0 && ", "}<span style="color:var(--acc)">"{s}"</span></>)}]</code>
               {p.caseStudy && (
-                <a href={p.caseStudy} class="hover-bright" style="align-self:flex-start;display:inline-flex;align-items:center;gap:10px;margin-top:4px;padding:13px 20px;border-radius:10px;background:var(--acc);color:var(--on-acc);text-decoration:none;font-family:'Martian Mono',monospace;font-size:12px;font-weight:500;text-transform:uppercase"><span data-en="">Read case study</span><span data-es="">Ver case study</span> →</a>
+                <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px">
+                  <a href={p.caseStudy} class="hover-bright" style="display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:10px;background:var(--acc);color:var(--on-acc);text-decoration:none;font-family:'Martian Mono',monospace;font-size:12px;font-weight:500;text-transform:uppercase"><span data-en="">Read case study</span><span data-es="">Ver case study</span> →</a>
+                  {p.landing && (
+                    <a href={p.landing} class="hover-acc-border" style="display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);text-decoration:none;font-family:'Martian Mono',monospace;font-size:12px;font-weight:500;text-transform:uppercase"><span data-en="">Game landing</span><span data-es="">Landing del juego</span> ↗</a>
+                  )}
+                </div>
               )}
             </article>
           ))}

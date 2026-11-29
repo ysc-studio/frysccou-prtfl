@@ -1,7 +1,14 @@
 ---
 import CaseStudy from "../../components/CaseStudy.astro";
 import heroImage from "../../assets/laizy/titan-hydra.png";
-import shotMenu from "../../assets/laizy/menu.png";
+import shotHome from "../../assets/laizy/home.png";
+import shotModes from "../../assets/laizy/mode-select.png";
+import shotSkins from "../../assets/laizy/skins.png";
+import shotChallenges from "../../assets/laizy/challenges.png";
+import shotWeekly from "../../assets/laizy/challenge-weekly.png";
+import shotDaily from "../../assets/laizy/challenge-daily.png";
+import shotAstrarca from "../../assets/laizy/titan-astrarca.png";
+import shotChest from "../../assets/laizy/towers-chest.png";
 import shotClassic from "../../assets/laizy/classic.png";
 import shotRhythm from "../../assets/laizy/rhythm.png";
 import shotClasses from "../../assets/laizy/towers-classes.png";
@@ -17,16 +24,27 @@ const overview = [
   { labelEn: "Languages", labelEs: "Idiomas", valueEn: "English · Spanish", valueEs: "Inglés · Español" },
   { labelEn: "Status", labelEs: "Estado", valueEn: "Live · v1.3", valueEs: "Publicado · v1.3" },
   { labelEn: "Download", labelEs: "Descarga", valueEn: "fryscco.itch.io/laizy", href: "https://fryscco.itch.io/laizy" },
-  { labelEn: "Landing", labelEs: "Landing", valueEn: "ysc.com.ar/laizy", href: "/laizy" },
+  { labelEn: "Landing", labelEs: "Landing", valueEn: "ysc.com.ar/laizy", href: "https://ysc.com.ar/laizy" },
+];
+
+const heroShots = [
+  { img: shotHome, alt: "Laizy — home screen", capEn: "Home: one big button, everything else one click away.", capEs: "Inicio: un botón grande y todo lo demás a un clic." },
+  { img: shotModes, alt: "Laizy — game mode select", capEn: "Four modes, same grid, same controls.", capEs: "Cuatro modos, la misma grilla y los mismos controles." },
+  { img: shotChallenges, alt: "Laizy — daily and weekly challenges", capEn: "Challenges: a new boss every day and a tougher one every week.", capEs: "Desafíos: un jefe nuevo cada día y uno más duro cada semana." },
+  { img: shotDaily, alt: "Laizy — Solaris, the daily challenge boss", capEn: "Solaris, the Phoenix — daily challenge.", capEs: "Solaris, el Fénix — desafío diario." },
+  { img: shotWeekly, alt: "Laizy — ERR0R, the weekly challenge boss", capEn: "ERR0R, the Monolith — weekly challenge with rule modifiers.", capEs: "ERR0R, el Monolito — desafío semanal con modificadores." },
+  { img: shotSkins, alt: "Laizy — skins collection", capEn: "Skins earned by reaching each zone, plus a shop paid with in-game coins.", capEs: "Skins que se ganan llegando a cada zona, y una tienda con monedas del juego." },
+  { img: heroImage, alt: "Laizy — the three-headed hydra", capEn: "Towers finale: the three-headed hydra on floor 50.", capEs: "Final de Towers: la hidra de tres cabezas en el piso 50." },
 ];
 
 const gallery = [
-  { img: shotMenu, alt: "Laizy — main menu", capEn: "Main menu: one big button, everything else one click away.", capEs: "Menú principal: un botón grande y todo lo demás a un clic." },
   { img: shotClassic, alt: "Laizy — Classic mode", capEn: "Classic: survive zone after zone, graze attacks to build combo.", capEs: "Clásico: sobreviví zona tras zona y rozá los ataques para sumar combo." },
   { img: shotRhythm, alt: "Laizy — Rhythm mode", capEn: "Rhythm: attacks generated from the structure of any song.", capEs: "Ritmo: ataques generados a partir de la estructura de cualquier canción." },
   { img: shotClasses, alt: "Laizy — Towers class select", capEn: "Towers: pick a class — Tank, Support or Damage.", capEs: "Towers: elegí una clase — Tanque, Soporte o Daño." },
   { img: shotFrost, alt: "Laizy — Frost Colossus titan", capEn: "Titans take the whole top edge of the board.", capEs: "Los titanes ocupan todo el borde superior del tablero." },
   { img: shotShrine, alt: "Laizy — Towers shrine", capEn: "Shrines: a breather with golden chests between floors.", capEs: "Santuarios: un respiro con cofres dorados entre pisos." },
+  { img: shotAstrarca, alt: "Laizy — Astrarca titan", capEn: "Astrarca, the observatory titan.", capEs: "Astrarca, el titán del observatorio." },
+  { img: shotChest, alt: "Laizy — Towers chest upgrades", capEn: "Chest upgrades shape your build floor by floor.", capEs: "Las mejoras de los cofres arman tu build piso a piso." },
 ];
 
 const sections = [
@@ -101,6 +119,7 @@ const sections = [
   heroImage={heroImage}
   heroAlt="Laizy — Towers mode, final boss fight against the three-headed hydra"
   overview={overview}
+  heroShots={heroShots}
   gallery={gallery}
   sections={sections}
   websiteUrl="https://fryscco.itch.io/laizy"
@@ -109,4 +128,5 @@ const sections = [
   repoUrl="https://laizy.laizy-api.workers.dev"
   repoLabel="Play in the browser"
   repoLabelEs="Jugar en el navegador"
+  links={[{ href: "https://ysc.com.ar/laizy", en: "Game landing", es: "Landing del juego" }]}
 />

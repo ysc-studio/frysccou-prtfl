@@ -1,0 +1,97 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Shot {
+  img: ImageMetadata;
+  alt: string;
+  capEn?: string;
+  capEs?: string;
+}
+
+interface Props {
+  shots: Shot[];
+  ratio?: string;
+  interval?: number;
+  width?: number;
+  captions?: boolean;
+}
+
+const { shots, ratio = "16/10", interval = 3200, width = 1000, captions = false } = Astro.props as Props;
+const height = Math.round(width * 9 / 16);
+---
+
+<div data-shots data-interval={interval} style="display:flex;flex-direction:column;gap:12px">
+  <div data-shots-stage style={`position:relative;aspect-ratio:${ratio};border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);touch-action:pan-y;user-select:none`}>
+    {shots.map((s, i) => (
+      <div data-shot={i} style={`position:absolute;inset:0;transition:opacity .6s ease,transform 1.1s cubic-bezier(.2,.7,.2,1);opacity:${i === 0 ? 1 : 0};transform:${i === 0 ? "scale(1)" : "scale(1.03)"};pointer-events:none`}>
+        <Image src={s.img} alt={s.alt} width={width} height={height} loading={i === 0 ? "eager" : "lazy"} draggable="false" style="width:100%;height:100%;object-fit:cover;display:block" />
+      </div>
+    ))}
+    <span data-shots-badge style="position:absolute;top:10px;right:10px;padding:4px 8px;border-radius:5px;background:var(--bg);font-family:'Martian Mono',monospace;font-size:10px;color:var(--fg);pointer-events:none">1/{shots.length}</span>
+    <button type="button" data-shots-prev aria-label="Previous" class="shots-arrow" style="all:unset;cursor:pointer;position:absolute;left:10px;top:50%;transform:translateY(-50%);width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:color-mix(in oklab,var(--bg) 82%,transparent);border:1px solid var(--line);color:var(--fg);font-family:'Martian Mono',monospace;font-size:13px;backdrop-filter:blur(4px)">←</button>
+    <button type="button" data-shots-next aria-label="Next" class="shots-arrow" style="all:unset;cursor:pointer;position:absolute;right:10px;top:50%;transform:translateY(-50%);width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:color-mix(in oklab,var(--bg) 82%,transparent);border:1px solid var(--line);color:var(--fg);font-family:'Martian Mono',monospace;font-size:13px;backdrop-filter:blur(4px)">→</button>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:18px">
+    {captions ? (
+      <div style="position:relative;flex:1;min-width:0;display:grid;font-family:'Martian Mono',monospace;font-size:11px;line-height:1.6;color:var(--mute)">
+        {shots.map((s, i) => (
+          <span data-shot-cap={i} style={`grid-area:1/1;transition:opacity .4s ease;opacity:${i === 0 ? 1 : 0}`}><span style="color:var(--acc)">//</span> <span data-en="">{s.capEn}</span><span data-es="">{s.capEs}</span></span>
+        ))}
+      </div>
+    ) : <span></span>}
+    <div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;flex:none;max-width:60%">
+      {shots.map((_, i) => (
+        <button type="button" data-shot-dot={i} aria-label={`Slide ${i + 1}`} style={`all:unset;cursor:pointer;width:${i === 0 ? "18px" : "5px"};height:5px;border-radius:3px;background:${i === 0 ? "var(--acc)" : "var(--line)"};transition:all .3s`}></button>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  .shots-arrow { opacity: 0; transition: opacity .25s ease; }
+  [data-shots-stage]:hover .shots-arrow, .shots-arrow:focus-visible { opacity: 1; }
+  @media (hover: none) { .shots-arrow { opacity: .9; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-shots]').forEach((root) => {
+    const stage = root.querySelector<HTMLElement>('[data-shots-stage]')!;
+    const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-shot]'));
+    const caps = Array.from(root.querySelectorAll<HTMLElement>('[data-shot-cap]'));
+    const dots = Array.from(root.querySelectorAll<HTMLElement>('[data-shot-dot]'));
+    const badge = root.querySelector('[data-shots-badge]');
+    const n = slides.length, every = Number(root.dataset.interval) || 3200;
+    let cur = 0, hover = false, last = performance.now();
+
+    function go(i: number) {
+      cur = (i + n) % n; last = performance.now();
+      slides.forEach((s, si) => { s.style.opacity = si === cur ? '1' : '0'; s.style.transform = si === cur ? 'scale(1)' : 'scale(1.03)'; });
+      caps.forEach((c, ci) => { c.style.opacity = ci === cur ? '1' : '0'; });
+      dots.forEach((d, di) => { d.style.width = di === cur ? '18px' : '5px'; d.style.background = di === cur ? 'var(--acc)' : 'var(--line)'; });
+      if (badge) badge.textContent = `${cur + 1}/${n}`;
+    }
+
+    root.querySelector('[data-shots-prev]')?.addEventListener('click', () => go(cur - 1));
+    root.querySelector('[data-shots-next]')?.addEventListener('click', () => go(cur + 1));
+    dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+    stage.addEventListener('mouseenter', () => { hover = true; });
+    stage.addEventListener('mouseleave', () => { hover = false; last = performance.now(); });
+
+    let sx = 0, sy = 0, down = false;
+    stage.addEventListener('pointerdown', (e) => { if ((e.target as HTMLElement).closest('button')) return; down = true; sx = e.clientX; sy = e.clientY; });
+    stage.addEventListener('pointerup', (e) => {
+      if (!down) return; down = false;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1));
+    });
+    stage.addEventListener('pointercancel', () => { down = false; });
+
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setInterval(() => {
+      const m = document.documentElement.dataset.motion;
+      if (m === 'off' || (!m && reduced) || hover || document.hidden) { last = performance.now(); return; }
+      if (performance.now() - last >= every) go(cur + 1);
+    }, 250);
+  });
+</script>
