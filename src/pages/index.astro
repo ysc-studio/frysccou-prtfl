@@ -5,6 +5,7 @@ import { Image } from "astro:assets";
 
 import profile from "../assets/profile.jpg";
 
+import laizy from "../assets/laizy/titan-hydra.png";
 import tiklivetts from "../assets/projects/tiklivetts.png";
 import tokenit from "../assets/projects/tokenit.png";
 import tokenitApp from "../assets/projects/app-tokenit.png";
@@ -32,7 +33,16 @@ import prisma3 from "../assets/projects/prisma/3.png";
 
 const PROJECTS = [
   {
-    num: "01", title: "TikLiveTTS", stackShort: "Electron · WebSocket", badge: true,
+    num: "01", title: "Laizy", stackShort: "Electron · Canvas · Workers", badge: true,
+    img: laizy, alt: "Laizy — Towers mode, final boss fight",
+    catEn: "Video Game · Windows, Linux & Web", catEs: "Videojuego · Windows, Linux y Web",
+    descEn: "An arcade dodge game I designed and built solo: four game modes, 50-floor towers with titan bosses, rhythm levels generated from any song, daily challenges, online co-op parties and world leaderboards. Plays on desktop and in the browser, touch controls included.",
+    descEs: "Un juego arcade de esquivar que diseñé y desarrollé solo: cuatro modos de juego, torres de 50 pisos con jefes titanes, niveles de ritmo generados a partir de cualquier canción, desafíos diarios, parties cooperativas online y rankings mundiales. Se juega en escritorio y en el navegador, con controles táctiles.",
+    stack: ["Electron", "Canvas 2D", "Cloudflare Workers", "D1"], url: "https://fryscco.itch.io/laizy", domain: "fryscco.itch.io/laizy",
+    caseStudy: "/work/laizy",
+  },
+  {
+    num: "02", title: "TikLiveTTS", stackShort: "Electron · WebSocket",
     img: tiklivetts, alt: "TikLiveTTS — app screenshot",
     catEn: "Desktop App · Live Streaming Tools", catEs: "App de Escritorio · Herramientas para Streaming",
     descEn: "Open-source Electron desktop app that reads TikTok Live, Twitch, YouTube and Kick chat aloud while streaming, with OBS-ready overlays, moderation tools and Polar-powered subscriptions.",
@@ -41,7 +51,7 @@ const PROJECTS = [
     caseStudy: "/work/tiklivetts",
   },
   {
-    num: "02", title: "Tokenit — Investor App", stackShort: "Meteor.js · Web3",
+    num: "03", title: "Tokenit — Investor App", stackShort: "Meteor.js · Web3",
     img: tokenitApp, alt: "Tokenit — investor app",
     catEn: "Investor App · Web3", catEs: "App de Inversores · Web3",
     descEn: "Investor dashboard for a Chilean blockchain real-estate platform — real-time monitoring, KYC, digital signing and AI risk scoring.",
@@ -50,7 +60,7 @@ const PROJECTS = [
     caseStudy: "/work/tokenit",
   },
   {
-    num: "03", title: "Tokenit — Landing Page", stackShort: "Gatsby · Python",
+    num: "04", title: "Tokenit — Landing Page", stackShort: "Gatsby · Python",
     img: tokenit, alt: "Tokenit — landing page",
     catEn: "Landing Page · Web3", catEs: "Landing Page · Web3",
     descEn: "Public marketplace connecting investors with tokenized real-estate opportunities backed by real assets.",
@@ -59,7 +69,7 @@ const PROJECTS = [
     caseStudy: "/work/tokenit",
   },
   {
-    num: "04", title: "ZatoBox", stackShort: "Next.js · Docker", archived: true,
+    num: "05", title: "ZatoBox", stackShort: "Next.js · Docker", archived: true,
     img: zatobox, alt: "ZatoBox — video still",
     catEn: "Open Source · POS", catEs: "Open Source · POS",
     descEn: "Open-source point-of-sale system with real-time inventory, order management and a Docker-based deployment pipeline.",
@@ -70,7 +80,7 @@ const PROJECTS = [
     caseStudy: "/work/zatobox",
   },
   {
-    num: "05", title: "ConSentido Cognitivo", stackShort: "Next.js · Firebase",
+    num: "06", title: "ConSentido Cognitivo", stackShort: "Next.js · Firebase",
     img: consentido, alt: "ConSentido Cognitivo — platform",
     catEn: "Psicopedagogía · Accessibility", catEs: "Psicopedagogía · Accesibilidad",
     descEn: "Accessible platform for a psychopedagogy practice, built to make cognitive-support resources easy to reach for families.",
@@ -81,10 +91,10 @@ const PROJECTS = [
 ];
 
 const MORE_WORK_FULL = [
-  { id: "elevate", title: "Elevate Gym", num: "06", img: elevate },
-  { id: "atlas", title: "Atlas", num: "07", img: atlas },
-  { id: "aurora", title: "Aurora AI", num: "08", img: aurora },
-  { id: "noma", title: "Noma Coffee", num: "09", img: coffee },
+  { id: "elevate", title: "Elevate Gym", num: "07", img: elevate },
+  { id: "atlas", title: "Atlas", num: "08", img: atlas },
+  { id: "aurora", title: "Aurora AI", num: "09", img: aurora },
+  { id: "noma", title: "Noma Coffee", num: "10", img: coffee },
 ];
 
 const MORE_WORK_CAROUSEL = [

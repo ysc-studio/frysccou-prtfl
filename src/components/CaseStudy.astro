@@ -20,6 +20,13 @@ interface OverviewRow {
   href?: string;
 }
 
+interface GalleryShot {
+  img: ImageMetadata;
+  alt: string;
+  capEn: string;
+  capEs: string;
+}
+
 interface Props {
   num: string;
   categoryEn: string;
@@ -38,14 +45,17 @@ interface Props {
   sections: Section[];
   websiteUrl?: string;
   websiteLabel?: string;
+  websiteLabelEs?: string;
   repoUrl?: string;
   repoLabel?: string;
+  repoLabelEs?: string;
+  gallery?: GalleryShot[];
 }
 
 const {
   num, categoryEn, categoryEs, title, taglineEn, taglineEs, introEn, introEs,
   domain, domainUrl, archived = false, heroImage, heroAlt, overview, sections,
-  websiteUrl, websiteLabel, repoUrl, repoLabel,
+  websiteUrl, websiteLabel, websiteLabelEs, repoUrl, repoLabel, repoLabelEs, gallery,
 } = Astro.props as Props;
 ---
 
@@ -126,6 +136,27 @@ const {
       </div>
     </section>
 
+    {gallery && gallery.length > 0 && (
+      <section style="padding-bottom:clamp(48px,7vw,72px)">
+        <div data-reveal="" style="display:flex;align-items:center;gap:14px;margin-bottom:18px;font-family:'Martian Mono',monospace;font-size:11px;text-transform:uppercase;color:var(--mute)">
+          <span style="color:var(--acc)">~/</span>
+          <span><span data-en="">Screens</span><span data-es="">Capturas</span></span>
+          <span style="flex:1;height:1px;background:var(--line)"></span>
+          <span>{gallery.length} png</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 18px">
+          {gallery.map((g) => (
+            <figure data-reveal="" style="margin:0;display:flex;flex-direction:column;gap:10px">
+              <div style="position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--card);border:1px solid var(--line)">
+                <Image src={g.img} alt={g.alt} width={640} height={360} style="width:100%;height:100%;object-fit:cover;display:block" />
+              </div>
+              <figcaption style="font-family:'Martian Mono',monospace;font-size:11px;line-height:1.6;color:var(--mute)"><span style="color:var(--acc)">//</span> <span data-en="">{g.capEn}</span><span data-es="">{g.capEs}</span></figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+
     {sections.map((s) => (
       <section style="padding-bottom:clamp(48px,7vw,72px)">
         <div data-reveal="" style="display:flex;align-items:center;gap:14px;margin-bottom:18px;font-family:'Martian Mono',monospace;font-size:11px;text-transform:uppercase;color:var(--mute)">
@@ -141,7 +172,7 @@ const {
           </div>
         )}
         {s.bullets && (
-          <ul data-reveal="" style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:1.5;max-width:72ch">
+          <ul data-reveal="" style={`margin:${s.paragraphs ? "20px 0 0" : "0"};padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:1.5;max-width:72ch`}>
             {s.bullets.map((b) => (
               <li style="display:flex;align-items:baseline;gap:10px"><span style="font-family:'Martian Mono',monospace;font-size:13px;color:var(--acc)">-</span><span><span data-en="">{b.en}</span><span data-es="">{b.es}</span></span></li>
             ))}
@@ -155,10 +186,10 @@ const {
         <h2 style="margin:0;font-size:clamp(28px,4vw,40px);line-height:1.05;font-weight:600;letter-spacing:-.03em"><span data-en="">Explore the project</span><span data-es="">Explorar el proyecto</span></h2>
         <div style="display:flex;flex-wrap:wrap;gap:10px">
           {websiteUrl && (
-            <a href={websiteUrl} target="_blank" class="hover-bright" style="display:inline-flex;align-items:center;gap:10px;padding:15px 22px;border-radius:10px;background:var(--acc);color:var(--on-acc);text-decoration:none;font-family:'Martian Mono',monospace;font-size:12px;font-weight:500;text-transform:uppercase"><span data-en="">{websiteLabel ?? "Official website"}</span><span data-es="">{websiteLabel ?? "Sitio oficial"}</span> ↗</a>
+            <a href={websiteUrl} target="_blank" class="hover-bright" style="display:inline-flex;align-items:center;gap:10px;padding:15px 22px;border-radius:10px;background:var(--acc);color:var(--on-acc);text-decoration:none;font-family:'Martian Mono',monospace;font-size:12px;font-weight:500;text-transform:uppercase"><span data-en="">{websiteLabel ?? "Official website"}</span><span data-es="">{websiteLabelEs ?? websiteLabel ?? "Sitio oficial"}</span> ↗</a>
           )}
           {repoUrl && (
-            <a href={repoUrl} target="_blank" style="display:inline-flex;align-items:center;gap:10px;padding:15px 22px;border-radius:10px;border:1px solid var(--line);background:var(--bg);text-decoration:none;font-family:'Martian Mono',monospace;font-size:12px;font-weight:500;text-transform:uppercase"><span data-en="">{repoLabel ?? "Source code"}</span><span data-es="">{repoLabel ?? "Código fuente"}</span> ↗</a>
+            <a href={repoUrl} target="_blank" style="display:inline-flex;align-items:center;gap:10px;padding:15px 22px;border-radius:10px;border:1px solid var(--line);background:var(--bg);text-decoration:none;font-family:'Martian Mono',monospace;font-size:12px;font-weight:500;text-transform:uppercase"><span data-en="">{repoLabel ?? "Source code"}</span><span data-es="">{repoLabelEs ?? repoLabel ?? "Código fuente"}</span> ↗</a>
           )}
           <a href="/#work" style="display:inline-flex;align-items:center;gap:10px;padding:15px 22px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--mute);text-decoration:none;font-family:'Martian Mono',monospace;font-size:12px;font-weight:500;text-transform:uppercase"><span data-en="">More work</span><span data-es="">Más proyectos</span> →</a>
         </div>

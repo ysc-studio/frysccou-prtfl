@@ -1,0 +1,112 @@
+---
+import CaseStudy from "../../components/CaseStudy.astro";
+import heroImage from "../../assets/laizy/titan-hydra.png";
+import shotMenu from "../../assets/laizy/menu.png";
+import shotClassic from "../../assets/laizy/classic.png";
+import shotRhythm from "../../assets/laizy/rhythm.png";
+import shotClasses from "../../assets/laizy/towers-classes.png";
+import shotFrost from "../../assets/laizy/titan-frost.png";
+import shotShrine from "../../assets/laizy/towers-shrine.png";
+
+const overview = [
+  { labelEn: "Project", labelEs: "Proyecto", valueEn: "Laizy" },
+  { labelEn: "Category", labelEs: "Categoría", valueEn: "Video Game", valueEs: "Videojuego" },
+  { labelEn: "Genre", labelEs: "Género", valueEn: "Arcade · Dodge · Rhythm", valueEs: "Arcade · Esquivar · Ritmo" },
+  { labelEn: "Role", labelEs: "Rol", valueEn: "Solo developer — design, code & art direction", valueEs: "Desarrollador solo — diseño, código y dirección de arte" },
+  { labelEn: "Platforms", labelEs: "Plataformas", valueEn: "Windows · Linux · Web (desktop & mobile)", valueEs: "Windows · Linux · Web (escritorio y móvil)" },
+  { labelEn: "Languages", labelEs: "Idiomas", valueEn: "English · Spanish", valueEs: "Inglés · Español" },
+  { labelEn: "Status", labelEs: "Estado", valueEn: "Live · v1.3", valueEs: "Publicado · v1.3" },
+  { labelEn: "Download", labelEs: "Descarga", valueEn: "fryscco.itch.io/laizy", href: "https://fryscco.itch.io/laizy" },
+  { labelEn: "Landing", labelEs: "Landing", valueEn: "ysc.com.ar/laizy", href: "/laizy" },
+];
+
+const gallery = [
+  { img: shotMenu, alt: "Laizy — main menu", capEn: "Main menu: one big button, everything else one click away.", capEs: "Menú principal: un botón grande y todo lo demás a un clic." },
+  { img: shotClassic, alt: "Laizy — Classic mode", capEn: "Classic: survive zone after zone, graze attacks to build combo.", capEs: "Clásico: sobreviví zona tras zona y rozá los ataques para sumar combo." },
+  { img: shotRhythm, alt: "Laizy — Rhythm mode", capEn: "Rhythm: attacks generated from the structure of any song.", capEs: "Ritmo: ataques generados a partir de la estructura de cualquier canción." },
+  { img: shotClasses, alt: "Laizy — Towers class select", capEn: "Towers: pick a class — Tank, Support or Damage.", capEs: "Towers: elegí una clase — Tanque, Soporte o Daño." },
+  { img: shotFrost, alt: "Laizy — Frost Colossus titan", capEn: "Titans take the whole top edge of the board.", capEs: "Los titanes ocupan todo el borde superior del tablero." },
+  { img: shotShrine, alt: "Laizy — Towers shrine", capEn: "Shrines: a breather with golden chests between floors.", capEs: "Santuarios: un respiro con cofres dorados entre pisos." },
+];
+
+const sections = [
+  {
+    num: "01", titleEn: "The Idea", titleEs: "La Idea",
+    paragraphs: [
+      { en: "Laizy started as a simple question: how much can a one-button-simple dodge game grow without losing the feeling of \"one more run\"?", es: "Laizy nació de una pregunta simple: ¿cuánto puede crecer un juego de esquivar sin perder la sensación de \"una partida más\"?" },
+      { en: "The core loop fits in a sentence — dodge everything, graze everything, last as long as you can — so every new system had to make that loop deeper, never more complicated to start.", es: "El loop principal entra en una frase — esquivá todo, rozá todo, aguantá lo que puedas — así que cada sistema nuevo tenía que hacerlo más profundo, nunca más difícil de arrancar." },
+    ],
+  },
+  {
+    num: "02", titleEn: "The Game", titleEs: "El Juego",
+    paragraphs: [
+      { en: "Laizy ships with four modes built on the same grid and the same controls.", es: "Laizy tiene cuatro modos construidos sobre la misma grilla y los mismos controles." },
+    ],
+    bullets: [
+      { en: "Classic — endless zones with bosses, power-ups and floor weapons.", es: "Clásico — zonas infinitas con jefes, power-ups y armas del piso." },
+      { en: "Towers — 50 floors, three classes, chest upgrades, biomes and titan bosses that span the whole board.", es: "Towers — 50 pisos, tres clases, mejoras de cofres, biomas y jefes titanes que ocupan todo el tablero." },
+      { en: "Rhythm — load any song and the game builds a level from its beat, sections and drops.", es: "Ritmo — cargás cualquier canción y el juego arma un nivel según su ritmo, sus secciones y sus drops." },
+      { en: "Challenges — daily and weekly bosses with stages, seals and rule modifiers, solo or in a party of four.", es: "Desafíos — jefes diarios y semanales con etapas, sellos y modificadores de reglas, solo o en party de cuatro." },
+    ],
+  },
+  {
+    num: "03", titleEn: "Engineering & Architecture", titleEs: "Ingeniería y Arquitectura",
+    paragraphs: [
+      { en: "The game is plain JavaScript bundled with esbuild and rendered on three stacked Canvas 2D layers — background, game and HUD — at a fixed 1280×720 resolution that scales to any screen.", es: "El juego está hecho en JavaScript puro, empaquetado con esbuild y dibujado en tres capas de Canvas 2D apiladas — fondo, juego y HUD — a una resolución fija de 1280×720 que se escala a cualquier pantalla." },
+      { en: "The same bundle runs in three places: inside Electron for the Windows and Linux builds, and as an installable web app with a service worker that caches everything for offline play.", es: "El mismo bundle corre en tres lugares: dentro de Electron para las versiones de Windows y Linux, y como web app instalable con un service worker que guarda todo para jugar sin conexión." },
+      { en: "Online features run on Cloudflare Workers with a D1 database: accounts without passwords, weekly and all-time leaderboards, friends, profiles and a nightly cron that pays out weekly prizes and cleans old boards.", es: "Lo online corre en Cloudflare Workers con una base D1: cuentas sin contraseña, rankings semanales e históricos, amigos, perfiles y un cron nocturno que reparte los premios semanales y limpia los rankings viejos." },
+    ],
+  },
+  {
+    num: "04", titleEn: "Technical Highlights", titleEs: "Aspectos Técnicos Destacados",
+    bullets: [
+      { en: "Audio analysis that detects beats, sections, drops and mood to choreograph attacks, camera moves and color palettes.", es: "Análisis de audio que detecta beats, secciones, drops y clima para coreografiar ataques, movimientos de cámara y paletas de color." },
+      { en: "Co-op parties of up to four players with replicated hazards and a single shared leaderboard entry per party.", es: "Parties cooperativas de hasta cuatro jugadores con peligros replicados y una sola entrada de ranking por party." },
+      { en: "Fairness rules in boss patterns: every attack guarantees a safe tile near each player.", es: "Reglas de justicia en los patrones de los jefes: cada ataque garantiza una casilla segura cerca de cada jugador." },
+      { en: "Abuse-resistant backend: rate limiting, payload caps, plausibility checks on scores and writes only when a run beats your best.", es: "Backend resistente al abuso: rate limiting, límite de tamaño, chequeos de plausibilidad de puntajes y escrituras solo cuando una partida supera tu récord." },
+      { en: "Touch controls built for landscape phones: swipe to move with no delay, hold to keep going, tap to aim.", es: "Controles táctiles pensados para celulares en horizontal: deslizar para moverse sin demora, mantener para seguir avanzando y tocar para apuntar." },
+      { en: "Automatic recovery from GPU context loss, plus lighter particle effects on mobile.", es: "Recuperación automática cuando se pierde el contexto de la GPU, y efectos de partículas más livianos en móvil." },
+      { en: "Linux AppImage assembled through WSL from the same build pipeline as the Windows executable.", es: "AppImage de Linux armado a través de WSL desde el mismo pipeline que el ejecutable de Windows." },
+    ],
+  },
+  {
+    num: "05", titleEn: "Design Decisions", titleEs: "Decisiones de Diseño",
+    paragraphs: [
+      { en: "Every screen is readable at a glance: one primary action, big type and colors that tell you what is safe and what hurts before you read a single word.", es: "Cada pantalla se entiende de un vistazo: una acción principal, tipografía grande y colores que te dicen qué es seguro y qué lastima antes de leer una sola palabra." },
+      { en: "Difficulty comes from patterns, not from unfair surprises. Attacks telegraph first, and grazing them is rewarded instead of punished.", es: "La dificultad viene de los patrones, no de sorpresas injustas. Los ataques avisan antes, y rozarlos se premia en vez de castigarse." },
+      { en: "Mobile plays strictly in landscape, so the board, the HUD and the muscle memory stay the same on every device.", es: "En el celular se juega siempre en horizontal, así el tablero, el HUD y la memoria muscular son los mismos en cualquier dispositivo." },
+    ],
+  },
+  {
+    num: "06", titleEn: "The Outcome", titleEs: "El Resultado",
+    paragraphs: [
+      { en: "Laizy grew from a prototype into a complete game with a shop, skins, missions, daily streaks, an online community layer and releases for Windows, Linux and the web.", es: "Laizy pasó de ser un prototipo a un juego completo con tienda, skins, misiones, rachas diarias, una capa online para la comunidad y versiones para Windows, Linux y la web." },
+      { en: "It is published on itch.io and keeps evolving through regular updates and devlogs.", es: "Está publicado en itch.io y sigue creciendo con actualizaciones y devlogs frecuentes." },
+    ],
+  },
+];
+---
+
+<CaseStudy
+  num="001"
+  categoryEn="Video Game"
+  categoryEs="Videojuego"
+  title="Laizy"
+  taglineEn="Dodge everything. Graze everything. Last as long as you can."
+  taglineEs="Esquivá todo. Rozá todo. Aguantá lo que puedas."
+  introEn="An arcade dodge game designed and built solo — four game modes, titan bosses, songs turned into levels, online co-op and world leaderboards, playable on Windows, Linux and the web."
+  introEs="Un juego arcade de esquivar diseñado y desarrollado solo — cuatro modos de juego, jefes titanes, canciones convertidas en niveles, cooperativo online y rankings mundiales, jugable en Windows, Linux y la web."
+  domain="fryscco.itch.io/laizy"
+  domainUrl="https://fryscco.itch.io/laizy"
+  heroImage={heroImage}
+  heroAlt="Laizy — Towers mode, final boss fight against the three-headed hydra"
+  overview={overview}
+  gallery={gallery}
+  sections={sections}
+  websiteUrl="https://fryscco.itch.io/laizy"
+  websiteLabel="Download on itch.io"
+  websiteLabelEs="Descargar en itch.io"
+  repoUrl="https://laizy.laizy-api.workers.dev"
+  repoLabel="Play in the browser"
+  repoLabelEs="Jugar en el navegador"
+/>
