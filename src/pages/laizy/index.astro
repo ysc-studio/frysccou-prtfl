@@ -5,22 +5,12 @@ import LangSwitch from "../../components/LangSwitch.astro";
 import { Image } from "astro:assets";
 import logo from "../../assets/laizy/wordmark.png";
 import shotClassic from "../../assets/laizy/classic.png";
-import shotRhythm from "../../assets/laizy/rhythm.png";
-import shotClasses from "../../assets/laizy/towers-classes.png";
-import shotChest from "../../assets/laizy/towers-chest.png";
-import shotShrine from "../../assets/laizy/towers-shrine.png";
-import titanFrost from "../../assets/laizy/titan-frost.png";
-import titanAstrarca from "../../assets/laizy/titan-astrarca.png";
-import titanHydra from "../../assets/laizy/titan-hydra.png";
-import bCastle from "../../assets/laizy/biome-castle.png";
-import bGlacier from "../../assets/laizy/biome-glacier.png";
-import bCosmos from "../../assets/laizy/biome-cosmos.png";
-import bCrypt from "../../assets/laizy/biome-crypt.png";
-import bVoid from "../../assets/laizy/biome-void.png";
+import shotRhythm from "../../assets/laizy/rhythm-drop.png";
+import shotZen from "../../assets/laizy/zen.png";
 import "../../styles/laizy.css";
 
 const DOWNLOAD = "https://fryscco.itch.io/laizy";
-const VERSION = "1.6.1";
+const VERSION = "1.7.0";
 
 const skins = [
   { f: "laizy", n: "Laizy", r: "comun", en: "The original, sleepy", es: "El original, con sueño" },
@@ -41,19 +31,11 @@ const skins = [
   { f: "shinigami", n: "Shinigami", r: "legendaria", en: "God of death", es: "Dios de la muerte" },
   { f: "rey-dorado", n: "Rey Dorado", r: "mitica", en: "The ultimate reward", es: "La recompensa máxima" },
 ];
-
-const biomes = [
-  { img: bCastle, c: "#ffd23f", floors: "1–10", en: "Castle", es: "Castillo", ren: "No rule: learn the basics", res: "Sin regla: aprendes lo básico" },
-  { img: bGlacier, c: "#8fe3ff", floors: "11–20", en: "Glacier", es: "Glaciar", ren: "Ice: you slide until you are off it", res: "Hielo: resbalas hasta salir de él" },
-  { img: bCosmos, c: "#c48bff", floors: "21–30", en: "Observatory", es: "Observatorio", ren: "Gravity: it shifts and drags you", res: "Gravedad: gira y te arrastra" },
-  { img: bCrypt, c: "#6dff9e", floors: "31–40", en: "Crypt", es: "Cripta", ren: "Darkness: you only see around you", res: "Oscuridad: solo ves cerca de ti" },
-  { img: bVoid, c: "#ff3d9a", floors: "41–50", en: "Void Citadel", es: "Ciudadela del Vacío", ren: "Collapse: the floor falls apart", res: "Derrumbe: el piso se cae" },
-];
 ---
 
 <Layout
   title="Laizy — Dodge everything · A game by YSC"
-  description="Laizy is a grid-dodging game by YSC: lasers, saws and bombs you read on the floor, a 50-floor tower with classes, titans and a three-headed Hydra, levels built from your own music and online parties of up to 4. Free for Windows, Linux and the web."
+  description="Laizy is a grid-dodging game by YSC: lasers, saws and bombs you read on the floor, zones with bosses, levels choreographed from your own music, a calm Zen mode and online parties of up to 4. Free for Windows, Linux and the web."
   image="/laizy/og.png"
   imageWidth={1600}
   imageHeight={900}
@@ -67,7 +49,7 @@ const biomes = [
         </a>
         <nav class="lz-nav">
           <a class="lz-nav-link" href="#modos"><Bi en="Modes" es="Modos" /></a>
-          <a class="lz-nav-link" href="#towers">Towers</a>
+          <a class="lz-nav-link" href="#rhythm">Rhythm</a>
           <a class="lz-nav-link" href="#party"><Bi en="Online" es="Online" /></a>
           <a class="lz-nav-link" href="#skins">Skins</a>
           <a class="lz-nav-dl" href="#descargar"><Bi en="Download" es="Descargar" /></a>
@@ -96,12 +78,12 @@ const biomes = [
           <h1 class="lz-h1">
             <span class="lz-split"><Bi en="Dodge everything." es="Esquiva todo." /></span>
             <span class="lz-split hl"><Bi en="Graze everything." es="Roza todo." /></span>
-            <span class="lz-split"><Bi en="Climb it all." es="Súbelo todo." /></span>
+            <span class="lz-split"><Bi en="Dance it all." es="Báilalo todo." /></span>
           </h1>
           <p class="lz-lead">
             <Bi
-              en="A grid-dodging game where every attack is written on the floor before it lands. Three modes, a 50-floor tower with classes, titans and a three-headed Hydra, levels built from your own music and online parties of up to four."
-              es="Un juego de esquivar en una cuadrícula donde cada ataque se avisa en el piso antes de golpear. Tres modos, una torre de 50 pisos con clases, titanes y una Hidra de tres cabezas, niveles hechos con tu propia música y partidas online de hasta cuatro."
+              en="A grid-dodging game where every attack is written on the floor before it lands. Three modes: zones with a boss at the end of each one, levels choreographed from your own music and a calm Zen mode, plus online parties of up to four."
+              es="Un juego de esquivar en una cuadrícula donde cada ataque se avisa en el piso antes de golpear. Tres modos: zonas con un jefe al final de cada una, niveles coreografiados con tu propia música y un modo Zen tranquilo, además de partidas online de hasta cuatro."
             />
           </p>
           <div class="lz-cta">
@@ -129,8 +111,8 @@ const biomes = [
 
     <div class="lz-marquee" aria-hidden="true">
       <div class="lz-marquee-track" id="lz-marquee">
-        <span><Bi en="DODGE" es="ESQUIVA" /></span><span><Bi en="50 FLOORS" es="50 PISOS" /></span><span><Bi en="3 CLASSES" es="3 CLASES" /></span><span><Bi en="TITANS" es="TITANES" /></span><span><Bi en="THE HYDRA" es="LA HIDRA" /></span><span><Bi en="ONLINE PARTY" es="PARTY ONLINE" /></span><span><Bi en="YOUR MUSIC" es="TU MÚSICA" /></span><span>ES · EN</span>
-        <span><Bi en="DODGE" es="ESQUIVA" /></span><span><Bi en="50 FLOORS" es="50 PISOS" /></span><span><Bi en="3 CLASSES" es="3 CLASES" /></span><span><Bi en="TITANS" es="TITANES" /></span><span><Bi en="THE HYDRA" es="LA HIDRA" /></span><span><Bi en="ONLINE PARTY" es="PARTY ONLINE" /></span><span><Bi en="YOUR MUSIC" es="TU MÚSICA" /></span><span>ES · EN</span>
+        <span><Bi en="DODGE" es="ESQUIVA" /></span><span><Bi en="6 ZONES" es="6 ZONAS" /></span><span><Bi en="BOSSES" es="JEFES" /></span><span><Bi en="YOUR MUSIC" es="TU MÚSICA" /></span><span>ZEN</span><span><Bi en="ONLINE PARTY" es="PARTY ONLINE" /></span><span>ES · EN</span>
+        <span><Bi en="DODGE" es="ESQUIVA" /></span><span><Bi en="6 ZONES" es="6 ZONAS" /></span><span><Bi en="BOSSES" es="JEFES" /></span><span><Bi en="YOUR MUSIC" es="TU MÚSICA" /></span><span>ZEN</span><span><Bi en="ONLINE PARTY" es="PARTY ONLINE" /></span><span>ES · EN</span>
       </div>
     </div>
 
@@ -161,8 +143,8 @@ const biomes = [
         </div>
         <div class="lz-tabs" role="tablist" data-rv>
           <button class="lz-tab" role="tab" id="tab-classic" aria-controls="panel-classic" aria-selected="true" style="--tc:#ffd23f"><Bi en="Classic" es="Clásico" /></button>
-          <button class="lz-tab" role="tab" id="tab-towers" aria-controls="panel-towers" aria-selected="false" style="--tc:#7fb6ff">Towers</button>
           <button class="lz-tab" role="tab" id="tab-rhythm" aria-controls="panel-rhythm" aria-selected="false" style="--tc:#ff3d9a">Rhythm</button>
+          <button class="lz-tab" role="tab" id="tab-zen" aria-controls="panel-zen" aria-selected="false" style="--tc:#ffb3c6">Zen</button>
         </div>
 
         <div class="lz-panel is-in" role="tabpanel" id="panel-classic" aria-labelledby="tab-classic" style="--tc:#ffd23f">
@@ -177,110 +159,28 @@ const biomes = [
           </div>
         </div>
 
-        <div class="lz-panel" role="tabpanel" id="panel-towers" aria-labelledby="tab-towers" style="--tc:#7fb6ff" hidden>
-          <div class="lz-shot" data-tilt style="--sc1:#3a1060;--sc2:#140a20;--sb:#7fb6ff">
-            <span class="lz-shot-badge"><Bi en="Floor 50 · The Hydra" es="Piso 50 · La Hidra" /></span>
-            <Image src={titanHydra} alt="Laizy Towers: the Hydra" width={1600} height={900} quality={82} />
-          </div>
-          <div class="lz-panel-copy">
-            <h3>Towers</h3>
-            <p class="lz-p"><Bi en="Climb a 50-floor tower across five biomes. Pick a class, clear each floor, take the stairs together, open your own chest after every boss and build your run. Titans wait on floors 20 and 30, and the Hydra on 50: you have to kill it three times." es="Sube una torre de 50 pisos que cruza cinco biomas. Elige una clase, limpia cada piso, suban juntos la escalera, abre tu propio cofre después de cada jefe y arma tu partida. Los titanes esperan en los pisos 20 y 30, y la Hidra en el 50: hay que matarla tres veces." /></p>
-            <div class="lz-tags"><span class="lz-tag"><Bi en="50 floors" es="50 pisos" /></span><span class="lz-tag"><Bi en="3 classes" es="3 clases" /></span><span class="lz-tag"><Bi en="5 biomes with rules" es="5 biomas con reglas" /></span><span class="lz-tag"><Bi en="Titans" es="Titanes" /></span><span class="lz-tag"><Bi en="Best-time record" es="Récord por tiempo" /></span></div>
-          </div>
-        </div>
-
         <div class="lz-panel" role="tabpanel" id="panel-rhythm" aria-labelledby="tab-rhythm" style="--tc:#ff3d9a" hidden>
           <div class="lz-shot" data-tilt style="--sc1:#3a1060;--sc2:#0d0820;--sb:#ff3d9a">
-            <span class="lz-shot-badge">Hardcore</span>
+            <span class="lz-shot-badge">Drop</span>
             <Image src={shotRhythm} alt="Laizy rhythm mode" width={1600} height={900} quality={82} />
           </div>
           <div class="lz-panel-copy">
             <h3>Rhythm</h3>
-            <p class="lz-p"><Bi en="Pick any song on your computer and the whole level is built from its spectrum. Every kick, snare and hi-hat becomes an attack, right on the beat, and the lights dance with it." es="Elige cualquier canción de tu PC y el nivel entero se arma con su espectro. Cada bombo, redoblante y platillo es un ataque, justo en el golpe, y las luces bailan con la música." /></p>
-            <div class="lz-tags"><span class="lz-tag"><Bi en="3 difficulties" es="3 dificultades" /></span><span class="lz-tag"><Bi en="15+ patterns" es="15+ patrones" /></span><span class="lz-tag"><Bi en="Your song never leaves your PC" es="Tu canción no sale de tu PC" /></span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="lz-sec lz-towers" id="towers">
-      <div class="lz-wrap">
-        <div class="lz-head-block" data-rv>
-          <span class="lz-eyebrow" style="color:#7fb6ff;background:rgba(127,182,255,.12);box-shadow:inset 0 0 0 1.5px rgba(127,182,255,.4)">Towers</span>
-          <h2 class="lz-h2"><Bi en="Fifty floors," es="Cincuenta pisos," /> <em style="color:#7fb6ff"><Bi en="five worlds." es="cinco mundos." /></em></h2>
-          <p class="lz-p"><Bi en="Every ten floors the tower changes biome, music and rule. Bosses wait every five floors, and the rules turn off during the fights so the bosses can bring their own." es="Cada diez pisos la torre cambia de bioma, de música y de regla. Cada cinco pisos espera un jefe, y en esas peleas la regla se apaga para que el jefe traiga la suya." /></p>
-        </div>
-        <div class="lz-biomes">
-          {biomes.map((b, i) => (
-            <article class="lz-biome" data-rv style={`--bc:${b.c};--i:${i}`}>
-              <div class="lz-biome-img"><Image src={b.img} alt={b.en} width={1600} height={900} quality={78} /></div>
-              <div class="lz-biome-copy">
-                <small><Bi en={`Floors ${b.floors}`} es={`Pisos ${b.floors}`} /></small>
-                <b><Bi en={b.en} es={b.es} /></b>
-                <span><Bi en={b.ren} es={b.res} /></span>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <div class="lz-split-row">
-          <div data-rv>
-            <span class="lz-eyebrow"><Bi en="Classes" es="Clases" /></span>
-            <h3 class="lz-h3"><Bi en="Pick a role before you climb." es="Elige un rol antes de subir." /></h3>
-            <p class="lz-p"><Bi en="Your class lasts the whole run, solo or in a party. Its ability goes on K, and you can also bind it to any mouse button." es="Tu clase dura toda la partida, solo o en party. Su habilidad va en la K, y también puedes asignarla a cualquier botón del mouse." /></p>
-            <div class="lz-classes">
-              <div class="lz-class" style="--cc:#7fb6ff"><b><Bi en="Tank" es="Tanque" /></b><span><Bi en="2 lives. K raises a 5×5 dome that protects the whole team for 3 s." es="2 vidas. Con la K levanta un domo de 5×5 que protege a todo el equipo durante 3 s." /></span></div>
-              <div class="lz-class" style="--cc:#6dff9e"><b><Bi en="Support" es="Apoyo" /></b><span><Bi en="Permanent sprint. K gives the nearest teammate a 1-hit shield." es="Sprint permanente. Con la K le da un escudo de 1 golpe al compañero más cercano." /></span></div>
-              <div class="lz-class" style="--cc:#ff5a4e"><b><Bi en="Damage" es="Daño" /></b><span><Bi en="Own cannon that you aim: 2 shots, reloads 1 every 5 s." es="Cañón propio que apuntas tú: 2 balas, recarga 1 cada 5 s." /></span></div>
-            </div>
-          </div>
-          <div class="lz-shot" data-tilt data-rv style="--sc1:#24223a;--sc2:#14131f;--sb:#7fb6ff">
-            <span class="lz-shot-badge"><Bi en="Class select" es="Elegir clase" /></span>
-            <Image src={shotClasses} alt="Laizy class select" width={1600} height={900} quality={80} />
+            <p class="lz-p"><Bi en="Pick any song on your computer and Laizy choreographs the whole level from it. Every part of the song gets its own routine on the beat, and when the chorus comes back, so does its dance." es="Elige cualquier canción de tu PC y Laizy coreografía el nivel entero con ella. Cada parte de la canción tiene su propia rutina al ritmo, y cuando vuelve el estribillo, vuelve su baile." /></p>
+            <div class="lz-tags"><span class="lz-tag"><Bi en="3 difficulties" es="3 dificultades" /></span><span class="lz-tag"><Bi en="30+ attacks" es="30+ ataques" /></span><span class="lz-tag"><Bi en="Your song never leaves your PC" es="Tu canción no sale de tu PC" /></span></div>
           </div>
         </div>
 
-        <div class="lz-split-row lz-rev">
-          <div data-rv>
-            <span class="lz-eyebrow" style="color:#ffd23f"><Bi en="Chests and sanctuaries" es="Cofres y santuarios" /></span>
-            <h3 class="lz-h3"><Bi en="Every boss drops a chest. One per player." es="Cada jefe suelta un cofre. Uno por jugador." /></h3>
-            <p class="lz-p"><Bi en="Open yours, grab coins and pick 1 of 3 upgrades for your class. Sometimes the path goes through a sanctuary: no enemies, golden upgrades and a breather before climbing on." es="Abre el tuyo, llévate monedas y elige 1 de 3 mejoras para tu clase. A veces el camino pasa por un santuario: sin enemigos, mejoras doradas y un respiro antes de seguir subiendo." /></p>
-            <ul class="lz-list">
-              <li style="--lc:#ffd23f"><Bi en="To climb, everyone left standing has to step into the stairs" es="Para subir, todos los que siguen en pie tienen que meterse en la escalera" /></li>
-              <li style="--lc:#c48bff"><Bi en="Elites with traits, seals from floor 20 and chained boss combos" es="Élites con rasgos, sellos desde el piso 20 y combos encadenados de los jefes" /></li>
-            </ul>
+        <div class="lz-panel" role="tabpanel" id="panel-zen" aria-labelledby="tab-zen" style="--tc:#ffb3c6" hidden>
+          <div class="lz-shot" data-tilt style="--sc1:#ffd9a8;--sc2:#9a4a6a;--sb:#ffb3c6">
+            <span class="lz-shot-badge"><Bi en="Scenario 1 · Dawn" es="Escenario 1 · Amanecer" /></span>
+            <Image src={shotZen} alt="Laizy Zen mode" width={1600} height={900} quality={82} />
           </div>
-          <div class="lz-stack" data-rv>
-            <div class="lz-shot" data-tilt style="--sc1:#2a1430;--sc2:#14131f;--sb:#ffd23f"><span class="lz-shot-badge"><Bi en="Boss chest" es="Cofre del jefe" /></span><Image src={shotChest} alt="Laizy boss chest" width={1600} height={900} quality={78} /></div>
-            <div class="lz-shot" data-tilt style="--sc1:#3a2a4a;--sc2:#14131f;--sb:#ffe27a"><span class="lz-shot-badge"><Bi en="Sanctuary" es="Santuario" /></span><Image src={shotShrine} alt="Laizy sanctuary" width={1600} height={900} quality={78} /></div>
+          <div class="lz-panel-copy">
+            <h3>Zen</h3>
+            <p class="lz-p"><Bi en="Ten scenarios that get harder one by one, with no bosses: just you, the floor and the obstacles. You can start again from any scenario you have already reached." es="Diez escenarios que se ponen más difíciles uno tras otro, sin jefes: solo tú, el piso y los obstáculos. Puedes volver a empezar desde cualquier escenario que ya alcanzaste." /></p>
+            <div class="lz-tags"><span class="lz-tag"><Bi en="10 scenarios" es="10 escenarios" /></span><span class="lz-tag"><Bi en="No bosses" es="Sin jefes" /></span><span class="lz-tag"><Bi en="Pick where to start" es="Elige dónde empezar" /></span></div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="lz-sec lz-bosses">
-      <div class="lz-wrap">
-        <div class="lz-head-block" data-rv>
-          <span class="lz-eyebrow"><Bi en="Titans" es="Titanes" /></span>
-          <h2 class="lz-h2"><Bi en="They fill" es="Ocupan" /> <em><Bi en="the whole edge." es="todo el borde." /></em></h2>
-          <p class="lz-p"><Bi en="Giant, static and brutal. They chain attacks that cover half the room, so you have to aim up and combine your team's abilities." es="Gigantes, quietos y brutales. Encadenan ataques que tapan media sala: hay que apuntar hacia arriba y combinar las habilidades del equipo." /></p>
-        </div>
-        <div class="lz-boss-row">
-          <article class="lz-boss" data-rv style="--bc:#8fe3ff">
-            <div class="lz-shot" style="--sc1:#16305a;--sc2:#0a1424"><Image src={titanFrost} alt="Frost Colossus" width={1600} height={900} quality={80} /></div>
-            <h4><Bi en="Frost Colossus · floor 20" es="Coloso de Escarcha · piso 20" /></h4>
-            <p><Bi en="Avalanches with a single safe lane, ice fists, freezing breath and icicle rain." es="Avalanchas con un solo pasillo libre, puños de hielo, aliento helado y lluvia de carámbanos." /></p>
-          </article>
-          <article class="lz-boss" data-rv style="--bc:#c48bff">
-            <div class="lz-shot" style="--sc1:#1a0a36;--sc2:#0a0418"><Image src={titanAstrarca} alt="Astrarch" width={1600} height={900} quality={80} /></div>
-            <h4><Bi en="Astrarch, the Eye · floor 30" es="Astrarca, el Ojo · piso 30" /></h4>
-            <p><Bi en="Gravity that drags you toward the attack, homing orbs, rings and star beams." es="Gravedad que te arrastra hacia el ataque, orbes que te siguen, anillos y rayos estelares." /></p>
-          </article>
-          <article class="lz-boss" data-rv style="--bc:#ff3d9a">
-            <div class="lz-shot" style="--sc1:#2a0830;--sc2:#12041a"><Image src={titanHydra} alt="The Three-Headed Hydra" width={1600} height={900} quality={80} /></div>
-            <h4><Bi en="The Hydra · floor 50" es="La Hidra · piso 50" /></h4>
-            <p><Bi en="The final boss: three lives, one per head. Fire, ice and void, and every fallen head makes the next one worse." es="El jefe final: tres vidas, una por cabeza. Fuego, hielo y vacío, y cada cabeza que cae empeora a la siguiente." /></p>
-          </article>
         </div>
       </div>
     </section>
@@ -291,15 +191,16 @@ const biomes = [
         <div data-rv>
           <span class="lz-eyebrow" style="color:#ff3d9a;background:rgba(255,61,154,.12);box-shadow:inset 0 0 0 1.5px rgba(255,61,154,.4)">Rhythm</span>
           <h2 class="lz-h2"><Bi en="Your music" es="Tu música" /> <em style="color:#4ee6ff"><Bi en="is the level." es="es el nivel." /></em></h2>
-          <p class="lz-p"><Bi en="Drop in a song and Laizy listens: the lows, the mids and the highs each become a different kind of attack. When the drop hits, every light in the room changes." es="Suelta una canción y Laizy la escucha: los graves, los medios y los agudos se vuelven ataques distintos. Cuando entra el drop, cambian todas las luces." /></p>
+          <p class="lz-p"><Bi en="Drop in a song and Laizy listens: it finds the verses, the build-ups and the drops, and gives every part its own routine on the beat. The challenge is following the dance, not surviving at random." es="Suelta una canción y Laizy la escucha: encuentra las estrofas, las subidas y los drops, y le da a cada parte su propia rutina al ritmo. El desafío es seguir el baile, no sobrevivir al azar." /></p>
           <ul class="lz-list">
-            <li style="--lc:#ff3d9a"><Bi en="Built-up tension before every drop, then a flash and a shockwave" es="Crescendo antes de cada drop, después un destello y una onda expansiva" /></li>
-            <li style="--lc:#4ee6ff"><Bi en="Frames that close in, checkerboards you jump to the beat, sweeping columns with a gap" es="Marcos que se cierran, damas que saltas al ritmo, columnas que barren con un hueco" /></li>
+            <li style="--lc:#ff3d9a"><Bi en="Walls with a gap that follows the melody, square waves you jump over, a lattice you dance in a square, spotlights, rotating beams and orb fans" es="Paredes con un hueco que sigue la melodía, ondas cuadradas que saltas, una reja que bailas en cuadradito, reflectores, rayos giratorios y abanicos de orbes" /></li>
+            <li style="--lc:#4ee6ff"><Bi en="Fast songs switch to half-time on their own, so every move stays possible" es="Las canciones rápidas pasan solas a medio tiempo, así cada movimiento sigue siendo posible" /></li>
+            <li style="--lc:#c48bff"><Bi en="On PC: bloom, shockwaves and a laser show that react to the song" es="En PC: brillo, ondas de choque y un show de láseres que reaccionan a la canción" /></li>
             <li style="--lc:#ffd23f"><Bi en="The song is read on your computer. It is never uploaded or saved." es="La canción se lee en tu PC. Nunca se sube ni se guarda." /></li>
           </ul>
         </div>
         <div class="lz-shot" data-tilt data-rv style="--sc1:#3a1060;--sc2:#0d0820;--sb:#4ee6ff">
-          <span class="lz-shot-badge">128 BPM</span>
+          <span class="lz-shot-badge">Drop · 128 BPM</span>
           <Image src={shotRhythm} alt="Laizy rhythm light show" width={1600} height={900} quality={82} />
         </div>
       </div>
@@ -309,30 +210,30 @@ const biomes = [
       <div class="lz-wrap lz-party-grid">
         <div class="lz-team" data-rv>
           <div class="lz-member" style="--i:0;--mc:#ffd23f;--sc:#ffd23f">
-            <div class="lz-member-top"><img src="/laizy/skins/akuma.svg" alt="" width="52" height="52" loading="lazy" /><div><b>Fran</b><small><Bi en="YOU · TANK" es="TÚ · TANQUE" /></small></div></div>
-            <div class="lz-pw"><span style="--pc:#7fb6ff"><Bi en="Dome ready" es="Domo listo" /></span><span style="--pc:#6dff9e"><Bi en="Shield ×2" es="Escudo ×2" /></span></div>
+            <div class="lz-member-top"><img src="/laizy/skins/akuma.svg" alt="" width="52" height="52" loading="lazy" /><div><b>Fran</b><small><Bi en="YOU · LEADER" es="TÚ · LÍDER" /></small></div></div>
+            <div class="lz-pw"><span style="--pc:#6dff9e"><Bi en="Shield ×2" es="Escudo ×2" /></span></div>
           </div>
           <div class="lz-member" style="--i:1">
-            <div class="lz-member-top"><img src="/laizy/skins/kitsune.svg" alt="" width="52" height="52" loading="lazy" /><div><b>Diego</b><small><Bi en="SUPPORT" es="APOYO" /></small></div></div>
+            <div class="lz-member-top"><img src="/laizy/skins/kitsune.svg" alt="" width="52" height="52" loading="lazy" /><div><b>Diego</b><small><Bi en="PLAYING" es="JUGANDO" /></small></div></div>
             <div class="lz-pw"><span style="--pc:#ff7ad9"><Bi en="Decoy 6s" es="Señuelo 6s" /></span></div>
           </div>
           <div class="lz-member dead" style="--i:2;--mc:rgba(255,90,110,.75);--sc:#ff8a96">
             <span class="lz-heart" aria-hidden="true">💚</span>
-            <div class="lz-member-top"><img src="/laizy/skins/glitch.svg" alt="" width="52" height="52" loading="lazy" /><div><b>Mono Juega</b><small><Bi en="DOWN · REVIVES 1ST" es="CAÍDO · REVIVE 1º" /></small></div></div>
+            <div class="lz-member-top"><img src="/laizy/skins/glitch.svg" alt="" width="52" height="52" loading="lazy" /><div><b>Mono Juega</b><small><Bi en="DOWN · WAITING FOR A HEART" es="CAÍDO · ESPERA UN CORAZÓN" /></small></div></div>
           </div>
           <div class="lz-member" style="--i:3">
-            <div class="lz-member-top"><img src="/laizy/skins/seraphine.svg" alt="" width="52" height="52" loading="lazy" /><div><b>Mati</b><small><Bi en="DAMAGE" es="DAÑO" /></small></div></div>
-            <div class="lz-pw"><span style="--pc:#ff5a4e"><Bi en="Cannon 2/2" es="Cañón 2/2" /></span></div>
+            <div class="lz-member-top"><img src="/laizy/skins/seraphine.svg" alt="" width="52" height="52" loading="lazy" /><div><b>Mati</b><small><Bi en="PLAYING" es="JUGANDO" /></small></div></div>
+            <div class="lz-pw"><span style="--pc:#4ee6ff">TP</span></div>
           </div>
         </div>
         <div data-rv>
           <span class="lz-eyebrow" style="color:#7fb6ff;background:rgba(127,182,255,.12);box-shadow:inset 0 0 0 1.5px rgba(127,182,255,.4)"><Bi en="Online party" es="Party online" /></span>
           <h2 class="lz-h2"><Bi en="Up to" es="Hasta" /> <em style="color:#7fb6ff"><Bi en="four friends." es="cuatro amigos." /></em></h2>
-          <p class="lz-p"><Bi en="Create a party, share a six-letter code and play Towers or Rhythm together, in real time. Each player picks a class, and everyone sees the others' skins, powers and shields." es="Crea una party, comparte un código de seis letras y jueguen Towers o Rhythm juntos, en tiempo real. Cada uno elige su clase, y todos ven las skins, los poderes y los escudos de los demás." /></p>
+          <p class="lz-p"><Bi en="Create a party, share a six-letter code and play Classic or Rhythm together, in real time. Everyone sees the others' skins, powers and shields." es="Crea una party, comparte un código de seis letras y jueguen Clásico o Rhythm juntos, en tiempo real. Todos ven las skins, los poderes y los escudos de los demás." /></p>
           <ul class="lz-list">
-            <li style="--lc:#6dff9e"><Bi en="Domes and aegis shields protect your teammates too" es="Los domos y las égidas también protegen a tus compañeros" /></li>
-            <li style="--lc:#ffd23f"><Bi en="Hold TAB: time alive, damage, enemies and ACEs for everyone" es="Mantén TAB: tiempo vivo, daño, enemigos y ACE de todos" /></li>
-            <li style="--lc:#7fb6ff"><Bi en="Clear the tower together: the party with the best time wins" es="Completen la torre juntos: gana la party con el mejor tiempo" /></li>
+            <li style="--lc:#6dff9e"><Bi en="In Rhythm, grab a heart to bring a fallen friend back" es="En Rhythm, agarra un corazón para revivir a un amigo caído" /></li>
+            <li style="--lc:#ffd23f"><Bi en="Emotes to talk without stopping, and a shared pause in Classic" es="Emotes para hablar sin frenar, y pausa compartida en el Clásico" /></li>
+            <li style="--lc:#7fb6ff"><Bi en="Friend requests and joining a friend's party from your list" es="Solicitudes de amistad y unirte a la party de un amigo desde tu lista" /></li>
           </ul>
         </div>
       </div>
@@ -386,7 +287,7 @@ const biomes = [
             <div class="lz-dl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.4 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z" fill="currentColor" /></svg></div>
             <div><b>Laizy {VERSION}</b><span><Bi en="Windows 10 / 11 · Linux · Web" es="Windows 10 / 11 · Linux · Web" /></span></div>
           </div>
-          <div class="lz-tags lz-dl-tags"><span class="lz-tag">Classic</span><span class="lz-tag">Towers</span><span class="lz-tag">Rhythm</span><span class="lz-tag"><Bi en="Online party" es="Party online" /></span><span class="lz-tag">ES · EN</span><span class="lz-tag"><Bi en="Keyboard and mouse" es="Teclado y mouse" /></span></div>
+          <div class="lz-tags lz-dl-tags"><span class="lz-tag"><Bi en="Classic" es="Clásico" /></span><span class="lz-tag">Rhythm</span><span class="lz-tag">Zen</span><span class="lz-tag"><Bi en="Online party" es="Party online" /></span><span class="lz-tag">ES · EN</span><span class="lz-tag"><Bi en="Keyboard and mouse" es="Teclado y mouse" /></span></div>
           <a class="lz-btn lz-dl-btn" href={DOWNLOAD} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg><Bi en="Download on itch.io" es="Descargar en itch.io" /></a>
           <p class="lz-dl-note"><Bi en="It is a new, unsigned game, so Windows may show a SmartScreen notice: click “More info” and then “Run anyway”." es="Es un juego nuevo y sin firma digital, así que Windows puede mostrar un aviso de SmartScreen: haz clic en “Más información” y después en “Ejecutar de todas formas”." /></p>
         </div>
