@@ -1,8 +1,5 @@
 {
   "redirects": [
     { "source": "/laizy/play", "destination": "/laizy/play/", "permanent": false }
-  ],
-  "rewrites": [
-    { "source": "/laizy/play/:path*", "destination": "https://laizy.laizy-api.workers.dev/laizy/play/:path*" }
   ]
 }
