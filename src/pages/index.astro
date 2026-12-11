@@ -6,13 +6,14 @@ import { Image } from "astro:assets";
 
 import profile from "../assets/profile.jpg";
 
-import laizy from "../assets/laizy/titan-hydra.png";
+import laizy from "../assets/laizy/boss-insomnia.png";
 import laizyHome from "../assets/laizy/home.png";
 import laizyModes from "../assets/laizy/mode-select.png";
+import laizyClockwork from "../assets/laizy/classic-clockwork.png";
+import laizyVykra from "../assets/laizy/vykra-combat.png";
+import laizyVykraClasses from "../assets/laizy/vykra-classes.png";
+import laizyPass from "../assets/laizy/pass.png";
 import laizySkins from "../assets/laizy/skins.png";
-import laizyChallenges from "../assets/laizy/challenges.png";
-import laizyWeekly from "../assets/laizy/challenge-weekly.png";
-import laizyDaily from "../assets/laizy/challenge-daily.png";
 import laizyRhythm from "../assets/laizy/rhythm.png";
 import tiklivetts from "../assets/projects/tiklivetts.png";
 import tokenit from "../assets/projects/tokenit.png";
@@ -42,21 +43,22 @@ import prisma3 from "../assets/projects/prisma/3.png";
 const PROJECTS = [
   {
     num: "01", title: "Laizy", stackShort: "Electron · Canvas · Workers", badge: true,
-    img: laizy, alt: "Laizy — Towers mode, final boss fight",
+    img: laizy, alt: "Laizy — Insomnia final boss fight",
     shots: [
       { img: laizyHome, alt: "Laizy — home screen" },
       { img: laizyModes, alt: "Laizy — game mode select" },
-      { img: laizyDaily, alt: "Laizy — daily challenge boss fight" },
-      { img: laizyChallenges, alt: "Laizy — daily and weekly challenges" },
-      { img: laizyWeekly, alt: "Laizy — weekly challenge boss fight" },
-      { img: laizySkins, alt: "Laizy — skins collection" },
-      { img: laizy, alt: "Laizy — Towers mode, final boss fight" },
+      { img: laizyClockwork, alt: "Laizy — Classic mode, Zone 9 The Clockworks" },
+      { img: laizy, alt: "Laizy — Insomnia final boss fight" },
+      { img: laizyVykra, alt: "Laizy — Vykra co-op roguelite mode" },
+      { img: laizyVykraClasses, alt: "Laizy — Vykra 8 playable classes" },
       { img: laizyRhythm, alt: "Laizy — Rhythm mode" },
+      { img: laizyPass, alt: "Laizy — Sleep Pass Season 1" },
+      { img: laizySkins, alt: "Laizy — skins, trails, deaths & auras shop" },
     ],
     landing: "/laizy",
     catEn: "Video Game · Windows, Linux & Web", catEs: "Videojuego · Windows, Linux y Web",
-    descEn: "An arcade dodge game I designed and built solo: four game modes, 50-floor towers with titan bosses, rhythm levels generated from any song, daily challenges, online co-op parties and world leaderboards. Plays on desktop and in the browser, touch controls included.",
-    descEs: "Un juego arcade de esquivar que diseñé y desarrollé solo: cuatro modos de juego, torres de 50 pisos con jefes titanes, niveles de ritmo generados a partir de cualquier canción, desafíos diarios, parties cooperativas online y rankings mundiales. Se juega en escritorio y en el navegador, con controles táctiles.",
+    descEn: "An arcade dodge game I designed and built solo: 10-zone Classic story with 10 bosses and an infinite loop, Vykra (an 8-class co-op roguelite across 5 stages), Rhythm levels built from any song, 10-scene Zen mode, Sleep Pass Season 1, 2-player local co-op, 4-player online parties and world leaderboards. Plays on Windows, Linux and the browser.",
+    descEs: "Un juego arcade de esquivar que diseñé y desarrollé solo: Clásico con historia de 10 zonas, 10 jefes y modo infinito; Vykra (roguelite cooperativo de 8 clases y 5 escenarios); niveles de Ritmo armados desde cualquier canción; modo Zen de 10 escenarios; Sleep Pass Temporada 1; cooperativo local para 2 jugadores, parties online de hasta 4 y rankings mundiales. Corre en Windows, Linux y el navegador.",
     stack: ["Electron", "Canvas 2D", "Cloudflare Workers", "D1"], url: "https://fryscco.itch.io/laizy", domain: "fryscco.itch.io/laizy",
     caseStudy: "/work/laizy",
   },

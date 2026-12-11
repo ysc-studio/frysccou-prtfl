@@ -1,50 +1,50 @@
 ---
 import CaseStudy from "../../components/CaseStudy.astro";
-import heroImage from "../../assets/laizy/titan-hydra.png";
+import heroImage from "../../assets/laizy/boss-insomnia.png";
 import shotHome from "../../assets/laizy/home.png";
 import shotModes from "../../assets/laizy/mode-select.png";
+import shotClockwork from "../../assets/laizy/classic-clockwork.png";
+import shotCine from "../../assets/laizy/boss-cine.png";
+import shotVykraCombat from "../../assets/laizy/vykra-combat.png";
+import shotVykraClasses from "../../assets/laizy/vykra-classes.png";
+import shotVykraLobby from "../../assets/laizy/vykra-lobby.png";
+import shotPass from "../../assets/laizy/pass.png";
 import shotSkins from "../../assets/laizy/skins.png";
-import shotChallenges from "../../assets/laizy/challenges.png";
-import shotWeekly from "../../assets/laizy/challenge-weekly.png";
-import shotDaily from "../../assets/laizy/challenge-daily.png";
-import shotAstrarca from "../../assets/laizy/titan-astrarca.png";
-import shotChest from "../../assets/laizy/towers-chest.png";
-import shotClassic from "../../assets/laizy/classic.png";
-import shotRhythm from "../../assets/laizy/rhythm.png";
-import shotClasses from "../../assets/laizy/towers-classes.png";
-import shotFrost from "../../assets/laizy/titan-frost.png";
-import shotShrine from "../../assets/laizy/towers-shrine.png";
+import shotPrism from "../../assets/laizy/boss-prism.png";
+import shotClockBoss from "../../assets/laizy/boss-clock.png";
+import shotRhythm from "../../assets/laizy/rhythm-drop.png";
+import shotZen from "../../assets/laizy/zen-void.png";
 
 const overview = [
   { labelEn: "Project", labelEs: "Proyecto", valueEn: "Laizy" },
   { labelEn: "Category", labelEs: "Categoría", valueEn: "Video Game", valueEs: "Videojuego" },
-  { labelEn: "Genre", labelEs: "Género", valueEn: "Arcade · Dodge · Rhythm", valueEs: "Arcade · Esquivar · Ritmo" },
+  { labelEn: "Genre", labelEs: "Género", valueEn: "Arcade · Dodge · Roguelite · Rhythm", valueEs: "Arcade · Esquivar · Roguelite · Ritmo" },
   { labelEn: "Role", labelEs: "Rol", valueEn: "Solo developer — design, code & art direction", valueEs: "Desarrollador solo — diseño, código y dirección de arte" },
-  { labelEn: "Platforms", labelEs: "Plataformas", valueEn: "Windows · Linux · Web (desktop & mobile)", valueEs: "Windows · Linux · Web (escritorio y móvil)" },
+  { labelEn: "Platforms", labelEs: "Plataformas", valueEn: "Windows · Linux", valueEs: "Windows · Linux" },
   { labelEn: "Languages", labelEs: "Idiomas", valueEn: "English · Spanish", valueEs: "Inglés · Español" },
-  { labelEn: "Status", labelEs: "Estado", valueEn: "Live · v1.6", valueEs: "Publicado · v1.6" },
+  { labelEn: "Status", labelEs: "Estado", valueEn: "Live · v3.0.2", valueEs: "Publicado · v3.0.2" },
   { labelEn: "Download", labelEs: "Descarga", valueEn: "fryscco.itch.io/laizy", href: "https://fryscco.itch.io/laizy" },
   { labelEn: "Landing", labelEs: "Landing", valueEn: "ysc.com.ar/laizy", href: "https://ysc.com.ar/laizy" },
 ];
 
 const heroShots = [
-  { img: shotHome, alt: "Laizy — home screen", capEn: "Home: one big button, everything else one click away.", capEs: "Inicio: un botón grande y todo lo demás a un clic." },
-  { img: shotModes, alt: "Laizy — game mode select", capEn: "Four modes, same grid, same controls.", capEs: "Cuatro modos, la misma grilla y los mismos controles." },
-  { img: shotChallenges, alt: "Laizy — daily and weekly challenges", capEn: "Challenges: a new boss every day and a tougher one every week.", capEs: "Desafíos: un jefe nuevo cada día y uno más duro cada semana." },
-  { img: shotDaily, alt: "Laizy — Solaris, the daily challenge boss", capEn: "Solaris, the Phoenix — daily challenge.", capEs: "Solaris, el Fénix — desafío diario." },
-  { img: shotWeekly, alt: "Laizy — ERR0R, the weekly challenge boss", capEn: "ERR0R, the Monolith — weekly challenge with rule modifiers.", capEs: "ERR0R, el Monolito — desafío semanal con modificadores." },
-  { img: shotSkins, alt: "Laizy — skins collection", capEn: "Skins earned by reaching each zone, plus a shop paid with in-game coins.", capEs: "Skins que se ganan llegando a cada zona, y una tienda con monedas del juego." },
-  { img: heroImage, alt: "Laizy — the three-headed hydra", capEn: "Towers finale: the three-headed hydra on floor 50.", capEs: "Final de Towers: la hidra de tres cabezas en el piso 50." },
+  { img: shotHome, alt: "Laizy — home screen", capEn: "Home: Play front and center, with Sleep Pass, Vykra, Skins, Missions and Inventories one click away.", capEs: "Inicio: Jugar al centro, y Sleep Pass, Vykra, Skins, Misiones e Inventario a un clic." },
+  { img: shotModes, alt: "Laizy — game mode select", capEn: "Classic, Rhythm and Zen selection, plus 4-player online party, 2-player local co-op and optional Double or Nothing bet.", capEs: "Selección entre Clásico, Rhythm y Zen, más party online de 4, cooperativo local de 2 y apuesta opcional Doble o Nada." },
+  { img: shotClockwork, alt: "Laizy — Classic mode, Zone 9 The Clockworks", capEn: "Classic Zone 9 (The Clockworks) on the 2.5D tilted board.", capEs: "Clásico Zona 9 (La Relojería) sobre el tablero con perspectiva 2.5D." },
+  { img: shotCine, alt: "Laizy — interactive boss cinematic", capEn: "Interactive story cinematics introduce every Classic boss before the fight begins.", capEs: "Cinemáticas interactivas presentan la historia de cada jefe antes de arrancar la pelea." },
+  { img: heroImage, alt: "Laizy — Insomnia final boss fight", capEn: "Insomnia: three-stage final boss in Zone 10 (The Sleepless).", capEs: "Insomnio: jefe final de tres etapas en la Zona 10 (El Desvelo)." },
+  { img: shotVykraCombat, alt: "Laizy — Vykra co-op roguelite mode", capEn: "Vykra: grid action-roguelite mode with classes, waves, runes and minimap.", capEs: "Vykra: modo roguelite de acción en grilla con clases, oleadas, runas y minimapa." },
+  { img: shotPass, alt: "Laizy — Sleep Pass Season 1", capEn: "Sleep Pass Season 1 (Shadows of the Sleepless): 100 tiers across free and premium tracks.", capEs: "Sleep Pass Temporada 1 (Sombras del Desvelo): 100 niveles entre pista gratis y premium." },
 ];
 
 const gallery = [
-  { img: shotClassic, alt: "Laizy — Classic mode", capEn: "Classic: survive zone after zone, graze attacks to build combo.", capEs: "Clásico: sobreviví zona tras zona y rozá los ataques para sumar combo." },
-  { img: shotRhythm, alt: "Laizy — Rhythm mode", capEn: "Rhythm: attacks generated from the structure of any song.", capEs: "Ritmo: ataques generados a partir de la estructura de cualquier canción." },
-  { img: shotClasses, alt: "Laizy — Towers class select", capEn: "Towers: pick a class — Tank, Support or Damage.", capEs: "Towers: elegí una clase — Tanque, Soporte o Daño." },
-  { img: shotFrost, alt: "Laizy — Frost Colossus titan", capEn: "Titans take the whole top edge of the board.", capEs: "Los titanes ocupan todo el borde superior del tablero." },
-  { img: shotShrine, alt: "Laizy — Towers shrine", capEn: "Shrines: a breather with golden chests between floors.", capEs: "Santuarios: un respiro con cofres dorados entre pisos." },
-  { img: shotAstrarca, alt: "Laizy — Astrarca titan", capEn: "Astrarca, the observatory titan.", capEs: "Astrarca, el titán del observatorio." },
-  { img: shotChest, alt: "Laizy — Towers chest upgrades", capEn: "Chest upgrades shape your build floor by floor.", capEs: "Las mejoras de los cofres arman tu build piso a piso." },
+  { img: shotVykraClasses, alt: "Laizy — Vykra 8 classes", capEn: "Vykra: 8 playable classes, each with its own weapon, passive, 4 active skills and ultimate.", capEs: "Vykra: 8 clases jugables, cada una con arma propia, pasiva, 4 habilidades y definitiva." },
+  { img: shotVykraLobby, alt: "Laizy — Vykra co-op lobby", capEn: "Vykra co-op lobby for 1 to 4 players with 6-letter room codes.", capEs: "Lobby cooperativo de Vykra para 1 a 4 jugadores con códigos de sala de 6 letras." },
+  { img: shotPrism, alt: "Laizy — Prism Queen boss fight", capEn: "Prism Queen: multi-stage boss in Crystal Caverns with arena floor cutouts.", capEs: "Reina Prisma: jefe de múltiples fases en Cavernas de Cristal con recortes en el tablero." },
+  { img: shotClockBoss, alt: "Laizy — The Clockmaker boss fight", capEn: "The Clockmaker: sweeping hands and ticking grid patterns in Zone 9.", capEs: "El Relojero: manecillas giratorias y patrones sincronizados en la Zona 9." },
+  { img: shotRhythm, alt: "Laizy — Rhythm mode", capEn: "Rhythm: attacks, camera energy and light show generated from the structure of any song.", capEs: "Ritmo: ataques, cámara y show de luces generados desde la estructura de cualquier canción." },
+  { img: shotZen, alt: "Laizy — Zen mode, Serene Void", capEn: "Zen: 10 escalating atmospheric scenes with no bosses, ending at Serene Void.", capEs: "Zen: 10 escenarios atmosféricos que escalan sin jefes, cerrando en Vacío sereno." },
+  { img: shotSkins, alt: "Laizy — skins, trails, deaths & auras shop", capEn: "Shop & customization: 34 skins, 30 trails, 22 death effects and 7 multi-color auras.", capEs: "Tienda y personalización: 34 skins, 30 estelas, 22 efectos de muerte y 7 auras personalizables." },
 ];
 
 const sections = [
@@ -52,54 +52,54 @@ const sections = [
     num: "01", titleEn: "The Idea", titleEs: "La Idea",
     paragraphs: [
       { en: "Laizy started as a simple question: how much can a one-button-simple dodge game grow without losing the feeling of \"one more run\"?", es: "Laizy nació de una pregunta simple: ¿cuánto puede crecer un juego de esquivar sin perder la sensación de \"una partida más\"?" },
-      { en: "The core loop fits in a sentence — dodge everything, graze everything, last as long as you can — so every new system had to make that loop deeper, never more complicated to start.", es: "El loop principal entra en una frase — esquivá todo, rozá todo, aguantá lo que puedas — así que cada sistema nuevo tenía que hacerlo más profundo, nunca más difícil de arrancar." },
+      { en: "The core loop fits in a sentence — dodge everything, graze everything, survive as long as you can — so every new system, from a 10-zone story to an 8-class co-op roguelite, had to expand that loop without burying the instant readability of the grid.", es: "El loop principal entra en una frase — esquivá todo, rozá todo, aguantá lo que puedas — así que cada sistema nuevo, desde la historia de 10 zonas hasta un roguelite cooperativo de 8 clases, tuvo que expandir esa base sin perder la lectura instantánea de la grilla." },
     ],
   },
   {
     num: "02", titleEn: "The Game", titleEs: "El Juego",
     paragraphs: [
-      { en: "Laizy ships with four modes built on the same grid and the same controls.", es: "Laizy tiene cuatro modos construidos sobre la misma grilla y los mismos controles." },
+      { en: "By v3.0.2, Laizy ships with four distinct modes built on the same responsive movement and telegraphed hazard language, plus a full progression and customization layer.", es: "En su versión 3.0.2, Laizy incluye cuatro modos distintos sobre la misma base de movimiento y peligros telegrafiados, junto con un sistema completo de progresión y cosméticos." },
     ],
     bullets: [
-      { en: "Classic — endless zones with bosses, power-ups and floor weapons.", es: "Clásico — zonas infinitas con jefes, power-ups y armas del piso." },
-      { en: "Towers — 50 floors, three classes, chest upgrades, biomes and titan bosses that span the whole board.", es: "Towers — 50 pisos, tres clases, mejoras de cofres, biomas y jefes titanes que ocupan todo el tablero." },
-      { en: "Rhythm — load any song and the game builds a level from its beat, sections and drops.", es: "Ritmo — cargás cualquier canción y el juego arma un nivel según su ritmo, sus secciones y sus drops." },
-      { en: "Challenges — daily and weekly bosses with stages, seals and rule modifiers, solo or in a party of four.", es: "Desafíos — jefes diarios y semanales con etapas, sellos y modificadores de reglas, solo o en party de cuatro." },
+      { en: "Classic — 10 handcrafted story zones (Meadow to The Sleepless) with 9 power-ups, optional Double-or-Nothing bets, floor weapons, interactive boss cinematics, 10 unique bosses and an Infinite Mode unlocked after defeating Insomnia. Playable solo, in 2-player local co-op or 4-player online party.", es: "Clásico — 10 zonas con historia (de Pradera a El Desvelo), 9 power-ups, apuesta opcional Doble o Nada, armas de arena, cinemáticas interactivas, 10 jefes únicos y un Modo Infinito al vencer a Insomnio. Jugable solo, en cooperativo local de a 2 o party online de hasta 4." },
+      { en: "Vykra — an action-roguelite mode for 1 to 4 players across 5 linked stages (Fallen Courtyard to Throne of Sleeplessness), featuring 8 classes with level 3 and 5 skill variants, 16 upgradeable build items bought with Feathers during Peace Pauses, and 5 massive bosses.", es: "Vykra — modo roguelite de acción para 1 a 4 jugadores en 5 escenarios encadenados (de Patio Derrumbado a Trono del Desvelo), con 8 clases y variantes de habilidades en niveles 3 y 5, 16 objetos mejorables comprados con Plumas en las Pausas de Paz y 5 jefes gigantes." },
+      { en: "Rhythm — drop any local audio file (MP3, WAV, OGG, FLAC, M4A, AAC, OPUS) and the game builds a 3-difficulty beat-synced choreography from its verses, build-ups and drops, streamable in real time to a 4-player online party.", es: "Ritmo — soltás cualquier archivo de audio local (MP3, WAV, OGG, FLAC, M4A, AAC, OPUS) y el juego arma una coreografía en 3 dificultades según sus estrofas, subidas y drops, transmitible en vivo a una party online de 4." },
+      { en: "Zen — 10 escalating atmospheric scenarios with 3 lives, custom board cutouts and no bosses, letting players resume from any unlocked scene.", es: "Zen — 10 escenarios atmosféricos que escalan en dificultad con 3 vidas, tableros recortados y sin jefes, eligiendo desde qué escena desbloqueada arrancar." },
+      { en: "Progression & Cosmetics — Sleep Pass Season 1 (Shadows of the Sleepless, 100 levels), 34 skins (zone unlocks, Pass, Shop & Creators), 30 trails, 22 death effects, 7 customizable auras, searchable inventory, hourly/daily/weekly missions and coin-to-shard exchange.", es: "Progresión y Cosméticos — Sleep Pass Temporada 1 (Sombras del Desvelo, 100 niveles), 34 skins (zonas, Pase, Tienda y Creators), 30 estelas, 22 efectos de muerte, 7 auras personalizables, inventario con buscador, misiones por hora/día/semana y mercado de cambio a shards." },
     ],
   },
   {
     num: "03", titleEn: "Engineering & Architecture", titleEs: "Ingeniería y Arquitectura",
     paragraphs: [
-      { en: "The game is plain JavaScript bundled with esbuild and rendered on three stacked Canvas 2D layers — background, game and HUD — at a fixed 1280×720 resolution that scales to any screen.", es: "El juego está hecho en JavaScript puro, empaquetado con esbuild y dibujado en tres capas de Canvas 2D apiladas — fondo, juego y HUD — a una resolución fija de 1280×720 que se escala a cualquier pantalla." },
-      { en: "The same bundle runs in three places: inside Electron for the Windows and Linux builds, and as an installable web app with a service worker that caches everything for offline play.", es: "El mismo bundle corre en tres lugares: dentro de Electron para las versiones de Windows y Linux, y como web app instalable con un service worker que guarda todo para jugar sin conexión." },
-      { en: "Online features run on Cloudflare Workers with a D1 database: accounts without passwords, weekly and all-time leaderboards, friends, profiles and a nightly cron that pays out weekly prizes and cleans old boards.", es: "Lo online corre en Cloudflare Workers con una base D1: cuentas sin contraseña, rankings semanales e históricos, amigos, perfiles y un cron nocturno que reparte los premios semanales y limpia los rankings viejos." },
+      { en: "The client is vanilla modular JavaScript bundled with esbuild and rendered across three stacked Canvas 2D layers — background, game and HUD — at a fixed 1280×720 logical resolution with optional 2.5D CSS perspective tilting and synthesized Web Audio music and SFX.", es: "El cliente está escrito en JavaScript modular puro, empaquetado con esbuild y renderizado sobre tres capas Canvas 2D apiladas — fondo, juego y HUD — a 1280×720 lógico con perspectiva 2.5D opcional por CSS y música y efectos sintetizados con Web Audio." },
+      { en: "The same codebase powers Electron desktop builds for Windows (NSIS installer) and Linux (AppImage built via WSL), with automated GitHub Releases delta-style updates.", es: "La misma base de código alimenta los builds de escritorio en Electron para Windows (instalador NSIS) y Linux (AppImage armado en WSL), con actualizaciones automáticas vía GitHub Releases." },
+      { en: "Multiplayer runs peer-to-peer over PeerJS WebRTC with 6-letter room codes (including live audio chunk streaming for Rhythm and host-authoritative snapshot sync for Vykra), while Cloudflare Workers + D1 handle accounts, cloud saves, friend lists, world/weekly leaderboards and nightly reward crons.", es: "El multijugador corre peer-to-peer sobre PeerJS WebRTC con códigos de sala de 6 letras (incluyendo transmisión de audio en vivo para Rhythm y simulación autoritativa en el host con snapshots para Vykra), mientras Cloudflare Workers + D1 manejan cuentas, guardado en la nube, amigos, rankings mundiales/semanales y crons nocturnos." },
     ],
   },
   {
     num: "04", titleEn: "Technical Highlights", titleEs: "Aspectos Técnicos Destacados",
     bullets: [
-      { en: "Audio analysis that detects beats, sections, drops and mood to choreograph attacks, camera moves and color palettes.", es: "Análisis de audio que detecta beats, secciones, drops y clima para coreografiar ataques, movimientos de cámara y paletas de color." },
-      { en: "Co-op parties of up to four players with replicated hazards and a single shared leaderboard entry per party.", es: "Parties cooperativas de hasta cuatro jugadores con peligros replicados y una sola entrada de ranking por party." },
-      { en: "Fairness rules in boss patterns: every attack guarantees a safe tile near each player.", es: "Reglas de justicia en los patrones de los jefes: cada ataque garantiza una casilla segura cerca de cada jugador." },
-      { en: "Abuse-resistant backend: rate limiting, payload caps, plausibility checks on scores and writes only when a run beats your best.", es: "Backend resistente al abuso: rate limiting, límite de tamaño, chequeos de plausibilidad de puntajes y escrituras solo cuando una partida supera tu récord." },
-      { en: "Touch controls built for landscape phones: swipe to move with no delay, hold to keep going, tap to aim.", es: "Controles táctiles pensados para celulares en horizontal: deslizar para moverse sin demora, mantener para seguir avanzando y tocar para apuntar." },
-      { en: "Automatic recovery from GPU context loss, plus lighter particle effects on mobile.", es: "Recuperación automática cuando se pierde el contexto de la GPU, y efectos de partículas más livianos en móvil." },
-      { en: "Linux AppImage assembled through WSL from the same build pipeline as the Windows executable.", es: "AppImage de Linux armado a través de WSL desde el mismo pipeline que el ejecutable de Windows." },
+      { en: "Client-side FFT and song structure analyzer that detects beats, BPM, drops and mood to choreograph Rhythm routines and switch fast tracks to half-time automatically.", es: "Analizador FFT y de estructura musical en el cliente que detecta beats, BPM, drops y clima para coreografiar Rhythm y pasar canciones rápidas a medio tiempo automáticamente." },
+      { en: "Vykra host-authoritative simulation with flow-field pathfinding, per-skill build modifiers, Peace Pause shop rolls and snapshot delta replication for 4-player co-op.", es: "Simulación autoritativa en el host para Vykra con pathfinding por flow-field, modificadores por nivel de habilidad, tienda en Pausas de Paz y replicación por snapshots para 4 jugadores." },
+      { en: "Fairness guarantees in Classic boss patterns: every strike calculates walkable escape pads near each player so high-speed chaos stays readable and fair.", es: "Reglas de justicia en los jefes del Clásico: cada ataque garantiza casillas seguras de escape cerca del jugador para que el caos siga siendo justo y legible." },
+      { en: "End-to-end release pipeline (npm run release) that builds Windows NSIS and Linux AppImage installers, publishes to itch.io via Butler, creates GitHub Releases and pushes localized EN/ES patch notes to the Workers API.", es: "Pipeline de release automatizado (npm run release) que genera instaladores Windows NSIS y Linux AppImage, sube a itch.io con Butler, publica GitHub Releases y envía notas localizadas ES/EN a la API de Workers." },
+      { en: "Cloud save sync, abuse-resistant score submission (rate limits, payload caps and plausibility checks) and Polar checkout integration for optional shard packs.", es: "Sincronización de progreso en la nube, validación de puntajes resistente al abuso (rate limits, topes y chequeos de plausibilidad) e integración con Polar para packs de shards opcionales." },
+      { en: "Landscape mobile touch controls (zero-delay swipe, hold-to-move, tap-to-aim) with automatic GPU context loss recovery and lighter mobile particle budgets.", es: "Controles táctiles para móvil en horizontal (deslizar sin demora, mantener para avanzar, tocar para apuntar) con recuperación automática de pérdida de contexto GPU." },
     ],
   },
   {
     num: "05", titleEn: "Design Decisions", titleEs: "Decisiones de Diseño",
     paragraphs: [
-      { en: "Every screen is readable at a glance: one primary action, big type and colors that tell you what is safe and what hurts before you read a single word.", es: "Cada pantalla se entiende de un vistazo: una acción principal, tipografía grande y colores que te dicen qué es seguro y qué lastima antes de leer una sola palabra." },
-      { en: "Difficulty comes from patterns, not from unfair surprises. Attacks telegraph first, and grazing them is rewarded instead of punished.", es: "La dificultad viene de los patrones, no de sorpresas injustas. Los ataques avisan antes, y rozarlos se premia en vez de castigarse." },
-      { en: "Mobile plays strictly in landscape, so the board, the HUD and the muscle memory stay the same on every device.", es: "En el celular se juega siempre en horizontal, así el tablero, el HUD y la memoria muscular son los mismos en cualquier dispositivo." },
+      { en: "Every screen is readable at a glance: one primary action, clear hierarchy and a shared four-state floor language (warning, charge, impact, safe) across all modes.", es: "Cada pantalla se entiende de un vistazo: una acción principal, jerarquía clara y un mismo lenguaje visual de cuatro estados en el piso (aviso, carga, impacto, segura) en todos los modos." },
+      { en: "Risk-reward drives the skill ceiling: grazing hazards without getting hit feeds your combo multiplier, and optional Double-or-Nothing bets raise the stakes before a Classic run.", es: "El riesgo-recompensa marca el techo de habilidad: rozar peligros sin recibir impacto sube tu multiplicador de combo, y la apuesta opcional Doble o Nada sube la tensión antes de arrancar en Clásico." },
+      { en: "Even complex additions like Vykra's 8-class skill trees and the 100-tier Sleep Pass stay snappy through keyboard-first navigation, instant tooltips and a searchable inventory.", es: "Incluso los sistemas más grandes como las 8 clases de Vykra y los 100 niveles del Sleep Pass se mantienen ágiles con navegación por teclado, tooltips claros e inventario con buscador." },
     ],
   },
   {
     num: "06", titleEn: "The Outcome", titleEs: "El Resultado",
     paragraphs: [
-      { en: "Laizy grew from a prototype into a complete game with a shop, skins, missions, daily streaks, an online community layer and releases for Windows, Linux and the web.", es: "Laizy pasó de ser un prototipo a un juego completo con tienda, skins, misiones, rachas diarias, una capa online para la comunidad y versiones para Windows, Linux y la web." },
-      { en: "It is published on itch.io and keeps evolving through regular updates and devlogs.", es: "Está publicado en itch.io y sigue creciendo con actualizaciones y devlogs frecuentes." },
+      { en: "Laizy evolved from a single-grid prototype into a full v3.0.2 release spanning 4 game modes, 15 bosses total (10 Classic + 5 Vykra), 34 skins, Sleep Pass Season 1, local and online multiplayer, cloud saves and multi-platform distribution.", es: "Laizy pasó de un prototipo en una grilla a un lanzamiento v3.0.2 completo con 4 modos de juego, 15 jefes en total (10 de Clásico + 5 de Vykra), 34 skins, Sleep Pass Temporada 1, multijugador local y online, guardado en la nube y distribución multiplataforma." },
+      { en: "It is live on itch.io for Windows and Linux, and continuously updated through its automated release pipeline.", es: "Está publicado en itch.io para Windows y Linux, y en evolución continua con su pipeline automático de releases." },
     ],
   },
 ];
@@ -110,14 +110,14 @@ const sections = [
   categoryEn="Video Game"
   categoryEs="Videojuego"
   title="Laizy"
-  taglineEn="Dodge everything. Graze everything. Last as long as you can."
+  taglineEn="Dodge everything. Graze everything. Survive as long as you can."
   taglineEs="Esquivá todo. Rozá todo. Aguantá lo que puedas."
-  introEn="An arcade dodge game designed and built solo — four game modes, titan bosses, songs turned into levels, online co-op and world leaderboards, playable on Windows, Linux and the web."
-  introEs="Un juego arcade de esquivar diseñado y desarrollado solo — cuatro modos de juego, jefes titanes, canciones convertidas en niveles, cooperativo online y rankings mundiales, jugable en Windows, Linux y la web."
+  introEn="An arcade dodge & co-op roguelite game designed and built solo — 10-zone Classic story, 8-class Vykra mode, songs turned into Rhythm levels, 10-scene Zen, Sleep Pass Season 1, local & online co-op on Windows and Linux."
+  introEs="Un juego arcade de esquivar y roguelite cooperativo diseñado y desarrollado solo — historia Clásica de 10 zonas, modo Vykra de 8 clases, canciones convertidas en niveles de Ritmo, Zen de 10 escenarios, Sleep Pass Temporada 1, cooperativo local y online en Windows y Linux."
   domain="fryscco.itch.io/laizy"
   domainUrl="https://fryscco.itch.io/laizy"
   heroImage={heroImage}
-  heroAlt="Laizy — Towers mode, final boss fight against the three-headed hydra"
+  heroAlt="Laizy — Insomnia final boss fight in Zone 10 (The Sleepless)"
   overview={overview}
   heroShots={heroShots}
   gallery={gallery}
@@ -125,8 +125,5 @@ const sections = [
   websiteUrl="https://fryscco.itch.io/laizy"
   websiteLabel="Download on itch.io"
   websiteLabelEs="Descargar en itch.io"
-  repoUrl="https://laizy.laizy-api.workers.dev"
-  repoLabel="Play in the browser"
-  repoLabelEs="Jugar en el navegador"
-  links={[{ href: "https://ysc.com.ar/laizy", en: "Game landing", es: "Landing del juego" }]}
+  links={[{ href: "/laizy", en: "Game landing", es: "Landing del juego" }]}
 />

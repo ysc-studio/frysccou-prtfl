@@ -4,41 +4,62 @@ import Bi from "../../components/sign/Bi.astro";
 import LangSwitch from "../../components/LangSwitch.astro";
 import { Image } from "astro:assets";
 import logo from "../../assets/laizy/wordmark.png";
-import shotClassic from "../../assets/laizy/classic.png";
+import shotClassic from "../../assets/laizy/classic-clockwork.png";
+import shotVykra from "../../assets/laizy/vykra-combat.png";
+import shotVykraClasses from "../../assets/laizy/vykra-classes.png";
+import shotVykraLobby from "../../assets/laizy/vykra-lobby.png";
 import shotRhythm from "../../assets/laizy/rhythm-drop.png";
-import shotZen from "../../assets/laizy/zen.png";
+import shotZen from "../../assets/laizy/zen-void.png";
+import shotPass from "../../assets/laizy/pass.png";
+import shotInsomnia from "../../assets/laizy/boss-insomnia.png";
 import "../../styles/laizy.css";
 
 const DOWNLOAD = "https://fryscco.itch.io/laizy";
-const VERSION = "1.7.0";
+const VERSION = "3.0.2";
 
 const skins = [
-  { f: "laizy", n: "Laizy", r: "comun", en: "The original, sleepy", es: "El original, con sueño" },
-  { f: "mika", n: "Mika", r: "rara", en: "Cat girl", es: "Chica gata" },
-  { f: "kage", n: "Kage", r: "rara", en: "Shadow ninja", es: "Ninja de las sombras" },
-  { f: "kitsune", n: "Kitsune", r: "rara", en: "Fox spirit", es: "Espíritu zorro" },
-  { f: "lumi", n: "Lumi", r: "rara", en: "Magical girl", es: "Chica mágica" },
-  { f: "yuki", n: "Yuki", r: "epica", en: "Ice princess", es: "Princesa de hielo" },
-  { f: "glitch", n: "Glitch", r: "epica", en: "Cyberpunk hacker", es: "Hacker cyberpunk" },
-  { f: "akuma", n: "Akuma", r: "epica", en: "Fire oni", es: "Oni de fuego" },
-  { f: "capitan-cubo", n: "Capitán Cubo", r: "epica", en: "Superhero", es: "Superhéroe" },
-  { f: "doctor-cubico", n: "Doctor Cúbico", r: "epica", en: "Supervillain", es: "Supervillano" },
-  { f: "unidad-07", n: "Unidad-07", r: "epica", en: "Combat robot", es: "Robot de combate" },
-  { f: "conde-noct", n: "Conde Noct", r: "epica", en: "Vampire", es: "Vampiro" },
-  { f: "ronin", n: "Ronin", r: "epica", en: "Wandering samurai", es: "Samurái errante" },
-  { f: "seraphine", n: "Seraphine", r: "legendaria", en: "Guardian angel", es: "Ángel guardián" },
-  { f: "abismo", n: "Abismo", r: "legendaria", en: "Demon", es: "Demonio" },
-  { f: "shinigami", n: "Shinigami", r: "legendaria", en: "God of death", es: "Dios de la muerte" },
-  { f: "rey-dorado", n: "Rey Dorado", r: "mitica", en: "The ultimate reward", es: "La recompensa máxima" },
+  { f: "laizy.webp", n: "Laizy", r: "comun", en: "The original, sleepy", es: "El original, con sueño" },
+  { f: "mika.webp", n: "Mika", r: "rara", en: "Cat girl · Zone 1", es: "Chica gata · Zona 1" },
+  { f: "kage.webp", n: "Kage", r: "rara", en: "Shadow ninja · Zone 2", es: "Ninja de las sombras · Zona 2" },
+  { f: "yuki.webp", n: "Yuki", r: "epica", en: "Ice princess · Zone 3", es: "Princesa de hielo · Zona 3" },
+  { f: "glitch.webp", n: "Glitch", r: "epica", en: "Cyberpunk hacker · Zone 4", es: "Hacker cyberpunk · Zona 4" },
+  { f: "akuma.webp", n: "Akuma", r: "epica", en: "Fire oni · Zone 5", es: "Oni de fuego · Zona 5" },
+  { f: "seraphim.webp", n: "Seraphine", r: "legendaria", en: "Guardian angel · Zone 6", es: "Ángel guardián · Zona 6" },
+  { f: "nyx.webp", n: "Nyx", r: "legendaria", en: "Abyss creature · Zone 7", es: "Criatura del abismo · Zona 7" },
+  { f: "geode.webp", n: "Geode", r: "legendaria", en: "Crystal daughter · Zone 8", es: "Hija del cristal · Zona 8" },
+  { f: "cogwheel.webp", n: "Cogwheel", r: "mitica", en: "Keeper of time · Zone 9", es: "Guardiana del tiempo · Zona 9" },
+  { f: "vigil.webp", n: "Vigil", r: "mitica", en: "The last watch · Zone 10", es: "La última guardia · Zona 10" },
+  { f: "laizy_desvelo.webp", n: "Laizy del Desvelo", r: "mitica", en: "Sleep Pass S1 Lv. 100", es: "Sleep Pass T1 Nv. 100" },
+  { f: "somnolienta.webp", n: "Somnolienta", r: "rara", en: "Sleep Pass · Free", es: "Sleep Pass · Gratis" },
+  { f: "nocturna.webp", n: "Nocturna", r: "epica", en: "Sleep Pass · Premium", es: "Sleep Pass · Premium" },
+  { f: "cafeina.webp", n: "Cafeína", r: "epica", en: "Sleep Pass · Premium", es: "Sleep Pass · Premium" },
+  { f: "pijama_de_medianoche.webp", n: "Pijama de Medianoche", r: "rara", en: "Sleep Pass · Free", es: "Sleep Pass · Gratis" },
+  { f: "sonambula.webp", n: "Sonámbula", r: "epica", en: "Sleep Pass · Premium", es: "Sleep Pass · Premium" },
+  { f: "luz_de_vela.webp", n: "Luz de Vela", r: "rara", en: "Sleep Pass · Free", es: "Sleep Pass · Gratis" },
+  { f: "estatica.webp", n: "Estática", r: "epica", en: "Sleep Pass · Premium", es: "Sleep Pass · Premium" },
+  { f: "insomne.webp", n: "Insomne", r: "epica", en: "Sleep Pass · Premium", es: "Sleep Pass · Premium" },
+  { f: "amanecer_robado.webp", n: "Amanecer Robado", r: "rara", en: "Sleep Pass · Free", es: "Sleep Pass · Gratis" },
+  { f: "kitsune.webp", n: "Kitsune", r: "rara", en: "Fox spirit", es: "Espíritu zorro" },
+  { f: "lumi.webp", n: "Lumi", r: "rara", en: "Magical girl", es: "Chica mágica" },
+  { f: "capitan cubo.webp", n: "Capitán Cubo", r: "epica", en: "Superhero", es: "Superhéroe" },
+  { f: "doctor cubico.webp", n: "Doctor Cúbico", r: "epica", en: "Supervillain", es: "Supervillano" },
+  { f: "unidad-07.webp", n: "Unidad-07", r: "epica", en: "Combat robot", es: "Robot de combate" },
+  { f: "cond noct.webp", n: "Conde Noct", r: "epica", en: "Vampire", es: "Vampiro" },
+  { f: "ronin.webp", n: "Ronin", r: "epica", en: "Wandering samurai", es: "Samurái errante" },
+  { f: "abismo.webp", n: "Abismo", r: "legendaria", en: "Demon", es: "Demonio" },
+  { f: "shinigami.webp", n: "Shinigami", r: "legendaria", en: "God of death", es: "Dios de la muerte" },
+  { f: "golden-laizy.webp", n: "Rey Dorado", r: "mitica", en: "The ultimate reward", es: "La recompensa máxima" },
+  { f: "frysco.webp", n: "Frysco", r: "creator", en: "Creator · @Frysco", es: "Creador · @Frysco" },
+  { f: "mono-juega.webp", n: "Mono Juega", r: "creator", en: "Creator · @Mono Juega", es: "Creador · @Mono Juega" },
 ];
 ---
 
 <Layout
   title="Laizy — Dodge everything · A game by YSC"
-  description="Laizy is a grid-dodging game by YSC: lasers, saws and bombs you read on the floor, zones with bosses, levels choreographed from your own music, a calm Zen mode and online parties of up to 4. Free for Windows, Linux and the web."
+  description="Laizy is a grid-dodging arcade game by YSC: 10-zone Classic story with 10 bosses and an infinite loop, Vykra 8-class co-op roguelite, Rhythm levels built from your music, 10-scene Zen mode, Sleep Pass Season 1, 2P local co-op and 4P online parties. Free for Windows and Linux."
   image="/laizy/og.png"
-  imageWidth={1600}
-  imageHeight={900}
+  imageWidth={1280}
+  imageHeight={720}
   imageAlt="Laizy — a game by YSC"
 >
   <div class="lz">
@@ -49,8 +70,9 @@ const skins = [
         </a>
         <nav class="lz-nav">
           <a class="lz-nav-link" href="#modos"><Bi en="Modes" es="Modos" /></a>
+          <a class="lz-nav-link" href="#vykra">Vykra</a>
           <a class="lz-nav-link" href="#rhythm">Rhythm</a>
-          <a class="lz-nav-link" href="#party"><Bi en="Online" es="Online" /></a>
+          <a class="lz-nav-link" href="#party"><Bi en="Co-op" es="Co-op" /></a>
           <a class="lz-nav-link" href="#skins">Skins</a>
           <a class="lz-nav-dl" href="#descargar"><Bi en="Download" es="Descargar" /></a>
           <LangSwitch enId="lz-lang-en" esId="lz-lang-es" />
@@ -78,23 +100,23 @@ const skins = [
           <h1 class="lz-h1">
             <span class="lz-split"><Bi en="Dodge everything." es="Esquiva todo." /></span>
             <span class="lz-split hl"><Bi en="Graze everything." es="Roza todo." /></span>
-            <span class="lz-split"><Bi en="Dance it all." es="Báilalo todo." /></span>
+            <span class="lz-split"><Bi en="Survive as long as you can." es="Aguanta lo que puedas." /></span>
           </h1>
           <p class="lz-lead">
             <Bi
-              en="A grid-dodging game where every attack is written on the floor before it lands. Three modes: zones with a boss at the end of each one, levels choreographed from your own music and a calm Zen mode, plus online parties of up to four."
-              es="Un juego de esquivar en una cuadrícula donde cada ataque se avisa en el piso antes de golpear. Tres modos: zonas con un jefe al final de cada una, niveles coreografiados con tu propia música y un modo Zen tranquilo, además de partidas online de hasta cuatro."
+              en="A grid-dodging arcade game where every attack is telegraphed on the floor before it hits. Four modes — 10-zone Classic story with 10 bosses, Vykra 8-class co-op roguelite, Rhythm levels built from your music and 10-scene Zen — plus 2-player local co-op and 4-player online parties."
+              es="Un juego arcade de esquivar en una cuadrícula donde cada ataque se avisa en el piso antes de golpear. Cuatro modos — Clásico de 10 zonas con historia y 10 jefes, Vykra roguelite cooperativo de 8 clases, Rhythm armado con tu música y Zen de 10 escenarios — además de cooperativo local para 2 y parties online de hasta 4."
             />
           </p>
           <div class="lz-cta">
-            <a class="lz-btn lz-btn-hero" href={DOWNLOAD} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="lz-btn-txt"><b><Bi en="Download the full game" es="Descargar el juego completo" /></b><small><Bi en="Free · Windows · on itch.io" es="Gratis · Windows · en itch.io" /></small></span></a>
+            <a class="lz-btn lz-btn-hero" href={DOWNLOAD} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="lz-btn-txt"><b><Bi en="Download v3.0.2" es="Descargar v3.0.2" /></b><small><Bi en="Free · Windows & Linux · itch.io" es="Gratis · Windows y Linux · itch.io" /></small></span></a>
           </div>
-          <p class="lz-dl-meta"><Bi en="Windows 10 / 11 · 64-bit · ~90 MB · no install needed" es="Windows 10 / 11 · 64 bits · ~90 MB · no hace falta instalar" /></p>
+          <p class="lz-dl-meta"><Bi en="Windows (Installer + Auto-Updater) · Linux (AppImage) · ES & EN" es="Windows (Instalador + Auto-Updater) · Linux (AppImage) · ES y EN" /></p>
         </div>
 
         <div class="lz-demo" id="demo" data-rv>
           <div class="lz-demo-top">
-            <span class="lz-demo-title"><Bi en="Mini demo · the full game is a download" es="Mini demo · el juego completo se descarga" /></span>
+            <span class="lz-demo-title"><Bi en="Mini demo · full game on desktop" es="Mini demo · juego completo en PC" /></span>
             <span class="lz-demo-stats">
               <span class="lz-chip"><Bi en="Dodged" es="Esquivados" /> <b id="lz-score">0</b></span>
               <span class="lz-chip"><Bi en="Best" es="Récord" /> <b id="lz-best">0</b></span>
@@ -111,8 +133,8 @@ const skins = [
 
     <div class="lz-marquee" aria-hidden="true">
       <div class="lz-marquee-track" id="lz-marquee">
-        <span><Bi en="DODGE" es="ESQUIVA" /></span><span><Bi en="6 ZONES" es="6 ZONAS" /></span><span><Bi en="BOSSES" es="JEFES" /></span><span><Bi en="YOUR MUSIC" es="TU MÚSICA" /></span><span>ZEN</span><span><Bi en="ONLINE PARTY" es="PARTY ONLINE" /></span><span>ES · EN</span>
-        <span><Bi en="DODGE" es="ESQUIVA" /></span><span><Bi en="6 ZONES" es="6 ZONAS" /></span><span><Bi en="BOSSES" es="JEFES" /></span><span><Bi en="YOUR MUSIC" es="TU MÚSICA" /></span><span>ZEN</span><span><Bi en="ONLINE PARTY" es="PARTY ONLINE" /></span><span>ES · EN</span>
+        <span><Bi en="DODGE" es="ESQUIVA" /></span><span><Bi en="10 ZONES" es="10 ZONAS" /></span><span><Bi en="10 BOSSES" es="10 JEFES" /></span><span>VYKRA CO-OP</span><span><Bi en="YOUR MUSIC" es="TU MÚSICA" /></span><span>ZEN</span><span>SLEEP PASS</span><span><Bi en="ONLINE & 2P LOCAL" es="ONLINE Y 2P LOCAL" /></span><span>ES · EN</span>
+        <span><Bi en="DODGE" es="ESQUIVA" /></span><span><Bi en="10 ZONES" es="10 ZONAS" /></span><span><Bi en="10 BOSSES" es="10 JEFES" /></span><span>VYKRA CO-OP</span><span><Bi en="YOUR MUSIC" es="TU MÚSICA" /></span><span>ZEN</span><span>SLEEP PASS</span><span><Bi en="ONLINE & 2P LOCAL" es="ONLINE Y 2P LOCAL" /></span><span>ES · EN</span>
       </div>
     </div>
 
@@ -138,48 +160,113 @@ const skins = [
     <section class="lz-sec lz-modes" id="modos">
       <div class="lz-wrap">
         <div class="lz-head-block" data-rv>
-          <span class="lz-eyebrow"><Bi en="Three ways to play" es="Tres formas de jugar" /></span>
+          <span class="lz-eyebrow"><Bi en="Four ways to play" es="Cuatro formas de jugar" /></span>
           <h2 class="lz-h2"><Bi en="Pick your" es="Elige tu" /> <em><Bi en="chaos." es="caos." /></em></h2>
         </div>
         <div class="lz-tabs" role="tablist" data-rv>
           <button class="lz-tab" role="tab" id="tab-classic" aria-controls="panel-classic" aria-selected="true" style="--tc:#ffd23f"><Bi en="Classic" es="Clásico" /></button>
+          <button class="lz-tab" role="tab" id="tab-vykra" aria-controls="panel-vykra" aria-selected="false" style="--tc:#9dff2e">Vykra</button>
           <button class="lz-tab" role="tab" id="tab-rhythm" aria-controls="panel-rhythm" aria-selected="false" style="--tc:#ff3d9a">Rhythm</button>
           <button class="lz-tab" role="tab" id="tab-zen" aria-controls="panel-zen" aria-selected="false" style="--tc:#ffb3c6">Zen</button>
         </div>
 
         <div class="lz-panel is-in" role="tabpanel" id="panel-classic" aria-labelledby="tab-classic" style="--tc:#ffd23f">
-          <div class="lz-shot" data-tilt style="--sc1:#3a2f6a;--sc2:#15141f;--sb:#ffd23f">
-            <span class="lz-shot-badge"><Bi en="Zone 4 · Neon" es="Zona 4 · Neón" /></span>
-            <Image src={shotClassic} alt="Laizy classic mode" width={1600} height={900} quality={82} />
+          <div class="lz-shot" data-tilt style="--sc1:#8a6024;--sc2:#15141f;--sb:#ffd23f">
+            <span class="lz-shot-badge"><Bi en="Zone 9 · The Clockworks" es="Zona 9 · La Relojería" /></span>
+            <Image src={shotClassic} alt="Laizy Classic mode — Zone 9 The Clockworks" width={1280} height={720} quality={85} />
           </div>
           <div class="lz-panel-copy">
             <h3><Bi en="Classic" es="Clásico" /></h3>
-            <p class="lz-p"><Bi en="Zone by zone, from the Meadow to the Void. Lasers, saws and bombs keep coming faster, and graze combos multiply your score. At the end of every zone, a boss is waiting." es="Zona por zona, de la Pradera al Vacío. Láseres, sierras y bombas cada vez más rápido, y los roces multiplican tu puntaje. Al final de cada zona te espera un jefe." /></p>
-            <div class="lz-tags"><span class="lz-tag"><Bi en="6 zones" es="6 zonas" /></span><span class="lz-tag"><Bi en="5 bosses" es="5 jefes" /></span><span class="lz-tag"><Bi en="Graze combos" es="Combos de roce" /></span><span class="lz-tag">Power-ups</span></div>
+            <p class="lz-p"><Bi en="Ten handcrafted zones from the Meadow to The Sleepless, on a 2.5D tilted board. Lasers, saws and bombs speed up, graze combos multiply your score, and each zone ends with a story boss cinematic and fight. Beat Insomnia to unlock Infinite Mode." es="Diez zonas hechas a mano desde la Pradera hasta El Desvelo, sobre un tablero con perspectiva 2.5D. Láseres, sierras y bombas aceleran, los roces multiplican tu puntaje y cada zona cierra con cinemática y pelea contra un jefe. Al vencer a Insomnio desbloqueás el Modo Infinito." /></p>
+            <div class="lz-tags"><span class="lz-tag"><Bi en="10 zones & 10 bosses" es="10 zonas y 10 jefes" /></span><span class="lz-tag"><Bi en="Infinite Mode" es="Modo Infinito" /></span><span class="lz-tag"><Bi en="9 power-ups" es="9 power-ups" /></span><span class="lz-tag"><Bi en="Double or nothing" es="Doble o nada" /></span></div>
+          </div>
+        </div>
+
+        <div class="lz-panel" role="tabpanel" id="panel-vykra" aria-labelledby="tab-vykra" style="--tc:#9dff2e" hidden>
+          <div class="lz-shot" data-tilt style="--sc1:#294a18;--sc2:#100e19;--sb:#9dff2e">
+            <span class="lz-shot-badge"><Bi en="Stage 1 · Fallen Courtyard" es="Escenario 1 · Patio Derrumbado" /></span>
+            <Image src={shotVykra} alt="Laizy Vykra co-op roguelite mode" width={1280} height={720} quality={85} />
+          </div>
+          <div class="lz-panel-copy">
+            <h3>Vykra</h3>
+            <p class="lz-p"><Bi en="An action-roguelite mode on the grid for 1 to 4 players. Pick one of 8 classes, fight waves and elites across 5 linked stages, buy and upgrade 16 items with Feathers during Peace Pauses and take down 5 massive stage bosses." es="Un modo roguelite de acción en la grilla para 1 a 4 jugadores. Elegí una de 8 clases, peleá contra oleadas y élites a lo largo de 5 escenarios encadenados, comprá y mejorá 16 objetos con Plumas en las Pausas de Paz y derrotá a 5 jefes gigantes." /></p>
+            <div class="lz-tags"><span class="lz-tag"><Bi en="8 classes" es="8 clases" /></span><span class="lz-tag"><Bi en="5 stages & bosses" es="5 escenarios y jefes" /></span><span class="lz-tag"><Bi en="16 build items" es="16 objetos" /></span><span class="lz-tag"><Bi en="1–4 players online" es="1–4 jugadores online" /></span></div>
           </div>
         </div>
 
         <div class="lz-panel" role="tabpanel" id="panel-rhythm" aria-labelledby="tab-rhythm" style="--tc:#ff3d9a" hidden>
           <div class="lz-shot" data-tilt style="--sc1:#3a1060;--sc2:#0d0820;--sb:#ff3d9a">
-            <span class="lz-shot-badge">Drop</span>
-            <Image src={shotRhythm} alt="Laizy rhythm mode" width={1600} height={900} quality={82} />
+            <span class="lz-shot-badge">Drop · 128 BPM</span>
+            <Image src={shotRhythm} alt="Laizy rhythm mode" width={1600} height={900} quality={85} />
           </div>
           <div class="lz-panel-copy">
             <h3>Rhythm</h3>
-            <p class="lz-p"><Bi en="Pick any song on your computer and Laizy choreographs the whole level from it. Every part of the song gets its own routine on the beat, and when the chorus comes back, so does its dance." es="Elige cualquier canción de tu PC y Laizy coreografía el nivel entero con ella. Cada parte de la canción tiene su propia rutina al ritmo, y cuando vuelve el estribillo, vuelve su baile." /></p>
+            <p class="lz-p"><Bi en="Pick any song on your computer and Laizy choreographs the whole level from it. Every part of the song gets its own routine on the beat, and when the chorus comes back, so does its dance — solo or streamed to your online party." es="Elige cualquier canción de tu PC y Laizy coreografía el nivel entero con ella. Cada parte de la canción tiene su propia rutina al ritmo, y cuando vuelve el estribillo, vuelve su baile — solo o transmitida en vivo a tu party online." /></p>
             <div class="lz-tags"><span class="lz-tag"><Bi en="3 difficulties" es="3 dificultades" /></span><span class="lz-tag"><Bi en="30+ attacks" es="30+ ataques" /></span><span class="lz-tag"><Bi en="Your song never leaves your PC" es="Tu canción no sale de tu PC" /></span></div>
           </div>
         </div>
 
         <div class="lz-panel" role="tabpanel" id="panel-zen" aria-labelledby="tab-zen" style="--tc:#ffb3c6" hidden>
-          <div class="lz-shot" data-tilt style="--sc1:#ffd9a8;--sc2:#9a4a6a;--sb:#ffb3c6">
-            <span class="lz-shot-badge"><Bi en="Scenario 1 · Dawn" es="Escenario 1 · Amanecer" /></span>
-            <Image src={shotZen} alt="Laizy Zen mode" width={1600} height={900} quality={82} />
+          <div class="lz-shot" data-tilt style="--sc1:#2e244d;--sc2:#06050e;--sb:#ffb3c6">
+            <span class="lz-shot-badge"><Bi en="Scene 10 · Serene Void" es="Escenario 10 · Vacío sereno" /></span>
+            <Image src={shotZen} alt="Laizy Zen mode — Serene Void" width={1280} height={720} quality={85} />
           </div>
           <div class="lz-panel-copy">
             <h3>Zen</h3>
-            <p class="lz-p"><Bi en="Ten scenarios that get harder one by one, with no bosses: just you, the floor and the obstacles. You can start again from any scenario you have already reached." es="Diez escenarios que se ponen más difíciles uno tras otro, sin jefes: solo tú, el piso y los obstáculos. Puedes volver a empezar desde cualquier escenario que ya alcanzaste." /></p>
-            <div class="lz-tags"><span class="lz-tag"><Bi en="10 scenarios" es="10 escenarios" /></span><span class="lz-tag"><Bi en="No bosses" es="Sin jefes" /></span><span class="lz-tag"><Bi en="Pick where to start" es="Elige dónde empezar" /></span></div>
+            <p class="lz-p"><Bi en="Ten atmospheric scenarios that escalate one by one with 3 lives and no bosses: from Sunrise to Serene Void, each with custom board shapes and weather. You can start again from any scenario you have already unlocked." es="Diez escenarios atmosféricos que escalan uno tras otro con 3 vidas y sin jefes: desde Amanecer hasta Vacío sereno, con formas de tablero y clima propios. Podés arrancar desde cualquier escenario que ya desbloqueaste." /></p>
+            <div class="lz-tags"><span class="lz-tag"><Bi en="10 scenarios" es="10 escenarios" /></span><span class="lz-tag"><Bi en="No bosses" es="Sin jefes" /></span><span class="lz-tag"><Bi en="3 lives" es="3 vidas" /></span><span class="lz-tag"><Bi en="Pick where to start" es="Elige dónde empezar" /></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lz-sec lz-towers" id="vykra">
+      <div class="lz-wrap">
+        <div class="lz-head-block" data-rv>
+          <span class="lz-eyebrow" style="color:#9dff2e;background:rgba(157,255,46,.12);box-shadow:inset 0 0 0 1.5px rgba(157,255,46,.4)"><Bi en="New Mode · Vykra" es="Nuevo Modo · Vykra" /></span>
+          <h2 class="lz-h2"><Bi en="Eight classes." es="Ocho clases." /> <em style="color:#9dff2e"><Bi en="Five stages." es="Cinco escenarios." /></em></h2>
+          <p class="lz-p"><Bi en="Enter Vykra solo or with up to three friends. Each class brings its own weapon, passive, four active skills and ultimate with branching level 3 and 5 upgrades, plus 16 items sold in Peace Pause shops between waves." es="Entrá a Vykra solo o con hasta tres amigos. Cada clase trae su arma, pasiva, cuatro habilidades y definitiva con variantes al nivel 3 y 5, además de 16 objetos en las tiendas de Pausa de Paz entre oleadas." /></p>
+        </div>
+
+        <div class="lz-split-row">
+          <div class="lz-stack" data-rv>
+            <div class="lz-shot" data-tilt style="--sc1:#2c4d19;--sc2:#100e19;--sb:#9dff2e">
+              <span class="lz-shot-badge"><Bi en="8 playable classes" es="8 clases jugables" /></span>
+              <Image src={shotVykraClasses} alt="Laizy Vykra class selector" width={1280} height={720} quality={85} />
+            </div>
+            <div class="lz-shot" data-tilt style="--sc1:#1f3812;--sc2:#0c0914;--sb:#4ee6ff">
+              <span class="lz-shot-badge"><Bi en="Up to 4 players co-op" es="Cooperativo hasta 4" /></span>
+              <Image src={shotVykraLobby} alt="Laizy Vykra co-op lobby" width={1280} height={720} quality={85} />
+            </div>
+          </div>
+          <div data-rv>
+            <h3 class="lz-h3"><Bi en="Build your squad, survive the Ruins" es="Armá tu equipo, sobreviví a las Ruinas" /></h3>
+            <p class="lz-p"><Bi en="Fight through Fallen Courtyard, Sunken Library, Echo Quarry, Withered Garden and the Throne of Sleeplessness — each ending in a multi-phase boss fight." es="Avanzá por Patio Derrumbado, Biblioteca Hundida, Cantera del Eco, Jardín Marchito y el Trono del Desvelo — cada uno con un jefe de múltiples fases." /></p>
+            <div class="lz-classes">
+              <div class="lz-class" style="--cc:#ff6a4d"><b><Bi en="Frontline & Bruisers" es="Frente y Cuerpo a Cuerpo" /></b><span><Bi en="Sleepless Berserker (Axes) · Pillow Knight (Sword & Shield) · Sleepwalking Assassin (Daggers)" es="Berserker Insomne (Hachas) · Caballero Almohada (Espada y escudo) · Asesino Sonámbulo (Dagas)" /></span></div>
+              <div class="lz-class" style="--cc:#9dff2e"><b><Bi en="Ranged & Casters" es="Distancia y Magia" /></b><span><Bi en="Dreamcatcher Archer (Bow) · Ruins Wizard (Staff) · Night Owl Pyromancer (Fire)" es="Arquero Cazasueños (Arco) · Mago de las Ruinas (Báculo) · Piromante Trasnochado (Fuego)" /></span></div>
+              <div class="lz-class" style="--cc:#4ee6ff"><b><Bi en="Support & Summons" es="Soporte e Invocación" /></b><span><Bi en="On-call Medic (Healing syringes) · Nightmare Summoner (Shadow book & teddy bears)" es="Médico de Guardia (Jeringas curativas) · Invocador de Pesadillas (Libro y osos aliados)" /></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lz-sec lz-bosses">
+      <div class="lz-wrap">
+        <div class="lz-head-block" data-rv>
+          <span class="lz-eyebrow" style="color:#ff3bb0;background:rgba(255,59,176,.12);box-shadow:inset 0 0 0 1.5px rgba(255,59,176,.4)"><Bi en="10 Zones · Story & Bosses" es="10 Zonas · Historia y Jefes" /></span>
+          <h2 class="lz-h2"><Bi en="Someone stole" es="Alguien robó" /> <em style="color:#ff3bb0"><Bi en="the nap." es="la siesta." /></em></h2>
+          <p class="lz-p"><Bi en="Every zone in Classic tells another chapter through interactive boss cinematics, custom board cutouts, floor weapons and multi-stage encounters — culminating in Insomnia." es="Cada zona del Clásico suma un capítulo con cinemáticas interactivas antes de cada jefe, tableros recortados, armas del piso y peleas por fases — hasta llegar a Insomnio." /></p>
+        </div>
+        <div class="lz-split-row" style="margin-top:0">
+          <div class="lz-shot" data-tilt data-rv style="--sc1:#4a0f4f;--sc2:#0d0820;--sb:#ff3bb0">
+            <span class="lz-shot-badge"><Bi en="Final Boss · Insomnia" es="Jefe Final · Insomnio" /></span>
+            <Image src={shotInsomnia} alt="Laizy final boss Insomnia" width={1280} height={720} quality={85} />
+          </div>
+          <div class="lz-shot" data-tilt data-rv style="--sc1:#3a1866;--sc2:#0d0820;--sb:#c48bff">
+            <span class="lz-shot-badge"><Bi en="Sleep Pass · Season 1" es="Sleep Pass · Temporada 1" /></span>
+            <Image src={shotPass} alt="Laizy Sleep Pass Season 1" width={1280} height={720} quality={85} />
           </div>
         </div>
       </div>
@@ -195,13 +282,13 @@ const skins = [
           <ul class="lz-list">
             <li style="--lc:#ff3d9a"><Bi en="Walls with a gap that follows the melody, square waves you jump over, a lattice you dance in a square, spotlights, rotating beams and orb fans" es="Paredes con un hueco que sigue la melodía, ondas cuadradas que saltas, una reja que bailas en cuadradito, reflectores, rayos giratorios y abanicos de orbes" /></li>
             <li style="--lc:#4ee6ff"><Bi en="Fast songs switch to half-time on their own, so every move stays possible" es="Las canciones rápidas pasan solas a medio tiempo, así cada movimiento sigue siendo posible" /></li>
-            <li style="--lc:#c48bff"><Bi en="On PC: bloom, shockwaves and a laser show that react to the song" es="En PC: brillo, ondas de choque y un show de láseres que reaccionan a la canción" /></li>
+            <li style="--lc:#c48bff"><Bi en="Bloom, shockwaves and a laser show that react to the song" es="Brillo, ondas de choque y un show de láseres que reaccionan a la canción" /></li>
             <li style="--lc:#ffd23f"><Bi en="The song is read on your computer. It is never uploaded or saved." es="La canción se lee en tu PC. Nunca se sube ni se guarda." /></li>
           </ul>
         </div>
         <div class="lz-shot" data-tilt data-rv style="--sc1:#3a1060;--sc2:#0d0820;--sb:#4ee6ff">
           <span class="lz-shot-badge">Drop · 128 BPM</span>
-          <Image src={shotRhythm} alt="Laizy rhythm light show" width={1600} height={900} quality={82} />
+          <Image src={shotRhythm} alt="Laizy rhythm light show" width={1600} height={900} quality={85} />
         </div>
       </div>
     </section>
@@ -210,30 +297,30 @@ const skins = [
       <div class="lz-wrap lz-party-grid">
         <div class="lz-team" data-rv>
           <div class="lz-member" style="--i:0;--mc:#ffd23f;--sc:#ffd23f">
-            <div class="lz-member-top"><img src="/laizy/skins/akuma.svg" alt="" width="52" height="52" loading="lazy" /><div><b>Fran</b><small><Bi en="YOU · LEADER" es="TÚ · LÍDER" /></small></div></div>
+            <div class="lz-member-top"><img src="/laizy/skins-webp/akuma.webp" alt="" width="52" height="52" loading="lazy" /><div><b>Fran</b><small><Bi en="YOU · LEADER" es="TÚ · LÍDER" /></small></div></div>
             <div class="lz-pw"><span style="--pc:#6dff9e"><Bi en="Shield ×2" es="Escudo ×2" /></span></div>
           </div>
           <div class="lz-member" style="--i:1">
-            <div class="lz-member-top"><img src="/laizy/skins/kitsune.svg" alt="" width="52" height="52" loading="lazy" /><div><b>Diego</b><small><Bi en="PLAYING" es="JUGANDO" /></small></div></div>
+            <div class="lz-member-top"><img src="/laizy/skins-webp/kitsune.webp" alt="" width="52" height="52" loading="lazy" /><div><b>Diego</b><small><Bi en="PLAYING" es="JUGANDO" /></small></div></div>
             <div class="lz-pw"><span style="--pc:#ff7ad9"><Bi en="Decoy 6s" es="Señuelo 6s" /></span></div>
           </div>
           <div class="lz-member dead" style="--i:2;--mc:rgba(255,90,110,.75);--sc:#ff8a96">
             <span class="lz-heart" aria-hidden="true">💚</span>
-            <div class="lz-member-top"><img src="/laizy/skins/glitch.svg" alt="" width="52" height="52" loading="lazy" /><div><b>Mono Juega</b><small><Bi en="DOWN · WAITING FOR A HEART" es="CAÍDO · ESPERA UN CORAZÓN" /></small></div></div>
+            <div class="lz-member-top"><img src="/laizy/skins-webp/glitch.webp" alt="" width="52" height="52" loading="lazy" /><div><b>Mono Juega</b><small><Bi en="DOWN · WAITING FOR A HEART" es="CAÍDO · ESPERA UN CORAZÓN" /></small></div></div>
           </div>
           <div class="lz-member" style="--i:3">
-            <div class="lz-member-top"><img src="/laizy/skins/seraphine.svg" alt="" width="52" height="52" loading="lazy" /><div><b>Mati</b><small><Bi en="PLAYING" es="JUGANDO" /></small></div></div>
+            <div class="lz-member-top"><img src="/laizy/skins-webp/seraphim.webp" alt="" width="52" height="52" loading="lazy" /><div><b>Mati</b><small><Bi en="PLAYING" es="JUGANDO" /></small></div></div>
             <div class="lz-pw"><span style="--pc:#4ee6ff">TP</span></div>
           </div>
         </div>
         <div data-rv>
-          <span class="lz-eyebrow" style="color:#7fb6ff;background:rgba(127,182,255,.12);box-shadow:inset 0 0 0 1.5px rgba(127,182,255,.4)"><Bi en="Online party" es="Party online" /></span>
+          <span class="lz-eyebrow" style="color:#7fb6ff;background:rgba(127,182,255,.12);box-shadow:inset 0 0 0 1.5px rgba(127,182,255,.4)"><Bi en="Online party & 2P local" es="Party online y 2P local" /></span>
           <h2 class="lz-h2"><Bi en="Up to" es="Hasta" /> <em style="color:#7fb6ff"><Bi en="four friends." es="cuatro amigos." /></em></h2>
-          <p class="lz-p"><Bi en="Create a party, share a six-letter code and play Classic or Rhythm together, in real time. Everyone sees the others' skins, powers and shields." es="Crea una party, comparte un código de seis letras y jueguen Clásico o Rhythm juntos, en tiempo real. Todos ven las skins, los poderes y los escudos de los demás." /></p>
+          <p class="lz-p"><Bi en="Create a party, share a six-letter code and play Classic, Vykra or Rhythm together in real time — or play 2-player local co-op on the same keyboard in Classic." es="Crea una party, comparte un código de seis letras y jueguen Clásico, Vykra o Rhythm juntos en tiempo real — o juega cooperativo local de a 2 en el mismo teclado en Clásico." /></p>
           <ul class="lz-list">
-            <li style="--lc:#6dff9e"><Bi en="In Rhythm, grab a heart to bring a fallen friend back" es="En Rhythm, agarra un corazón para revivir a un amigo caído" /></li>
-            <li style="--lc:#ffd23f"><Bi en="Emotes to talk without stopping, and a shared pause in Classic" es="Emotes para hablar sin frenar, y pausa compartida en el Clásico" /></li>
-            <li style="--lc:#7fb6ff"><Bi en="Friend requests and joining a friend's party from your list" es="Solicitudes de amistad y unirte a la party de un amigo desde tu lista" /></li>
+            <li style="--lc:#6dff9e"><Bi en="Revive fallen teammates in Rhythm with hearts or in Vykra inside the revive ring" es="Revive amigos caídos en Rhythm con corazones o en Vykra dentro del anillo de rescate" /></li>
+            <li style="--lc:#ffd23f"><Bi en="Emotes to talk without stopping, shared pause in Classic and optional cloud save accounts" es="Emotes para hablar sin frenar, pausa compartida en Clásico y cuentas con guardado en la nube" /></li>
+            <li style="--lc:#7fb6ff"><Bi en="Friend requests, world & weekly leaderboards and joining a friend's party from your list" es="Solicitudes de amistad, rankings mundiales y semanales y unirte a la party de un amigo desde tu lista" /></li>
           </ul>
         </div>
       </div>
@@ -242,14 +329,14 @@ const skins = [
     <section class="lz-sec lz-skins" id="skins">
       <div class="lz-wrap">
         <div class="lz-head-block" data-rv>
-          <span class="lz-eyebrow">Skins</span>
-          <h2 class="lz-h2"><Bi en="Seventeen ways" es="Diecisiete formas" /> <em><Bi en="to be sleepy." es="de tener sueño." /></em></h2>
-          <p class="lz-p"><Bi en="Earn them by reaching new zones or buy them with the coins you win. Tap one to try it on." es="Se ganan llegando a zonas nuevas o se compran con las monedas que ganas. Toca una para probártela." /></p>
-          <p class="lz-p lz-creators"><b>Creators</b> · <Bi en="There is also a Creators collection: skins inspired by content creators, sold in the shop for 3000 coins each." es="Además existe la colección Creators: skins inspiradas en creadores de contenido, que se compran en la tienda a 3000 monedas cada una." /></p>
+          <span class="lz-eyebrow"><Bi en="Skins & Sleep Pass" es="Skins y Sleep Pass" /></span>
+          <h2 class="lz-h2"><Bi en="Thirty-four ways" es="Treinta y cuatro formas" /> <em><Bi en="to be sleepy." es="de tener sueño." /></em></h2>
+          <p class="lz-p"><Bi en="Unlock skins across all 10 Classic zones, level up the 100-tier Sleep Pass (Season 1: Shadows of the Sleepless) or grab them in the shop with coins and shards. Tap one to try it on." es="Desbloquea skins llegando a las 10 zonas del Clásico, sube el Sleep Pass de 100 niveles (Temporada 1: Sombras del Desvelo) o consíguelas en la tienda con monedas y shards. Toca una para probártela." /></p>
+          <p class="lz-p lz-creators"><b>Creators</b> · <Bi en="Includes the Creators collection (@Frysco & @Mono Juega), plus a searchable inventory for your skins, trails, death effects and customizable auras." es="Incluye la colección Creators (@Frysco y @Mono Juega), además de un inventario con buscador para tus skins, estelas, muertes y auras personalizables." /></p>
         </div>
         <div class="lz-skin-stage">
           <div class="lz-skin-big" id="lz-skin-big" data-rv style="--rc:#ffd23f">
-            <img id="lz-skin-img" src="/laizy/skins/laizy.svg" alt="Laizy" width="240" height="240" />
+            <img id="lz-skin-img" src="/laizy/skins-webp/laizy.webp" alt="Laizy" width="240" height="240" />
             <div class="lz-skin-name"><b id="lz-skin-name">Laizy</b><span id="lz-skin-rar"></span></div>
           </div>
           <div class="lz-skin-grid" id="lz-skin-grid" data-rv data-skins={JSON.stringify(skins)}></div>
@@ -260,9 +347,9 @@ const skins = [
     <section class="lz-sec lz-trails">
       <div class="lz-wrap">
         <div class="lz-head-block lz-center" data-rv>
-          <span class="lz-eyebrow"><Bi en="Trails" es="Estelas" /></span>
+          <span class="lz-eyebrow"><Bi en="Trails, Deaths & Auras" es="Estelas, Muertes y Auras" /></span>
           <h2 class="lz-h2"><Bi en="Leave a" es="Deja un" /> <em><Bi en="streak of light." es="rastro de luz." /></em></h2>
-          <p class="lz-p"><Bi en="Fifteen trails to buy, each with its own ribbon, aura and landing. Try a few right here." es="Quince estelas para comprar, cada una con su cinta, su aura y su aterrizaje. Prueba algunas aquí." /></p>
+          <p class="lz-p"><Bi en="Thirty trails, twenty-two death effects and seven multi-color customizable auras across the shop and Sleep Pass. Try a few trails right here." es="Treinta estelas, veintidós efectos de muerte y siete auras personalizables entre la tienda y el Sleep Pass. Prueba algunas estelas aquí." /></p>
         </div>
         <div class="lz-trail-box" id="lz-trail" data-rv>
           <canvas id="lz-trail-cv"></canvas>
@@ -281,15 +368,17 @@ const skins = [
       <div class="lz-wrap" data-rv>
         <Image src={logo} alt="Laizy" class="lz-logo" width={920} height={307} quality={90} />
         <h2 class="lz-h2"><Bi en="Laizy" es="Laizy" /> <em><Bi en="is out." es="ya salió." /></em></h2>
-        <p class="lz-p" style="margin:0 auto"><Bi en="Free, portable and in English or Spanish. Download it, open it and play: no installer." es="Gratis, portable y en español o inglés. Descárgala, ábrela y juega: sin instalador." /></p>
+        <p class="lz-p" style="margin:0 auto"><Bi en="Free, with auto-updates on desktop — in English or Spanish." es="Gratis, con auto-updates en escritorio — en español o inglés." /></p>
         <div class="lz-dl">
           <div class="lz-dl-top">
             <div class="lz-dl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.4 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z" fill="currentColor" /></svg></div>
-            <div><b>Laizy {VERSION}</b><span><Bi en="Windows 10 / 11 · Linux · Web" es="Windows 10 / 11 · Linux · Web" /></span></div>
+            <div><b>Laizy {VERSION}</b><span><Bi en="Windows (Setup) · Linux (AppImage)" es="Windows (Instalador) · Linux (AppImage)" /></span></div>
           </div>
-          <div class="lz-tags lz-dl-tags"><span class="lz-tag"><Bi en="Classic" es="Clásico" /></span><span class="lz-tag">Rhythm</span><span class="lz-tag">Zen</span><span class="lz-tag"><Bi en="Online party" es="Party online" /></span><span class="lz-tag">ES · EN</span><span class="lz-tag"><Bi en="Keyboard and mouse" es="Teclado y mouse" /></span></div>
-          <a class="lz-btn lz-dl-btn" href={DOWNLOAD} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg><Bi en="Download on itch.io" es="Descargar en itch.io" /></a>
-          <p class="lz-dl-note"><Bi en="It is a new, unsigned game, so Windows may show a SmartScreen notice: click “More info” and then “Run anyway”." es="Es un juego nuevo y sin firma digital, así que Windows puede mostrar un aviso de SmartScreen: haz clic en “Más información” y después en “Ejecutar de todas formas”." /></p>
+          <div class="lz-tags lz-dl-tags"><span class="lz-tag"><Bi en="Classic (10 zones)" es="Clásico (10 zonas)" /></span><span class="lz-tag"><Bi en="Vykra (8 classes)" es="Vykra (8 clases)" /></span><span class="lz-tag">Rhythm</span><span class="lz-tag">Zen</span><span class="lz-tag">Sleep Pass S1</span><span class="lz-tag"><Bi en="Online & 2P local" es="Online y 2P local" /></span><span class="lz-tag">ES · EN</span></div>
+          <div class="lz-dl-actions">
+            <a class="lz-btn lz-dl-btn" href={DOWNLOAD} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg><Bi en="Download on itch.io" es="Descargar en itch.io" /></a>
+          </div>
+          <p class="lz-dl-note"><Bi en="Unsigned desktop build: Windows SmartScreen may ask you to click “More info” → “Run anyway”. Installed builds update automatically." es="Build de escritorio sin firma digital: Windows SmartScreen puede pedirte clic en “Más información” → “Ejecutar de todas formas”. Los instalados se actualizan solos." /></p>
         </div>
         <p class="lz-credit"><Bi en="A game designed and developed by" es="Un juego diseñado y desarrollado por" /> <b>YSC</b> · Francisco Espindola</p>
       </div>
@@ -408,7 +497,7 @@ const skins = [
 
   const RAR = {
     comun: ["#c9c4d6", "Common", "Común"], rara: ["#4ea8ff", "Rare", "Rara"], epica: ["#c48bff", "Epic", "Épica"],
-    legendaria: ["#ffb347", "Legendary", "Legendaria"], mitica: ["#ffd23f", "Mythic", "Mítica"],
+    legendaria: ["#ffb347", "Legendary", "Legendaria"], mitica: ["#ffd23f", "Mythic", "Mítica"], creator: ["#ff5fd2", "Creator", "Creador"],
   };
   const grid = document.getElementById("lz-skin-grid");
   const big = document.getElementById("lz-skin-big");
@@ -418,7 +507,7 @@ const skins = [
     const show = (s, btn) => {
       const [col, en, es] = RAR[s.r] || RAR.comun;
       big.style.setProperty("--rc", col);
-      bigImg.src = `/laizy/skins/${s.f}.svg`;
+      bigImg.src = `/laizy/skins-webp/${encodeURIComponent(s.f)}`;
       bigImg.alt = s.n;
       document.getElementById("lz-skin-name").textContent = s.n;
       document.getElementById("lz-skin-rar").innerHTML = `<span data-en>${en} · ${s.en}</span><span data-es>${es} · ${s.es}</span>`;
@@ -431,7 +520,7 @@ const skins = [
       b.className = "lz-skin";
       b.style.setProperty("--rc", (RAR[s.r] || RAR.comun)[0]);
       b.setAttribute("aria-label", s.n);
-      b.innerHTML = `<img src="/laizy/skins/${s.f}.svg" alt="" width="60" height="60" loading="lazy" />`;
+      b.innerHTML = `<img src="/laizy/skins-webp/${encodeURIComponent(s.f)}" alt="" width="60" height="60" loading="lazy" />`;
       b.addEventListener("click", () => show(s, b));
       grid.appendChild(b);
       if (i === 0) show(s, b);
