@@ -1,23 +1,20 @@
 # 🚀 Francisco Espindola — Portfolio (Web Engineer)
 
 [![Astro](https://img.shields.io/badge/Astro-5.0+-BC52EE?logo=astro&logoColor=white)](https://astro.build/)
-[![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4.0-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![React](https://img.shields.io/badge/React-19.0-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Deployment: Vercel](https://img.shields.io/badge/Deployed_on-Vercel-black?logo=vercel&logoColor=white)](https://vercel.com/)
-[![Database: Turso](https://img.shields.io/badge/Database-Turso-00EAD5?logo=turso&logoColor=white)](https://turso.tech/)
 
 > **"I believe the web deserves craftsmanship, not just code. That's why I don't just develop — I engineer every detail, from interface design to system architecture."**
 
-Welcome to my personal portfolio. A high-performance, premium digital experience where engineering meets soul. This project showcases my technical expertise and my vision for the modern web.
+Live at [ysc.com.ar](https://ysc.com.ar). My personal site: a project showcase, resume, and two small PDF tools, all bilingual (EN/ES).
 
 ---
 
-## 🗺️ Navigation / Navegación / Navegação / ナビゲーション
+## 🗺️ Navigation / Navegación
 
 - [English Version](#english-readme)
 - [Versión en Español](#version-espanol)
-- [Versão em Português](#version-portugues)
-- [日本語版](#version-japanese)
 
 ---
 
@@ -27,21 +24,23 @@ Welcome to my personal portfolio. A high-performance, premium digital experience
 
 ### 🛠️ Tech Stack
 
-- **Core Engine:** [Astro 5](https://astro.build/) (Leveraging Static Site Generation & Server Islands).
-- **Frontend Logic:** [React 19](https://react.dev/) for high-performance interactive components.
-- **Styling Layer:** [Tailwind CSS 4](https://tailwindcss.com/) (Next-gen utility-first CSS).
-- **Motion Design:** [GSAP](https://greensock.com/gsap/) for smooth, cinematic animations and custom interactions.
-- **Data Persistence:** [Turso (LibSQL)](https://turso.tech/) for edge-ready guestbook management.
-- **Visuals:** [Lucide](https://lucide.dev/) for consistent, scalable iconography.
+- **Core Engine:** [Astro 5](https://astro.build/) with `output: "server"` (SSR) and the [Vercel adapter](https://docs.astro.build/en/guides/integrations-guide/vercel/), including its built-in image service.
+- **Frontend Logic:** [React 19](https://react.dev/) for the interactive parts — the PDF editor and signer.
+- **Language:** [TypeScript](https://www.typescriptlang.org/) across components and utilities.
+- **PDF Engine:** [pdf-lib](https://pdf-lib.js.org/) and [pdfjs-dist](https://mozilla.github.io/pdf.js/) power the in-browser PDF tools (no server-side processing).
+- **Visuals:** [Lucide](https://lucide.dev/) (`lucide-astro` and `lucide-react`) for icons.
+- **Analytics:** [Vercel Analytics](https://vercel.com/analytics).
+- **Runtime:** [Bun](https://bun.sh/) as package manager and dev runtime.
 
-### ✨ Key Features
+### ✨ What's on the site
 
-- **🌍 Global Reach (i18n):** Native support for **English, Spanish, Portuguese, and Japanese** with seamless switching.
-- **💎 Premium UX:** Custom GSAP-powered cursor and high-end micro-interactions.
-- **📊 Real-time Presence:** Availability tracker synced with local time and Argentina-based routine.
-- **🛍️ Digital Marketplace:** Integrated boutique for premium development templates.
-- **🎵 Atmospheric Flow:** Integrated coding playlist to share my inspiration.
-- **✍️ Interactive Guestbook:** A persistent space for visitor connections.
+- **🌍 Bilingual (EN/ES):** every page ships both languages at once; a small runtime script toggles which one is visible, with no page reload.
+- **💎 Portfolio home (`/`):** an interactive project showcase (Laizy, TikLiveTTS, Tokenit, ZatoBox, ConSentido Cognitivo and more), a live Buenos Aires clock, and a contact section with WhatsApp/email deep links.
+- **📄 Resume (`/resume`):** full experience, education and skills, rendered from structured data in the page itself.
+- **✍️ Sign PDF (`/sign`):** draw or type a signature, add text blocks and dates, place them anywhere on the page, and export — all client-side.
+- **📎 Edit PDF (`/edit-pdf`):** reorder, rotate, merge, split and insert image pages into a PDF, entirely in the browser.
+- **🎮 Laizy (`/laizy`):** a standalone landing page for a game I built, plus `/laizy/play` which proxies into the game's Cloudflare Worker.
+- **📂 Case studies (`/work/*`):** write-ups for Laizy, TikLiveTTS, Tokenit, ZatoBox and ConSentido Cognitivo.
 
 ### 🚀 Development Workflow
 
@@ -78,69 +77,23 @@ Welcome to my personal portfolio. A high-performance, premium digital experience
 
 ### 🛠️ Stack Tecnológico
 
-- **Motor Principal:** [Astro 5](https://astro.build/) (Utilizando Generación de Sitios Estáticos e Islas de Servidor).
-- **Lógica Frontend:** [React 19](https://react.dev/) para componentes interactivos de alto rendimiento.
-- **Capa de Estilos:** [Tailwind CSS 4](https://tailwindcss.com/) (La nueva generación de CSS utilitario).
-- **Diseño de Movimiento:** [GSAP](https://greensock.com/gsap/) para animaciones cinemáticas y transiciones fluidas.
-- **Persistencia de Datos:** [Turso (LibSQL)](https://turso.tech/) para la gestión del libro de visitas en el borde (edge).
-- **Iconografía:** [Lucide](https://lucide.dev/) para un sistema visual coherente y escalable.
+- **Motor Principal:** [Astro 5](https://astro.build/) con `output: "server"` (SSR) y el [adapter de Vercel](https://docs.astro.build/en/guides/integrations-guide/vercel/), incluyendo su servicio de imágenes integrado.
+- **Lógica Frontend:** [React 19](https://react.dev/) para las partes interactivas — el editor y el firmador de PDF.
+- **Lenguaje:** [TypeScript](https://www.typescriptlang.org/) en componentes y utilidades.
+- **Motor de PDF:** [pdf-lib](https://pdf-lib.js.org/) y [pdfjs-dist](https://mozilla.github.io/pdf.js/) impulsan las herramientas de PDF, todo desde el navegador (sin procesamiento en el servidor).
+- **Iconografía:** [Lucide](https://lucide.dev/) (`lucide-astro` y `lucide-react`).
+- **Analítica:** [Vercel Analytics](https://vercel.com/analytics).
+- **Runtime:** [Bun](https://bun.sh/) como gestor de paquetes y entorno de desarrollo.
 
-### ✨ Características Principales
+### ✨ Qué tiene el sitio
 
-- **🌍 Alcance Global (i18n):** Soporte nativo multilingüe (**Inglés, Español, Portugués y Japonés**).
-- **💎 UX Premium:** Cursor personalizado mediante GSAP y micro-interacciones de alto nivel.
-- **📊 Disponibilidad en Vivo:** Rastreador de estado sincronizado con horario y rutina local de Buenos Aires.
-- **🛍️ Marketplace Digital:** Sección integrada para la adquisición de plantillas de desarrollo premium.
-- **🎵 Music Flow:** Integración de playlist para compartir la atmósfera de trabajo.
-- **✍️ Libro de Visitas:** Espacio interactivo persistente para visitantes.
-
----
-
-<a name="version-portugues"></a>
-
-## 🇧🇷 Versão em Português
-
-### 🛠️ Stack Tecnológico
-
-- **Motor Principal:** [Astro 5](https://astro.build/) (Utilizando Geração de Sites Estáticos e Server Islands).
-- **Lógica de Frontend:** [React 19](https://react.dev/) para componentes interativos de alto desempenho.
-- **Camada de Estilo:** [Tailwind CSS 4](https://tailwindcss.com/) (Próxima geração de CSS utilitário).
-- **Design de Movimento:** [GSAP](https://greensock.com/gsap/) para animações suaves, cinemáticas e interações personalizadas.
-- **Persistência de Dados:** [Turso (LibSQL)](https://turso.tech/) para gerenciamento de guestbook no edge.
-- **Visual:** [Lucide](https://lucide.dev/) para iconografia consistente e escalável.
-
-### ✨ Principais Recursos
-
-- **🌍 Alcance Global (i18n):** Suporte nativo para **Inglês, Espanhol, Português e Japonês** com troca fluida.
-- **💎 UX Premium:** Cursor personalizado com GSAP e micro-interações de ponta.
-- **📊 Presença em Tempo Real:** Rastreador de disponibilidade sincronizado com o horário e rotina de Buenos Aires.
-- **🛍️ Marketplace Digital:** Boutique integrada para templates de desenvolvimento premium.
-- **🎵 Fluxo Atmosférico:** Playlist de codificação integrada para compartilhar minha inspiração.
-- **✍️ Guestbook Interativo:** Espaço persistente para conexões com visitantes.
-
----
-
-<a name="version-japanese"></a>
-
-## 🇯🇵 日本語版
-
-### 🛠️ 技術スタック
-
-- **コアエンジン:** [Astro 5](https://astro.build/) (静的サイト生成とサーバーアイランドの活用)。
-- **フロントエンドロジック:** [React 19](https://react.dev/) (高性能インタラクティブコンポーネント)。
-- **スタイリング層:** [Tailwind CSS 4](https://tailwindcss.com/) (次世代ユーティリティファーストCSS)。
-- **モーションデザイン:** [GSAP](https://greensock.com/gsap/) (滑らかで映画のようなアニメーションとカスタムインタラクション)。
-- **データ永続化:** [Turso (LibSQL)](https://turso.tech/) (エッジ対応のゲストブック管理)。
-- **ビジュアル:** [Lucide](https://lucide.dev/) (一貫性のあるスケーラブルなアイコン)。
-
-### ✨ 主な機能
-
-- **🌍 グローバル対応 (i18n):** **英語、スペイン語、ポルトガル語、日本語**をネイティブサポート、シームレスな切り替えが可能。
-- **💎 プレミアムUX:** GSAPによるカスタムカーソルと高品質なマイクロインタラクション。
-- **📊 リアルタイムプレゼンス:** ブエノスアイレスの時間とルーチンに同期した状況トラッカー。
-- **🛍️ デジタルマーケットプレイス:** プレミアム開発テンプレートの統合ブティック。
-- **🎵 アトモスフェリック・フロー:** インスピレーションを共有するための統合されたコーディング・プレイリスト。
-- **✍️ インタラクティブ・ゲストブック:** 訪問者とのつながりのための永続的なスペース。
+- **🌍 Bilingüe (EN/ES):** cada página incluye los dos idiomas a la vez; un pequeño script en runtime alterna cuál se muestra, sin recargar la página.
+- **💎 Home del portfolio (`/`):** una vidriera interactiva de proyectos (Laizy, TikLiveTTS, Tokenit, ZatoBox, ConSentido Cognitivo y más), un reloj en vivo de Buenos Aires, y una sección de contacto con links directos a WhatsApp y email.
+- **📄 Currículum (`/resume`):** experiencia, educación y habilidades completas, generadas desde datos estructurados en la misma página.
+- **✍️ Firmar PDF (`/sign`):** dibujá o escribí tu firma, agregá bloques de texto y fechas, ubicalos donde quieras en la página, y exportá — todo del lado del cliente.
+- **📎 Editar PDF (`/edit-pdf`):** reordená, rotá, combiná, dividí e insertá páginas de imagen en un PDF, directo en el navegador.
+- **🎮 Laizy (`/laizy`):** landing page independiente para un juego que desarrollé, más `/laizy/play`, que proxea hacia el Cloudflare Worker del juego.
+- **📂 Case studies (`/work/*`):** artículos sobre Laizy, TikLiveTTS, Tokenit, ZatoBox y ConSentido Cognitivo.
 
 ---
 
