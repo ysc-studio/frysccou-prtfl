@@ -1,6 +1,7 @@
 ---
 import "../styles/globals.css";
 import Analytics from "@vercel/analytics/astro";
+import SpeedInsights from "@vercel/speed-insights/astro";
 
 interface Props {
   title?: string;
@@ -131,6 +132,7 @@ const jsonLd = JSON.stringify({
     />
 
     <Analytics />
+    <SpeedInsights />
   </head>
   <body>
     <slot />

@@ -14,6 +14,7 @@
     "@astrojs/react": "^4.4.2",
     "@astrojs/vercel": "^9.0.4",
     "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
     "astro": "^5.16.15",
     "lucide-astro": "^0.556.0",
     "lucide-react": "^0.563.0",
