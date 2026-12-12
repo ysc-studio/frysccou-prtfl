@@ -1,0 +1,34 @@
+---
+import SignLayout from "../../layouts/SignLayout.astro";
+import Bi from "../../components/sign/Bi.astro";
+import EditPdfEditor from "../../components/editpdf/EditPdfEditor.tsx";
+---
+
+<SignLayout
+  title="Edit a PDF — YSC Edit PDF"
+  description="Upload PDFs and images, organize pages, merge or split documents, and download the result. Everything runs in your browser."
+  tool="edit"
+  active="app"
+  robots="noindex, follow"
+  compact
+>
+  <div class="ep-app-main">
+    <div id="ep-intro" class="sg-app-intro">
+      <div class="sg-eyebrow" style="margin-bottom:16px"><span class="on"><span class="sg-dot"></span><Bi en="local · nothing uploaded" es="local · nada se sube" /></span><span>~/edit-pdf/app</span></div>
+      <h1><Bi en="Edit a PDF" es="Editá un PDF" /></h1>
+    </div>
+    <EditPdfEditor client:only="react" />
+  </div>
+</SignLayout>
+
+<script>
+  const intro = document.getElementById("ep-intro");
+  const root = document.querySelector(".ep-app-main");
+  if (intro && root) {
+    const sync = () => {
+      intro.style.display = root.querySelector(".ep-work") ? "none" : "";
+    };
+    new MutationObserver(sync).observe(root, { childList: true, subtree: true });
+    sync();
+  }
+</script>

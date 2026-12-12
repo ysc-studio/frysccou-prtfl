@@ -1,0 +1,248 @@
+---
+import SignLayout from "../../layouts/SignLayout.astro";
+import Bi from "../../components/sign/Bi.astro";
+
+const steps = [
+  {
+    n: "01",
+    en: ["Add your files", "Drag in one or several PDFs and images — JPG, JPEG or PNG. They open instantly, right in your browser."],
+    es: ["Sumá tus archivos", "Arrastrá uno o varios PDFs e imágenes — JPG, JPEG o PNG. Se abren al instante, directo en el navegador."],
+  },
+  {
+    n: "02",
+    en: ["Organize every page", "See every page as a thumbnail. Drag to reorder, rotate, duplicate or delete, and insert images wherever you need them."],
+    es: ["Organizá cada página", "Mirá cada página como miniatura. Arrastrá para reordenar, rotá, duplicá o eliminá, e insertá imágenes donde las necesites."],
+  },
+  {
+    n: "03",
+    en: ["Download the result", "Merge everything into one PDF, or split it into several files. You get the finished document, nothing else.", ],
+    es: ["Descargá el resultado", "Combiná todo en un PDF, o dividilo en varios archivos. Obtenés el documento terminado, nada más."],
+  },
+];
+
+const features = [
+  {
+    code: "organize()",
+    en: ["Reorder & rotate pages", "Thumbnails for every page. Drag to reorder, rotate individually, duplicate or remove — with full undo and redo."],
+    es: ["Reordená y rotá páginas", "Miniaturas de cada página. Arrastrá para reordenar, rotá de forma individual, duplicá o quitá — con deshacer y rehacer completos."],
+  },
+  {
+    code: "merge()",
+    en: ["Merge PDFs", "Combine as many PDF files as you need into a single document, in the order you choose."],
+    es: ["Combiná PDFs", "Uní tantos archivos PDF como necesites en un solo documento, en el orden que elijas."],
+  },
+  {
+    code: "insertImage()",
+    en: ["Add images as pages", "Drop in JPG or PNG files — like both sides of an ID — and place them exactly where you want in the document."],
+    es: ["Agregá imágenes como páginas", "Sumá archivos JPG o PNG — como el frente y el dorso de un documento — y ubicalos exactamente donde quieras."],
+  },
+  {
+    code: "split()",
+    en: ["Split & extract", "Cut a document every N pages into separate files, or select pages and extract just those into a new PDF."],
+    es: ["Dividí y extraé", "Cortá un documento cada N páginas en archivos separados, o seleccioná páginas y extraé solo esas en un PDF nuevo."],
+  },
+  {
+    code: "select()",
+    en: ["Bulk actions", "Select several pages at once to rotate, duplicate, extract or delete them together."],
+    es: ["Acciones en lote", "Seleccioná varias páginas a la vez para rotarlas, duplicarlas, extraerlas o eliminarlas juntas."],
+  },
+  {
+    code: "export()",
+    en: ["One clean PDF", "Download a single merged PDF, built directly in your browser from the pages you kept."],
+    es: ["Un PDF prolijo", "Descargá un único PDF combinado, generado directo en tu navegador a partir de las páginas que dejaste."],
+  },
+];
+
+const faqs = [
+  {
+    en: ["Is it free?", "Yes. There is no account, no watermark and no limit."],
+    es: ["¿Es gratis?", "Sí. No hay cuenta, ni marca de agua, ni límite."],
+  },
+  {
+    en: ["Are my files uploaded anywhere?", "No. Every PDF and image is opened, organized and exported inside your browser. Nothing is sent to a server, and closing the tab discards everything."],
+    es: ["¿Mis archivos se suben a algún lado?", "No. Cada PDF e imagen se abre, organiza y exporta dentro de tu navegador. No se envía nada a un servidor y al cerrar la pestaña se descarta todo."],
+  },
+  {
+    en: ["What file types can I add?", "PDF documents and JPG / JPEG / PNG images. Images are inserted as new pages in the document."],
+    es: ["¿Qué tipos de archivo puedo agregar?", "Documentos PDF e imágenes JPG / JPEG / PNG. Las imágenes se insertan como páginas nuevas del documento."],
+  },
+  {
+    en: ["Does it work on my phone?", "Yes. You can upload files, reorder pages and download the result from your phone's browser."],
+    es: ["¿Funciona en el celular?", "Sí. Podés subir archivos, reordenar páginas y descargar el resultado desde el navegador del celular."],
+  },
+  {
+    en: ["Can I edit password-protected PDFs?", "Not yet. Remove the protection first, or ask for an unprotected copy."],
+    es: ["¿Puedo editar PDFs con contraseña?", "Todavía no. Quitá primero la protección o pedí una copia sin protección."],
+  },
+];
+
+const cases = [
+  ["Organize PDF pages", "Organizar páginas de un PDF"],
+  ["Merge PDF files", "Combinar archivos PDF"],
+  ["Split a PDF", "Dividir un PDF"],
+  ["Rearrange PDF pages", "Reordenar páginas de un PDF"],
+  ["Add images to a PDF", "Agregar imágenes a un PDF"],
+  ["Scanned ID front & back", "DNI frente y dorso escaneado"],
+];
+
+const jsonLdExtra = [
+  {
+    "@type": "WebApplication",
+    "@id": "https://ysc.com.ar/edit-pdf#app",
+    name: "YSC Edit PDF",
+    url: "https://ysc.com.ar/edit-pdf",
+    description: "Free online tool to organize, merge and split PDF documents in the browser. Reorder, rotate and delete pages, add images, and download the result. Files are never uploaded.",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Any (web browser)",
+    browserRequirements: "Requires a modern browser with JavaScript",
+    inLanguage: ["en", "es"],
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    featureList: ["Reorder PDF pages", "Rotate and delete pages", "Merge multiple PDFs", "Split a PDF into files", "Add JPG/PNG images as pages", "No upload, processed locally"],
+    author: { "@id": "https://ysc.com.ar/#person" },
+    publisher: { "@type": "Organization", name: "YSC" },
+  },
+  {
+    "@type": "FAQPage",
+    mainEntity: faqs.map((q) => ({
+      "@type": "Question",
+      name: q.en[0],
+      acceptedAnswer: { "@type": "Answer", text: q.en[1] },
+    })),
+  },
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://ysc.com.ar/" },
+      { "@type": "ListItem", position: 2, name: "YSC Edit PDF", item: "https://ysc.com.ar/edit-pdf" },
+    ],
+  },
+];
+---
+
+<SignLayout
+  title="Edit PDF Online Free — Organize, Merge & Split | YSC Edit PDF"
+  description="Edit PDF documents online for free. Reorder, rotate and delete pages, merge several PDFs, add images and split documents, then download. Private: your files never leave your browser."
+  tool="edit"
+  active="home"
+  jsonLdExtra={jsonLdExtra}
+>
+  <main class="sg-main">
+    <section class="sg-hero">
+      <div class="sg-hero-copy">
+        <div class="sg-eyebrow">
+          <span class="on"><span class="sg-dot"></span><Bi en="free · no account · no upload" es="gratis · sin cuenta · sin subidas" /></span>
+          <span>~/edit-pdf</span>
+        </div>
+        <h1 class="sg-h1">
+          <Bi en="Edit PDFs." es="Editá PDFs." /><br />
+          <em><Bi en="Your way." es="A tu manera." /></em>
+        </h1>
+        <p class="sg-lead">
+          <Bi
+            en="Reorder, rotate, merge, split and insert images into any PDF. Organize every page from one screen, all inside your browser."
+            es="Reordená, rotá, combiná, dividí e insertá imágenes en cualquier PDF. Organizá cada página desde una sola pantalla, todo dentro de tu navegador."
+          />
+        </p>
+        <div class="sg-cta">
+          <a href="/edit-pdf/app" class="sg-btn"><Bi en="Open the editor" es="Abrir el editor" /> →</a>
+          <a href="/edit-pdf/terms" class="sg-btn sg-btn-ghost"><Bi en="Terms & privacy" es="Términos y privacidad" /></a>
+        </div>
+      </div>
+
+      <div class="sg-doc" aria-hidden="true">
+        <div class="sg-doc-bar"><span>~/document.pdf</span><span>4 pages</span></div>
+        <div class="sg-doc-paper">
+          <span class="sg-doc-chip">organized</span>
+          <div class="sg-doc-title"></div>
+          <div class="sg-doc-line"></div>
+          <div class="sg-doc-line m"></div>
+          <div class="sg-doc-line"></div>
+          <div class="sg-doc-line s"></div>
+          <div class="sg-doc-line"></div>
+          <div class="sg-doc-line m"></div>
+        </div>
+        <div class="sg-term">
+          <div><b>$</b> editpdf --files a.pdf b.pdf id.jpg</div>
+          <div>✓ loaded locally · 0 bytes uploaded</div>
+          <div>✓ reordered · 7 pages</div>
+          <div>✓ saved document-edited.pdf</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-section" id="how">
+      <div class="sg-sec-head" data-reveal><span class="n">01</span><span><Bi en="How it works" es="Cómo funciona" /></span><span class="rule"></span><span>~/edit-pdf/flow</span></div>
+      <h2 class="sg-h2" data-reveal><Bi en="Three steps. No account." es="Tres pasos. Sin cuenta." /></h2>
+      <div class="sg-grid">
+        {
+          steps.map((s) => (
+            <article class="sg-card" data-reveal>
+              <span class="num">{s.n}</span>
+              <h3><Bi en={s.en[0]} es={s.es[0]} /></h3>
+              <p><Bi en={s.en[1]} es={s.es[1]} /></p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="sg-section" id="features" style="padding-top:0">
+      <div class="sg-sec-head" data-reveal><span class="n">02</span><span><Bi en="Toolbox" es="Herramientas" /></span><span class="rule"></span><span>features.ts</span></div>
+      <h2 class="sg-h2" data-reveal><Bi en="Everything to organize a PDF." es="Todo para organizar un PDF." /></h2>
+      <div class="sg-grid">
+        {
+          features.map((f) => (
+            <article class="sg-card" data-reveal>
+              <code>{f.code}</code>
+              <h3><Bi en={f.en[0]} es={f.es[0]} /></h3>
+              <p><Bi en={f.en[1]} es={f.es[1]} /></p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="sg-section" id="privacy" style="padding-top:0">
+      <div class="sg-sec-head" data-reveal><span class="n">03</span><span><Bi en="Privacy" es="Privacidad" /></span><span class="rule"></span><span>~/edit-pdf/privacy</span></div>
+      <div class="sg-privacy-box" data-reveal>
+        <h2><Bi en="Your files never leave your device." es="Tus archivos nunca salen de tu dispositivo." /></h2>
+        <ul>
+          <li><Bi en="Processed 100% in your browser." es="Procesado 100% en tu navegador." /></li>
+          <li><Bi en="No uploads, no storage, no copies on our servers." es="Sin subidas, sin almacenamiento, sin copias en nuestros servidores." /></li>
+          <li><Bi en="No account or personal data required." es="Sin cuenta ni datos personales." /></li>
+          <li><Bi en="Close the tab and everything is gone." es="Cerrás la pestaña y todo desaparece." /></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sg-section" id="uses" style="padding-top:0">
+      <div class="sg-sec-head" data-reveal><span class="n">04</span><span><Bi en="Use cases" es="Casos de uso" /></span><span class="rule"></span><span>~/edit-pdf/uses</span></div>
+      <h2 class="sg-h2" data-reveal><Bi en="Organize any PDF online." es="Organizá cualquier PDF online." /></h2>
+      <ul class="sg-tags">
+        {cases.map((c) => <li data-reveal><Bi en={c[0]} es={c[1]} /></li>)}
+      </ul>
+    </section>
+
+    <section class="sg-section" id="faq" style="padding-top:0">
+      <div class="sg-sec-head" data-reveal><span class="n">05</span><span>FAQ</span><span class="rule"></span><span>~/edit-pdf/faq</span></div>
+      <h2 class="sg-h2" data-reveal><Bi en="Quick answers." es="Respuestas rápidas." /></h2>
+      <div class="sg-faq">
+        {
+          faqs.map((q) => (
+            <details data-reveal>
+              <summary><span><Bi en={q.en[0]} es={q.es[0]} /></span></summary>
+              <p><Bi en={q.en[1]} es={q.es[1]} /></p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="sg-final" data-reveal>
+      <span class="sg-eyebrow"><span class="on"><span class="sg-dot"></span><Bi en="ready when you are" es="listo cuando quieras" /></span></span>
+      <h2><Bi en="Got a PDF to organize?" es="¿Tenés un PDF para organizar?" /><span class="sg-cursor"></span></h2>
+      <a href="/edit-pdf/app" class="sg-btn"><Bi en="Open the editor" es="Abrir el editor" /> →</a>
+    </section>
+  </main>
+</SignLayout>

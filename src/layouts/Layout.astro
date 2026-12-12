@@ -11,12 +11,14 @@ interface Props {
   imageHeight?: number;
   imageAlt?: string;
   jsonLdExtra?: object[];
+  faviconDir?: string;
 }
 
 const {
   title = "YSC — Francisco Espindola · Full Stack Engineer",
   description = "YSC is the studio of Francisco Espindola — a Full Stack Engineer building premium digital products end to end, from pixel-perfect interfaces to scalable system architecture.",
   image = "/YSC/logo+text.png",
+  faviconDir = "/YSC/favicons",
   robots = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   jsonLdExtra = [],
   imageWidth = 1920,
@@ -113,12 +115,12 @@ const jsonLd = JSON.stringify({
 
     <script type="application/ld+json" set:html={jsonLd} />
 
-    <link rel="icon" type="image/x-icon" href="/YSC/favicons/favicon.ico" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/YSC/favicons/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/YSC/favicons/favicon-16x16.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/YSC/favicons/android-chrome-192x192.png" />
-    <link rel="icon" type="image/png" sizes="512x512" href="/YSC/favicons/android-chrome-512x512.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/YSC/favicons/apple-touch-icon.png" />
+    <link rel="icon" type="image/x-icon" href={`${faviconDir}/favicon.ico`} />
+    <link rel="icon" type="image/png" sizes="32x32" href={`${faviconDir}/favicon-32x32.png`} />
+    <link rel="icon" type="image/png" sizes="16x16" href={`${faviconDir}/favicon-16x16.png`} />
+    <link rel="icon" type="image/png" sizes="192x192" href={`${faviconDir}/android-chrome-192x192.png`} />
+    <link rel="icon" type="image/png" sizes="512x512" href={`${faviconDir}/android-chrome-512x512.png`} />
+    <link rel="apple-touch-icon" sizes="180x180" href={`${faviconDir}/apple-touch-icon.png`} />
     <link rel="manifest" href="/YSC/favicons/site.webmanifest" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />

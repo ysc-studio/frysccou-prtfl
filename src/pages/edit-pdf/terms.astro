@@ -1,0 +1,180 @@
+---
+import SignLayout from "../../layouts/SignLayout.astro";
+import Bi from "../../components/sign/Bi.astro";
+
+const sections = [
+  {
+    id: "who",
+    title: ["Who provides this tool", "Quién provee esta herramienta"],
+    body: [
+      [
+        "YSC Edit PDF (the “Tool”) is provided by Francisco Espindola, trading as YSC, based in Buenos Aires, Argentina (“YSC”, “we”). It is available at ysc.com.ar/edit-pdf. By using the Tool you agree to these Terms & Privacy notice.",
+        "YSC Edit PDF (la “Herramienta”) es provista por Francisco Espindola, bajo la marca YSC, con base en Buenos Aires, Argentina (“YSC”, “nosotros”). Está disponible en ysc.com.ar/edit-pdf. Al usar la Herramienta aceptás estos Términos y Aviso de Privacidad.",
+      ],
+    ],
+  },
+  {
+    id: "what",
+    title: ["What the Tool does", "Qué hace la Herramienta"],
+    body: [
+      [
+        "The Tool lets you open one or more PDF files and images (JPG, JPEG, PNG) in your browser, reorder, rotate, duplicate and delete pages, merge several documents into one, insert images as new pages, split a document into several files, and download the result. It rebuilds the document from the pages you keep; it does not alter the content of pages you don't touch.",
+        "La Herramienta te permite abrir uno o varios archivos PDF e imágenes (JPG, JPEG, PNG) en tu navegador, reordenar, rotar, duplicar y eliminar páginas, combinar varios documentos en uno, insertar imágenes como páginas nuevas, dividir un documento en varios archivos y descargar el resultado. Reconstruye el documento a partir de las páginas que conservás; no altera el contenido de las páginas que no tocás.",
+      ],
+    ],
+  },
+  {
+    id: "privacy",
+    title: ["Your files and privacy", "Tus archivos y tu privacidad"],
+    body: [
+      [
+        "<b>Your files stay on your device.</b> PDFs and images are opened, organized and exported locally in your browser. We do not upload, receive, store, read or have access to your documents or images. When you close or reload the page, that information is discarded and we cannot recover it.",
+        "<b>Tus archivos quedan en tu dispositivo.</b> Los PDFs e imágenes se abren, organizan y exportan localmente en tu navegador. No subimos, recibimos, almacenamos, leemos ni tenemos acceso a tus documentos o imágenes. Cuando cerrás o recargás la página, esa información se descarta y no podemos recuperarla.",
+      ],
+      [
+        "<b>What is stored in your browser:</b> your theme and language preferences (browser local storage). No document or image content is saved there.",
+        "<b>Qué se guarda en tu navegador:</b> tus preferencias de tema e idioma (almacenamiento local del navegador). No se guarda contenido de documentos o imágenes.",
+      ],
+      [
+        "<b>Third-party services:</b> the site loads typefaces from Google Fonts and uses Vercel Web Analytics and hosting for aggregated page statistics. These services may process technical data such as your IP address under their own policies. They never receive your files.",
+        "<b>Servicios de terceros:</b> el sitio carga tipografías desde Google Fonts y usa Vercel Web Analytics y hosting para estadísticas agregadas de páginas. Estos servicios pueden procesar datos técnicos como tu dirección IP bajo sus propias políticas. Nunca reciben tus archivos.",
+      ],
+    ],
+  },
+  {
+    id: "responsibilities",
+    title: ["Your responsibilities", "Tus responsabilidades"],
+    list: [
+      [
+        "Only upload files you are allowed to edit and redistribute.",
+        "Subir solo archivos que estés autorizado a editar y redistribuir.",
+      ],
+      [
+        "Use the Tool only for lawful purposes. Altering documents to deceive others is prohibited.",
+        "Usar la Herramienta solo con fines lícitos. Está prohibido alterar documentos para engañar a otros.",
+      ],
+      [
+        "Check the downloaded PDF before sending or relying on it, and keep your own copies of the original files.",
+        "Revisar el PDF descargado antes de enviarlo o confiar en él, y conservar tus propias copias de los archivos originales.",
+      ],
+    ],
+  },
+  {
+    id: "ip",
+    title: ["Intellectual property", "Propiedad intelectual"],
+    body: [
+      [
+        "The Tool, its design and the YSC brand belong to Francisco Espindola. Your documents and images remain yours; we claim no rights over them. The Tool includes third-party open-source components (pdf.js, Apache-2.0; pdf-lib, MIT; lucide, ISC) and fonts distributed under open licenses (Google Fonts, SIL OFL), which keep their own licenses.",
+        "La Herramienta, su diseño y la marca YSC pertenecen a Francisco Espindola. Tus documentos e imágenes siguen siendo tuyos; no reclamamos derechos sobre ellos. La Herramienta incluye componentes open-source de terceros (pdf.js, Apache-2.0; pdf-lib, MIT; lucide, ISC) y tipografías distribuidas bajo licencias abiertas (Google Fonts, SIL OFL), que conservan sus propias licencias.",
+      ],
+    ],
+  },
+  {
+    id: "warranty",
+    title: ["No warranty", "Sin garantías"],
+    body: [
+      [
+        "The Tool is provided “as is” and “as available”, free of charge, without warranties of any kind, express or implied, including fitness for a particular purpose, accuracy, uninterrupted availability or compatibility with every PDF. Some files (encrypted, damaged or with unusual structures) may not open or may render differently. Large files may be slow to process depending on your device.",
+        "La Herramienta se provee “tal cual” y “según disponibilidad”, de forma gratuita, sin garantías de ningún tipo, expresas o implícitas, incluyendo idoneidad para un fin particular, exactitud, disponibilidad ininterrumpida o compatibilidad con todos los PDF. Algunos archivos (cifrados, dañados o con estructuras inusuales) pueden no abrirse o verse distinto. Los archivos grandes pueden procesarse lento según tu dispositivo.",
+      ],
+    ],
+  },
+  {
+    id: "liability",
+    title: ["Limitation of liability", "Limitación de responsabilidad"],
+    body: [
+      [
+        "To the maximum extent permitted by law, YSC and Francisco Espindola are not liable for any indirect or consequential loss or loss of data or documents arising from your use of the Tool. Nothing in these terms limits liability that cannot be limited under applicable law, including consumer protection rules.",
+        "En la máxima medida permitida por la ley, YSC y Francisco Espindola no son responsables por pérdidas indirectas o consecuentes, ni por pérdida de datos o documentos derivadas del uso de la Herramienta. Nada en estos términos limita responsabilidades que no puedan limitarse según la ley aplicable, incluidas las normas de defensa del consumidor.",
+      ],
+    ],
+  },
+  {
+    id: "changes",
+    title: ["Changes and availability", "Cambios y disponibilidad"],
+    body: [
+      [
+        "We may change, suspend or discontinue the Tool, or update these terms, at any time. The date below shows the latest version. Continuing to use the Tool after a change means you accept the updated terms.",
+        "Podemos modificar, suspender o discontinuar la Herramienta, o actualizar estos términos, en cualquier momento. La fecha de abajo indica la última versión. Continuar usando la Herramienta tras un cambio implica aceptar los términos actualizados.",
+      ],
+    ],
+  },
+  {
+    id: "law",
+    title: ["Governing law", "Ley aplicable"],
+    body: [
+      [
+        "These terms are governed by the laws of the Argentine Republic. Any dispute will be submitted to the competent courts of the City of Buenos Aires, without prejudice to any mandatory rights you have as a consumer in your place of residence.",
+        "Estos términos se rigen por las leyes de la República Argentina. Cualquier controversia se someterá a los tribunales competentes de la Ciudad de Buenos Aires, sin perjuicio de los derechos irrenunciables que tengas como consumidor en tu lugar de residencia.",
+      ],
+    ],
+  },
+  {
+    id: "contact",
+    title: ["Contact", "Contacto"],
+    body: [
+      [
+        "Questions about these terms or the Tool: franespindola71@gmail.com.",
+        "Consultas sobre estos términos o la Herramienta: franespindola71@gmail.com.",
+      ],
+    ],
+  },
+];
+
+const crumbs = {
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://ysc.com.ar/" },
+    { "@type": "ListItem", position: 2, name: "YSC Edit PDF", item: "https://ysc.com.ar/edit-pdf" },
+    { "@type": "ListItem", position: 3, name: "Terms & Privacy", item: "https://ysc.com.ar/edit-pdf/terms" },
+  ],
+};
+---
+
+<SignLayout
+  jsonLdExtra={[crumbs]}
+  title="Terms & Privacy — YSC Edit PDF"
+  description="Terms of use and privacy notice for YSC Edit PDF: your PDFs and images are processed in your browser and never uploaded."
+  tool="edit"
+  active="terms"
+>
+  <main class="sg-main">
+    <div class="sg-prose-wrap">
+      <nav class="sg-toc" aria-label="Index">
+        {
+          sections.map((s, i) => (
+            <a href={`#${s.id}`}>{String(i + 1).padStart(2, "0")} <Bi en={s.title[0]} es={s.title[1]} /></a>
+          ))
+        }
+      </nav>
+
+      <article class="sg-prose">
+        <div class="sg-sec-head" style="margin-bottom:0"><span class="n">~/edit-pdf/terms</span><span class="rule"></span></div>
+        <h1><Bi en="Terms & Privacy" es="Términos y Privacidad" /></h1>
+        <p class="sg-updated"><Bi en="Last updated: 11 Dec 2026" es="Última actualización: 11 dic 2026" /></p>
+
+        {
+          sections.map((s, i) => (
+            <>
+              <h2 id={s.id}><span class="n">{String(i + 1).padStart(2, "0")}</span><Bi en={s.title[0]} es={s.title[1]} /></h2>
+              {s.body &&
+                s.body.map((p) => (
+                  <p>
+                    <span data-en="" set:html={p[0]} />
+                    <span data-es="" set:html={p[1]} />
+                  </p>
+                ))}
+              {s.list && (
+                <ul>
+                  {s.list.map((l) => (
+                    <li><Bi en={l[0]} es={l[1]} /></li>
+                  ))}
+                </ul>
+              )}
+            </>
+          ))
+        }
+      </article>
+    </div>
+  </main>
+</SignLayout>

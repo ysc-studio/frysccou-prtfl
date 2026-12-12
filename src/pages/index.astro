@@ -3,6 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import LangSwitch from "../components/LangSwitch.astro";
 import ShotCarousel from "../components/ShotCarousel.astro";
 import { Image } from "astro:assets";
+import { PenLine, Copy } from "lucide-astro";
 
 import profile from "../assets/profile.jpg";
 
@@ -145,7 +146,28 @@ const EMAIL_URL_ES = "mailto:franespindola71@gmail.com?subject=Hablemos%20sobre%
         <a href="#log" style="text-decoration:none;color:var(--mute)">./log</a>
         <a href="#contact" style="text-decoration:none;color:var(--mute)">./<span data-en="">contact</span><span data-es="">contacto</span></a>
         <a href="/resume" style="text-decoration:none;color:var(--mute)">./resume</a>
-        <a href="/sign" style="text-decoration:none;color:var(--mute)">./sign</a>
+        <div class="pdf-dd" id="pdf-dd">
+          <button type="button" class="hover-fg" id="pdf-dd-btn" aria-haspopup="true" aria-expanded="false" style="all:unset;cursor:pointer;color:var(--mute)">./pdf ▾</button>
+          <div class="pdf-dd-menu" id="pdf-dd-menu" role="menu">
+           <div class="pdf-dd-menu-inner">
+            <div class="pdf-dd-head">YSC</div>
+            <a href="/sign" role="menuitem" class="pdf-dd-item">
+              <span class="pdf-dd-icon"><PenLine size={18} /></span>
+              <span class="pdf-dd-text">
+                <span class="pdf-dd-title"><span data-en="">Sign PDF</span><span data-es="">Firmar PDF</span></span>
+                <span class="pdf-dd-sub"><span data-en="">Sign your PDF documents</span><span data-es="">Firmá tus documentos PDF</span></span>
+              </span>
+            </a>
+            <a href="/edit-pdf" role="menuitem" class="pdf-dd-item">
+              <span class="pdf-dd-icon"><Copy size={18} /></span>
+              <span class="pdf-dd-text">
+                <span class="pdf-dd-title"><span data-en="">Edit PDF</span><span data-es="">Editar PDF</span></span>
+                <span class="pdf-dd-sub"><span data-en="">Organize, combine and edit PDFs</span><span data-es="">Organizá, combiná y editá PDFs</span></span>
+              </span>
+            </a>
+           </div>
+          </div>
+        </div>
         <button id="theme-toggle" type="button" aria-label="Toggle theme" class="hover-fg" style="all:unset;cursor:pointer;padding:6px 9px;border:1px solid var(--line);border-radius:6px;color:var(--mute)">◐ dark</button>
         <button id="motion-toggle" type="button" aria-label="Toggle motion" class="hover-fg" style="all:unset;cursor:pointer;padding:6px 9px;border:1px solid var(--line);border-radius:6px;color:var(--mute)">❚❚ motion</button>
       </nav>
@@ -494,6 +516,31 @@ const EMAIL_URL_ES = "mailto:franespindola71@gmail.com?subject=Hablemos%20sobre%
     #work-showcase > div:first-child { position: static !important; top: auto !important; }
   }
 
+  .pdf-dd { position: relative; }
+  .pdf-dd-menu {
+    display: block; position: absolute; top: 100%; right: 0;
+    padding-top: 10px; z-index: 40;
+    opacity: 0; visibility: hidden; transform: translateY(-6px);
+    transition: opacity .16s, visibility .16s, transform .16s;
+  }
+  .pdf-dd-menu-inner {
+    min-width: 280px; display: flex; flex-direction: column; padding: 6px;
+    border: 1px solid var(--line); border-radius: 14px; background: var(--bg);
+    box-shadow: 0 20px 44px rgba(0,0,0,.4); overflow: hidden;
+  }
+  .pdf-dd-head { padding: 10px 14px 12px; font: 700 12px 'Martian Mono', monospace; text-transform: uppercase; letter-spacing: .04em; color: var(--fg); border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+  .pdf-dd-item { display: flex; align-items: flex-start; gap: 12px; padding: 10px 12px; border-radius: 9px; text-decoration: none; color: var(--fg); }
+  .pdf-dd-item:hover { background: var(--line); }
+  .pdf-dd-icon { display: flex; align-items: center; justify-content: center; flex: none; width: 30px; height: 30px; border-radius: 8px; background: color-mix(in oklab, var(--acc) 14%, transparent); color: var(--acc); margin-top: 1px; }
+  .pdf-dd-icon svg { width: 17px; height: 17px; }
+  .pdf-dd-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .pdf-dd-title { font-size: 13.5px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--fg); }
+  .pdf-dd-sub { font-size: 11.5px; letter-spacing: 0; text-transform: none; color: var(--mute); }
+  .pdf-dd.is-open > .pdf-dd-menu { opacity: 1; visibility: visible; transform: none; }
+  @media (hover: hover) {
+    .pdf-dd:hover > .pdf-dd-menu { opacity: 1; visibility: visible; transform: none; }
+  }
+
   @media (max-width: 640px) {
     #mobile-menu-btn { display: flex !important; }
     #site-nav { display: none !important; }
@@ -513,6 +560,11 @@ const EMAIL_URL_ES = "mailto:franespindola71@gmail.com?subject=Hablemos%20sobre%
     }
     #site-nav.is-open > a { padding: 13px 2px; border-bottom: 1px solid var(--line); text-transform: none; font-size: 14px; }
     #site-nav.is-open > div, #site-nav.is-open > button { align-self: flex-start; margin-top: 10px; }
+    #site-nav.is-open > .pdf-dd { width: 100%; }
+    #site-nav.is-open > .pdf-dd > #pdf-dd-btn { padding: 13px 2px; border-bottom: 1px solid var(--line); text-transform: none; font-size: 14px; width: 100%; text-align: left; display: block; }
+    #site-nav.is-open .pdf-dd-menu { position: static; opacity: 1; visibility: visible; transform: none; padding-top: 0; display: none; }
+    #site-nav.is-open .pdf-dd-menu-inner { box-shadow: none; border: 0; background: transparent; padding: 0 0 6px 14px; }
+    #site-nav.is-open > .pdf-dd.is-open .pdf-dd-menu { display: block; }
   }
 </style>
 
@@ -588,6 +640,30 @@ const EMAIL_URL_ES = "mailto:franespindola71@gmail.com?subject=Hablemos%20sobre%
     apply();
   });
   document.getElementById('motion-toggle')?.addEventListener('click', () => { motion = !motion; apply(); });
+
+  (function pdfDropdown() {
+    const dd = document.getElementById('pdf-dd');
+    const btn = document.getElementById('pdf-dd-btn');
+    if (!dd || !btn) return;
+    function close() {
+      dd!.classList.remove('is-open');
+      btn!.setAttribute('aria-expanded', 'false');
+    }
+    function toggle() {
+      const open = dd!.classList.toggle('is-open');
+      btn!.setAttribute('aria-expanded', String(open));
+    }
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggle();
+    });
+    document.addEventListener('click', (e) => {
+      if (!dd!.contains(e.target as Node)) close();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { close(); (btn as HTMLElement).focus(); }
+    });
+  })();
 
   (function mobileMenu() {
     const btn = document.getElementById('mobile-menu-btn');

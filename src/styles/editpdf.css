@@ -1,0 +1,93 @@
+.sg-root.ep-theme { --acc: oklch(0.66 0.21 29); }
+html[data-theme="light"] .sg-root.ep-theme { --acc: oklch(0.54 0.2 29); }
+
+.ep-app-main { flex: 1; width: 100%; display: flex; flex-direction: column; }
+
+.ep-drop-wrap { width: 100%; max-width: 760px; margin: 0 auto; padding: clamp(24px, 4vw, 48px) clamp(18px, 4vw, 40px) clamp(56px, 8vw, 96px); display: flex; flex-direction: column; gap: 16px; }
+.ep-drop { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; padding: clamp(40px, 8vw, 80px) 24px; border: 1.5px dashed color-mix(in oklab, var(--fg) 28%, transparent); border-radius: 20px; background: color-mix(in oklab, var(--card) 80%, transparent); cursor: pointer; transition: border-color .2s, background .2s; }
+.ep-drop:hover, .ep-drop.is-over { border-color: var(--acc); background: color-mix(in oklab, var(--acc) 7%, var(--card)); }
+.ep-drop.is-loading { opacity: .6; pointer-events: none; }
+.ep-drop-icon { display: flex; color: var(--fg); }
+.ep-drop-title { font-size: clamp(22px, 3.2vw, 32px); font-weight: 600; letter-spacing: -.025em; }
+.ep-drop-sub { font: 12px 'Martian Mono', monospace; color: var(--mute); }
+.ep-privacy { text-align: center; font: 11px 'Martian Mono', monospace; text-transform: uppercase; color: var(--acc); }
+.ep-error { padding: 10px 12px; border-radius: 8px; border: 1px solid #b91c1c; color: #ef4444; font-size: 14px; }
+.ep-muted { font-size: 13px; line-height: 1.5; color: var(--mute); }
+
+.ep-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 22px; border-radius: 10px; border: 1px solid var(--acc); background: var(--acc); color: var(--on-acc); text-decoration: none; font-family: 'Martian Mono', monospace; font-size: 12px; font-weight: 500; text-transform: uppercase; cursor: pointer; transition: filter .2s, border-color .2s, transform .25s cubic-bezier(.2,.7,.2,1); }
+.ep-btn:not(:disabled):hover { filter: brightness(1.08); transform: translateY(-2px); }
+.ep-btn:disabled { opacity: .4; cursor: not-allowed; }
+.ep-btn-ghost { background: var(--bg); color: var(--fg); border-color: var(--line); }
+.ep-btn-ghost:not(:disabled):hover { color: var(--fg); filter: none; border-color: var(--acc); }
+.ep-btn-block { width: 100%; }
+
+.ep-chip { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; font: 500 10px 'Martian Mono', monospace; text-transform: uppercase; color: var(--fg); background: var(--card); }
+.ep-chip svg { width: 14px; height: 14px; flex: none; }
+.ep-chip:hover { border-color: var(--acc); }
+.ep-chip[disabled] { opacity: .4; cursor: not-allowed; }
+.ep-chip.is-danger { color: #ef4444; }
+.ep-chip.is-danger:hover { border-color: #ef4444; }
+
+.ep-work { width: 100%; max-width: 1200px; margin: 0 auto; padding: clamp(20px, 3vw, 32px) clamp(18px, 4vw, 40px) clamp(64px, 10vw, 120px); display: flex; flex-direction: column; gap: 22px; }
+
+.ep-toolbar { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in oklab, var(--card) 85%, transparent); position: sticky; top: 72px; z-index: 10; backdrop-filter: blur(10px); }
+.ep-toolbar-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.ep-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ep-row-wrap { flex-wrap: wrap; }
+.ep-summary { font: 11px 'Martian Mono', monospace; text-transform: uppercase; color: var(--mute); }
+.ep-selcount { font: 500 11px 'Martian Mono', monospace; text-transform: uppercase; color: var(--acc); padding-right: 4px; }
+.ep-hint-text { font: 11px 'Martian Mono', monospace; text-transform: uppercase; color: var(--mute); }
+
+.ep-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 18px; }
+.ep-thumb { display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 8px; cursor: grab; transition: border-color .2s, box-shadow .2s, opacity .2s; }
+.ep-thumb:hover { border-color: color-mix(in oklab, var(--acc) 50%, var(--line)); }
+.ep-thumb.is-selected { border-color: var(--acc); box-shadow: 0 0 0 2px var(--acc); }
+.ep-thumb.is-dragging { opacity: .4; }
+.ep-thumb.is-dragover { border-color: var(--acc); box-shadow: 0 0 0 2px color-mix(in oklab, var(--acc) 60%, transparent); }
+.ep-thumb-top { display: flex; align-items: center; justify-content: space-between; }
+.ep-check { all: unset; cursor: pointer; display: inline-flex; color: var(--mute); }
+.ep-check[aria-pressed="true"] { color: var(--acc); }
+.ep-check svg, .ep-drag svg { width: 18px; height: 18px; }
+.ep-drag { color: var(--mute); cursor: grab; display: inline-flex; }
+.ep-thumb-body { display: flex; align-items: center; justify-content: center; }
+.ep-page { position: relative; width: 100%; background: #fff; border-radius: 4px; overflow: hidden; box-shadow: 0 6px 20px -8px rgba(0,0,0,.4); }
+.ep-page canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .2s; }
+.ep-page canvas.is-ready { opacity: 1; }
+.ep-thumb-loading { position: absolute; inset: 0; display: block; background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--acc) 12%, transparent), transparent); background-size: 200% 100%; animation: ep-shimmer 1.2s linear infinite; }
+.ep-thumb-foot { display: flex; flex-direction: column; gap: 2px; }
+.ep-thumb-num { font: 500 10px 'Martian Mono', monospace; color: var(--fg); }
+.ep-thumb-src { font-size: 10px; color: var(--mute); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ep-thumb-actions { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; }
+.ep-ibtn { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; justify-content: center; height: 26px; border-radius: 6px; color: var(--fg); }
+.ep-ibtn svg { width: 14px; height: 14px; }
+.ep-ibtn:hover { background: var(--line); }
+.ep-ibtn:disabled { opacity: .3; cursor: not-allowed; }
+.ep-ibtn.is-danger:hover { background: #ef4444; color: #fff; }
+
+.ep-footbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ep-footbar .ep-btn-block { flex: 1; min-width: 220px; }
+.ep-done { border: 1px solid color-mix(in oklab, var(--acc) 50%, var(--line)); border-radius: 10px; background: color-mix(in oklab, var(--acc) 8%, var(--card)); padding: 12px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.5; }
+.ep-done strong { color: var(--acc); font: 500 12px 'Martian Mono', monospace; text-transform: uppercase; }
+.ep-done p { color: var(--mute); }
+
+.ep-modal { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.6); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.ep-modal-card { width: 100%; max-width: 440px; background: var(--bg); border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.ep-modal-head { display: flex; justify-content: space-between; align-items: center; font-size: 19px; font-weight: 600; letter-spacing: -.02em; }
+.ep-x { all: unset; cursor: pointer; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; color: var(--mute); }
+.ep-x:hover { color: var(--fg); background: var(--line); }
+.ep-field { display: flex; flex-direction: column; gap: 6px; font: 10px 'Martian Mono', monospace; text-transform: uppercase; color: var(--mute); }
+.ep-field input { all: unset; box-sizing: border-box; width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); font: 14px 'Bricolage Grotesque', sans-serif; text-transform: none; }
+.ep-field input:focus { border-color: var(--acc); }
+.ep-modal-foot { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+
+@keyframes ep-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+@media (max-width: 640px) {
+  .ep-toolbar { position: static; }
+  .ep-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+  .ep-thumb-actions { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ep-thumb-loading { animation: none; }
+}

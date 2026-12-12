@@ -2,18 +2,28 @@
 import Layout from "./Layout.astro";
 import Bi from "../components/sign/Bi.astro";
 import LangSwitch from "../components/LangSwitch.astro";
+import { PenLine, Copy } from "lucide-astro";
 import "../styles/sign.css";
+import "../styles/editpdf.css";
 
 interface Props {
   title: string;
   description: string;
+  tool?: "sign" | "edit";
   active?: "home" | "app" | "terms";
   compact?: boolean;
   robots?: string;
   jsonLdExtra?: object[];
 }
 
-const { title, description, active = "home", compact = false, robots, jsonLdExtra } = Astro.props;
+const { title, description, tool = "sign", active = "home", compact = false, robots, jsonLdExtra } = Astro.props;
+
+const base = tool === "edit" ? "/edit-pdf" : "/sign";
+const ogImage = tool === "edit" ? "/YSC/ysc-pdf.png" : "/YSC/ysc-sign.png";
+const ogAlt = tool === "edit" ? "YSC Edit PDF — organize, merge and split PDFs online, free and private" : "YSC Sign — sign PDFs online, free and private";
+const faviconDir = tool === "edit" ? "/YSC/favicons-edit-pdf" : "/YSC/favicons-sign";
+const brandSrc = tool === "edit" ? "/YSC/ysc-pdf.png" : "/YSC/ysc-sign.png";
+const brandAlt = tool === "edit" ? "YSC Edit PDF" : "YSC Sign";
 ---
 
 <Layout
@@ -21,22 +31,45 @@ const { title, description, active = "home", compact = false, robots, jsonLdExtr
   description={description}
   robots={robots}
   jsonLdExtra={jsonLdExtra}
-  image="/YSC/og-sign.png"
-  imageWidth={1200}
-  imageHeight={630}
-  imageAlt="YSC Sign — sign PDFs online, free and private"
+  image={ogImage}
+  imageWidth={1920}
+  imageHeight={819}
+  imageAlt={ogAlt}
+  faviconDir={faviconDir}
 >
-  <div class="sg-root">
+  <div class="sg-root" class:list={[{ "ep-theme": tool === "edit" }]}>
     <header class="sg-header">
       <div class="sg-header-in">
-        <a href="/sign" class="sg-brand" aria-label="YSC Sign">
-          <img src="/YSC/YSC-Sign-nav.png" alt="YSC Sign" width="279" height="132" />
+        <a href={base} class="sg-brand" aria-label={brandAlt}>
+          <img src={brandSrc} alt={brandAlt} width="310" height="132" />
         </a>
         <div class="hdr-right">
         <nav class="sg-nav">
-          <a href="/sign" class:list={[{ "is-active": active === "home" }]}>./<Bi en="home" es="inicio" /></a>
-          <a href="/sign/app" class:list={[{ "is-active": active === "app" }]}>./<Bi en="editor" es="editor" /></a>
-          <a href="/sign/terms" class:list={[{ "is-active": active === "terms" }]}>./<Bi en="terms" es="términos" /></a>
+          <div class="sg-dd" id="pdf-dd">
+            <button type="button" class="sg-dd-btn" id="pdf-dd-btn" aria-haspopup="true" aria-expanded="false">./pdf ▾</button>
+            <div class="sg-dd-menu" role="menu">
+              <div class="sg-dd-menu-inner">
+                <div class="sg-dd-head">YSC</div>
+                <a href="/sign" role="menuitem" class="sg-dd-item" class:list={[{ "is-active": tool === "sign" }]}>
+                  <span class="sg-dd-icon"><PenLine size={18} /></span>
+                  <span class="sg-dd-text">
+                    <span class="sg-dd-title"><Bi en="Sign PDF" es="Firmar PDF" /></span>
+                    <span class="sg-dd-sub"><Bi en="Sign your PDF documents" es="Firmá tus documentos PDF" /></span>
+                  </span>
+                </a>
+                <a href="/edit-pdf" role="menuitem" class="sg-dd-item" class:list={[{ "is-active": tool === "edit" }]}>
+                  <span class="sg-dd-icon"><Copy size={18} /></span>
+                  <span class="sg-dd-text">
+                    <span class="sg-dd-title"><Bi en="Edit PDF" es="Editar PDF" /></span>
+                    <span class="sg-dd-sub"><Bi en="Organize, combine and edit PDFs" es="Organizá, combiná y editá PDFs" /></span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+          <a href={base} class:list={[{ "is-active": active === "home" }]}>./<Bi en="home" es="inicio" /></a>
+          <a href={`${base}/app`} class:list={[{ "is-active": active === "app" }]}>./<Bi en="editor" es="editor" /></a>
+          <a href={`${base}/terms`} class:list={[{ "is-active": active === "terms" }]}>./<Bi en="terms" es="términos" /></a>
           <a href="/" class="sg-back">← <Bi en="portfolio" es="portfolio" /></a>
           <button id="sg-theme" type="button" class="sg-toggle" aria-label="Toggle theme">◐ dark</button>
         </nav>
@@ -55,7 +88,7 @@ const { title, description, active = "home", compact = false, robots, jsonLdExtr
               © {new Date().getFullYear()} YSC · Francisco Espindola · Buenos Aires
             </span>
             <span class="sg-footer-links">
-              <a href="/sign/terms"><Bi en="Terms & Privacy" es="Términos y Privacidad" /></a>
+              <a href={`${base}/terms`}><Bi en="Terms & Privacy" es="Términos y Privacidad" /></a>
               <a href="/">ysc.com.ar</a>
             </span>
           </div>
@@ -91,6 +124,33 @@ const { title, description, active = "home", compact = false, robots, jsonLdExtr
     en?.classList.toggle("is-on", lang === "en");
     es?.classList.toggle("is-on", lang === "es");
   }
+
+  (function pdfDropdown() {
+    const dd = document.getElementById("pdf-dd");
+    const btn = document.getElementById("pdf-dd-btn");
+    if (!dd || !btn) return;
+    function close() {
+      dd!.classList.remove("is-open");
+      btn!.setAttribute("aria-expanded", "false");
+    }
+    function toggle() {
+      const open = dd!.classList.toggle("is-open");
+      btn!.setAttribute("aria-expanded", String(open));
+    }
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggle();
+    });
+    document.addEventListener("click", (e) => {
+      if (!dd!.contains(e.target as Node)) close();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        close();
+        (btn as HTMLElement).focus();
+      }
+    });
+  })();
 
   apply();
   document.getElementById("sg-lang-en")?.addEventListener("click", () => {
