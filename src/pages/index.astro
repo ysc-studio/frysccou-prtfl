@@ -1,8 +1,9 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import LangSwitch from "../components/LangSwitch.astro";
+import ThemePicker from "../components/ThemePicker.astro";
 import ShotCarousel from "../components/ShotCarousel.astro";
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 import { PenLine, Copy } from "lucide-astro";
 
 import profile from "../assets/profile.jpg";
@@ -27,6 +28,15 @@ import elevate from "../assets/sideprojects/elevate.png";
 import atlas from "../assets/sideprojects/atlas.png";
 import aurora from "../assets/sideprojects/aurora.png";
 import coffee from "../assets/sideprojects/coffee.png";
+
+import meridian from "../assets/landings/meridian.png";
+import parla from "../assets/landings/parla.png";
+import mossaHome from "../assets/landings/landing-mosa/mossa-home.png";
+import mossaProduct from "../assets/landings/landing-mosa/mossa-product.png";
+import mossaRoutine from "../assets/landings/landing-mosa/mossa-routine.png";
+import tideHome from "../assets/landings/low-tide-landing/low-tide-home.png";
+import tideLineup from "../assets/landings/low-tide-landing/low-tide-lineup.png";
+import tideTickets from "../assets/landings/low-tide-landing/low-tide-ickets.png";
 
 import arc1 from "../assets/projects/Arc/1.png";
 import arc2 from "../assets/projects/Arc/2.png";
@@ -113,11 +123,44 @@ const PROJECTS = [
 ];
 
 const MORE_WORK_FULL = [
-  { id: "elevate", title: "Elevate Gym", num: "07", img: elevate },
-  { id: "atlas", title: "Atlas", num: "08", img: atlas },
-  { id: "aurora", title: "Aurora AI", num: "09", img: aurora },
-  { id: "noma", title: "Noma Coffee", num: "10", img: coffee },
+  { id: "meridian", title: "Meridian", num: "07", catEn: "Landing Page · SaaS", catEs: "Landing Page · SaaS", pages: [{ img: meridian, en: "Full page", es: "Página completa" }] },
+  { id: "parla", title: "Parla", num: "08", catEn: "Landing Page · Mobile App", catEs: "Landing Page · App móvil", pages: [{ img: parla, en: "Full page", es: "Página completa" }] },
+  {
+    id: "mossa", title: "Mossa", num: "09", catEn: "Landing Page · E-commerce", catEs: "Landing Page · E-commerce",
+    pages: [
+      { img: mossaHome, en: "Home", es: "Inicio" },
+      { img: mossaProduct, en: "Product", es: "Producto" },
+      { img: mossaRoutine, en: "Routine", es: "Rutina" },
+    ],
+  },
+  {
+    id: "lowtide", title: "Low Tide '27", num: "10", catEn: "Landing Page · Music Festival", catEs: "Landing Page · Festival de música",
+    pages: [
+      { img: tideHome, en: "Home", es: "Inicio" },
+      { img: tideLineup, en: "Lineup", es: "Lineup" },
+      { img: tideTickets, en: "Tickets", es: "Entradas" },
+    ],
+  },
+  { id: "elevate", title: "Elevate Gym", num: "11", catEn: "Landing Page · Fitness", catEs: "Landing Page · Fitness", pages: [{ img: elevate, en: "Full page", es: "Página completa" }] },
+  { id: "atlas", title: "Atlas", num: "12", catEn: "Landing Page · Legal", catEs: "Landing Page · Legal", pages: [{ img: atlas, en: "Full page", es: "Página completa" }] },
+  { id: "aurora", title: "Aurora AI", num: "13", catEn: "Landing Page · SaaS", catEs: "Landing Page · SaaS", pages: [{ img: aurora, en: "Full page", es: "Página completa" }] },
+  { id: "noma", title: "Noma Coffee", num: "14", catEn: "Landing Page · Hospitality", catEs: "Landing Page · Gastronomía", pages: [{ img: coffee, en: "Full page", es: "Página completa" }] },
 ];
+
+const MODAL_DATA = await Promise.all(
+  MORE_WORK_FULL.map(async (w) => ({
+    id: w.id,
+    title: w.title,
+    catEn: w.catEn,
+    catEs: w.catEs,
+    pages: await Promise.all(
+      w.pages.map(async (pg) => {
+        const g = await getImage({ src: pg.img, width: 1600, format: "webp", quality: 80 });
+        return { src: g.src, w: g.attributes.width, h: g.attributes.height, en: pg.en, es: pg.es };
+      }),
+    ),
+  })),
+);
 
 const MORE_WORK_CAROUSEL = [
   { key: "arc", title: "Arc & Form", imgs: [arc1, arc2, arc3] },
@@ -132,7 +175,7 @@ const EMAIL_URL_EN = "mailto:franespindola71@gmail.com?subject=Let's%20talk%20ab
 const EMAIL_URL_ES = "mailto:franespindola71@gmail.com?subject=Hablemos%20sobre%20un%20proyecto";
 ---
 
-<Layout>
+<Layout themes>
 <div style="min-height:100vh;background:var(--bg);color:var(--fg);transition:background .35s,color .35s;overflow-x:clip">
 
   <header style="position:sticky;top:0;z-index:30;background:color-mix(in oklab,var(--bg) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)">
@@ -169,6 +212,7 @@ const EMAIL_URL_ES = "mailto:franespindola71@gmail.com?subject=Hablemos%20sobre%
           </div>
         </div>
         <button id="theme-toggle" type="button" aria-label="Toggle theme" class="hover-fg" style="all:unset;cursor:pointer;padding:6px 9px;border:1px solid var(--line);border-radius:6px;color:var(--mute)">◐ dark</button>
+        <ThemePicker />
         <button id="motion-toggle" type="button" aria-label="Toggle motion" class="hover-fg" style="all:unset;cursor:pointer;padding:6px 9px;border:1px solid var(--line);border-radius:6px;color:var(--mute)">❚❚ motion</button>
       </nav>
       <LangSwitch />
@@ -320,32 +364,35 @@ const EMAIL_URL_ES = "mailto:franespindola71@gmail.com?subject=Hablemos%20sobre%
     <section style="padding-bottom:clamp(72px,10vw,128px)">
       <div data-reveal="" style="display:flex;align-items:center;gap:14px;margin-bottom:20px;font-family:'Martian Mono',monospace;font-size:11px;text-transform:uppercase;color:var(--mute)"><span style="color:var(--acc)">02</span><span><span data-en="">More work</span><span data-es="">Más trabajos</span></span><span style="flex:1;height:1px;background:var(--line)"></span><span>~/work/more</span></div>
       <h2 data-reveal="" style="margin:0 0 clamp(32px,5vw,56px);font-size:clamp(36px,5.6vw,76px);line-height:1;font-weight:600;letter-spacing:-.035em"><span data-en="">More from the studio.</span><span data-es="">Más del estudio.</span></h2>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:32px 18px">
-        {MORE_WORK_FULL.map(({ title, num, img }) => (
-          <div data-reveal="" style="display:flex;flex-direction:column;gap:12px">
-            <div style="position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--card);border:1px solid var(--line)">
-              <Image src={img} alt={title} width={520} height={390} class="pan-shot" style="width:100%;height:100%;object-fit:cover;display:block" />
-            </div>
-            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-size:17px;font-weight:600">{title}</span><span style="font-family:'Martian Mono',monospace;font-size:10px;color:var(--mute)">{num}</span></div>
+      <div class="bento">
+        {MORE_WORK_FULL.map(({ id, title, num, pages }) => (
+          <div data-reveal="" class="bento-item">
+            <button type="button" class="landing-card" data-landing={id} aria-haspopup="dialog" aria-label={title}>
+              <span class="landing-thumb">
+                <Image src={pages[0].img} alt={title} width={900} height={700} class="pan-shot" style="width:100%;height:100%;object-fit:cover;display:block" />
+                <span class="landing-cta"><span data-en="">view full page</span><span data-es="">ver página completa</span><span aria-hidden="true">↗</span></span>
+                <span class="bento-cap"><span class="bento-title">{title}</span><span class="bento-num">{num}</span></span>
+              </span>
+            </button>
           </div>
         ))}
-        {MORE_WORK_CAROUSEL.map(({ key, title, imgs }) => (
-          <div data-reveal="" data-carousel={key} style="display:flex;flex-direction:column;gap:12px">
-            <div style="position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--card);border:1px solid var(--line)">
+        {MORE_WORK_CAROUSEL.map(({ key, title, imgs }, n) => (
+          <div data-reveal="" data-carousel={key} class="bento-item">
+            <div class="landing-thumb" style="height:100%">
               {imgs.map((img, i) => (
                 <div class="carousel-slide" data-slide={i} style={`position:absolute;inset:0;transition:opacity .7s ease,transform 1.2s cubic-bezier(.2,.7,.2,1);opacity:${i === 0 ? 1 : 0};transform:${i === 0 ? "scale(1)" : "scale(1.04)"};pointer-events:${i === 0 ? "auto" : "none"}`}>
-                  <Image src={img} alt={`${title} ${i + 1}/3`} width={520} height={390} style="width:100%;height:100%;object-fit:cover;display:block" />
+                  <Image src={img} alt={`${title} ${i + 1}/3`} width={900} height={700} style="width:100%;height:100%;object-fit:cover;display:block" />
                 </div>
               ))}
               <span class="carousel-badge" style="position:absolute;top:10px;right:10px;pointer-events:none;padding:4px 8px;border-radius:5px;background:var(--bg);font-family:'Martian Mono',monospace;font-size:10px;color:var(--fg)">1/3</span>
-            </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-              <span style="font-size:17px;font-weight:600">{title}</span>
-              <div style="display:flex;gap:5px">
-                {imgs.map((_, i) => (
-                  <button type="button" class="carousel-dot" data-dot={i} aria-label="Slide" style={`all:unset;cursor:pointer;width:${i === 0 ? "18px" : "5px"};height:5px;border-radius:3px;background:${i === 0 ? "var(--acc)" : "var(--line)"};transition:all .3s`}></button>
-                ))}
-              </div>
+              <span class="bento-cap">
+                <span class="bento-title">{title}</span>
+                <span style="display:flex;gap:5px">
+                  {imgs.map((_, i) => (
+                    <button type="button" class="carousel-dot" data-dot={i} aria-label="Slide" style={`all:unset;cursor:pointer;width:${i === 0 ? "18px" : "5px"};height:5px;border-radius:3px;background:${i === 0 ? "var(--acc)" : "rgba(255,255,255,.45)"};transition:all .3s`}></button>
+                  ))}
+                </span>
+              </span>
             </div>
           </div>
         ))}
@@ -485,6 +532,25 @@ const EMAIL_URL_ES = "mailto:franespindola71@gmail.com?subject=Hablemos%20sobre%
     </section>
   </main>
 
+  <div id="landing-modal" class="lm" role="dialog" aria-modal="true" aria-labelledby="lm-title" hidden>
+    <div class="lm-backdrop" data-lm-close=""></div>
+    <div class="lm-panel">
+      <div class="lm-bar">
+        <span class="lm-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="lm-path">~/work/more/<span id="lm-path"></span></span>
+        <span class="lm-tabs" id="lm-tabs" role="tablist"></span>
+        <button type="button" class="lm-close" data-lm-close="" aria-label="Close"><span data-en="">close</span><span data-es="">cerrar</span><kbd>esc</kbd></button>
+      </div>
+      <div class="lm-head">
+        <h3 id="lm-title"></h3>
+        <span id="lm-cat"></span>
+      </div>
+      <div class="lm-scroll" id="lm-scroll" tabindex="0"></div>
+      <div class="lm-foot"><span data-en="">scroll to explore the full page</span><span data-es="">scrolleá para ver la página completa</span><span id="lm-count"></span></div>
+    </div>
+  </div>
+  <script type="application/json" id="landing-data" set:html={JSON.stringify(MODAL_DATA)} />
+
   <div id="toast" role="status" aria-live="polite" style="position:fixed;left:50%;bottom:24px;z-index:50;width:min(460px,calc(100vw - 32px));transform:translate(-50%,16px);opacity:0;pointer-events:none;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1);border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:0 20px 60px rgba(0,0,0,.45);overflow:hidden;font-family:'Martian Mono',monospace">
     <div style="display:flex;justify-content:space-between;gap:10px;padding:9px 14px;border-bottom:1px solid var(--line);font-size:10px;text-transform:uppercase;color:var(--mute)"><span>theme.ts</span><span id="toast-tag" style="color:var(--acc)"></span></div>
     <div style="padding:14px;display:flex;gap:10px;font-size:13px;line-height:1.6;color:var(--fg)"><span style="color:var(--acc)">$</span><span id="toast-msg"></span></div>
@@ -502,11 +568,92 @@ const EMAIL_URL_ES = "mailto:franespindola71@gmail.com?subject=Hablemos%20sobre%
 </div>
 </Layout>
 
+<style is:global>
+  .landing-card { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 12px; width: 100%; }
+  .landing-card:focus-visible .landing-thumb { outline: 2px solid var(--acc); outline-offset: 3px; }
+  .landing-thumb { position: relative; display: block; aspect-ratio: 4/3; border-radius: 12px; overflow: hidden; background: var(--card); border: 1px solid var(--line); transition: border-color .25s, transform .35s cubic-bezier(.2,.7,.2,1); }
+  .landing-cta { position: absolute; left: 10px; bottom: 10px; display: inline-flex; gap: 8px; align-items: center; padding: 7px 11px; border-radius: 999px; background: var(--acc); color: var(--on-acc); font: 600 10px 'Martian Mono', monospace; text-transform: uppercase; letter-spacing: .02em; opacity: 0; transform: translateY(6px); transition: opacity .25s, transform .25s; }
+  @media (hover: hover) {
+    .landing-card:hover .landing-thumb { border-color: var(--acc); transform: translateY(-3px); }
+    .landing-card:hover .landing-cta { opacity: 1; transform: none; }
+  }
+  @media (hover: none) { .landing-cta { opacity: 1; transform: none; } }
+
+  .lm { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: clamp(10px, 2.5vw, 32px); opacity: 0; transition: opacity .25s ease; }
+  .lm[hidden] { display: none; }
+  .lm.is-open { opacity: 1; }
+  .lm-backdrop { position: absolute; inset: 0; background: color-mix(in oklab, var(--bg) 78%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .lm-panel { position: relative; display: flex; flex-direction: column; width: min(1280px, 100%); height: 100%; max-height: 940px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: 0 30px 90px rgba(0,0,0,.5); overflow: hidden; font-family: 'Martian Mono', monospace; transform: translateY(18px) scale(.985); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+  .lm.is-open .lm-panel { transform: none; }
+  .lm-bar { display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 11px; color: var(--mute); background: var(--bg); }
+  .lm-dots { display: flex; gap: 6px; }
+  .lm-dots i { width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--line); }
+  .lm-dots i:first-child { background: var(--acc); border-color: var(--acc); }
+  .lm-path { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .lm-path span { color: var(--acc); }
+  .lm-tabs { display: flex; gap: 3px; margin-left: auto; padding: 3px; border: 1px solid var(--line); border-radius: 999px; }
+  .lm-tabs:empty { display: none; }
+  .lm-tab { all: unset; box-sizing: border-box; cursor: pointer; padding: 5px 11px; border-radius: 999px; font: 500 11px 'Martian Mono', monospace; color: var(--mute); transition: background .2s, color .2s; }
+  .lm-tab:hover { color: var(--fg); }
+  .lm-tab[aria-selected="true"] { background: var(--acc); color: var(--on-acc); font-weight: 600; }
+  .lm-tab:focus-visible, .lm-close:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  .lm-close { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; margin-left: auto; padding: 5px 6px 5px 11px; border: 1px solid var(--line); border-radius: 999px; font: 500 11px 'Martian Mono', monospace; color: var(--mute); transition: color .2s, border-color .2s; }
+  .lm-tabs:not(:empty) + .lm-close { margin-left: 0; }
+  .lm-close:hover { color: var(--fg); border-color: var(--acc); }
+  .lm-close kbd { padding: 2px 7px; border-radius: 999px; background: var(--line); font: 500 10px 'Martian Mono', monospace; text-transform: uppercase; }
+  .lm-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 16px; padding: 18px 22px 14px; border-bottom: 1px solid var(--line); }
+  .lm-head h3 { margin: 0; font: 600 clamp(22px, 3vw, 34px)/1 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif; letter-spacing: -.03em; color: var(--fg); }
+  .lm-head span { font-size: 11px; text-transform: uppercase; color: var(--mute); }
+  .lm-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--bg); scrollbar-width: thin; scrollbar-color: var(--acc) transparent; }
+  .lm-scroll:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; }
+  .lm-scroll img { display: block; width: 100%; height: auto; background: var(--card); }
+  .lm-scroll img + img { border-top: 1px solid var(--line); }
+  .lm-foot { display: flex; justify-content: space-between; gap: 12px; padding: 9px 16px; border-top: 1px solid var(--line); font-size: 10px; text-transform: uppercase; color: var(--mute); background: var(--bg); }
+  .lm-foot #lm-count { color: var(--acc); }
+  @media (max-width: 560px) {
+    .lm { padding: 0; }
+    .lm-panel { border-radius: 0; max-height: none; border: 0; }
+    .lm-bar { flex-wrap: wrap; gap: 8px 10px; }
+    .lm-dots { display: none; }
+    .lm-path { flex: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) { .lm, .lm-panel, .landing-thumb, .landing-cta { transition: none; } }
+
+
+  .bento { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: clamp(190px, 18vw, 250px); gap: 14px; grid-auto-flow: dense; }
+  .bento-item { min-width: 0; min-height: 0; height: 100%; }
+  .bento-item:nth-child(1) { grid-column: span 4; grid-row: span 2; }
+  .bento-item:nth-child(2), .bento-item:nth-child(3) { grid-column: span 2; }
+  .bento-item:nth-child(4) { grid-column: span 2; grid-row: span 2; }
+  .bento-item:nth-child(5), .bento-item:nth-child(6) { grid-column: span 2; }
+  .bento-item:nth-child(7) { grid-column: span 2; grid-row: span 2; }
+  .bento-item:nth-child(8) { grid-column: span 2; grid-row: span 2; }
+  .bento-item:nth-child(9) { grid-column: span 4; }
+  .bento-item:nth-child(10), .bento-item:nth-child(11) { grid-column: span 2; }
+  .bento-item:nth-child(12) { grid-column: span 6; }
+  .bento .landing-card { height: 100%; gap: 0; }
+  .bento .landing-thumb { aspect-ratio: auto; width: 100%; height: 100%; border-radius: 18px; }
+  .bento-cap { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; padding: 36px 16px 14px; background: linear-gradient(to top, rgba(0,0,0,.78), transparent); color: #fff; pointer-events: none; }
+  .bento-title { font-size: clamp(16px, 1.6vw, 20px); font-weight: 600; letter-spacing: -.02em; }
+  .bento-num { font: 10px 'Martian Mono', monospace; opacity: .7; }
+  .bento .landing-cta { left: auto; right: 10px; bottom: auto; top: 10px; }
+  @media (max-width: 900px) {
+    .bento { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 200px; }
+    .bento-item:nth-child(n) { grid-column: span 1; grid-row: span 1; }
+    .bento-item:nth-child(1), .bento-item:nth-child(5), .bento-item:nth-child(9), .bento-item:nth-child(12) { grid-column: span 2; }
+  }
+  @media (max-width: 560px) {
+    .bento { grid-template-columns: 1fr; grid-auto-rows: 240px; }
+    .bento-item:nth-child(n) { grid-column: span 1; }
+  }
+</style>
+
 <style>
   .hover-fg:hover { color: var(--fg); }
   .hover-bright:hover { color: var(--on-acc); filter: brightness(1.08); }
   .hover-acc-border:hover { border-color: var(--acc); }
   .hover-line:hover { background: color-mix(in oklab, var(--acc) 7%, transparent); }
+
 
   .pan-shot { object-position: center top; animation: pan-shot 11s ease-in-out infinite alternate; }
   @keyframes pan-shot { from { object-position: center top; } to { object-position: center bottom; } }
@@ -819,6 +966,99 @@ const EMAIL_URL_ES = "mailto:franespindola71@gmail.com?subject=Hablemos%20sobre%
     requestAnimationFrame(frame);
   })();
 
+  (function landingModal() {
+    const modal = document.getElementById('landing-modal');
+    const dataEl = document.getElementById('landing-data');
+    if (!modal || !dataEl) return;
+    type Pg = { src: string; w: number; h: number; en: string; es: string };
+    type Item = { id: string; title: string; catEn: string; catEs: string; pages: Pg[] };
+    const items: Item[] = JSON.parse(dataEl.textContent || '[]');
+    const scroller = document.getElementById('lm-scroll') as HTMLElement;
+    const tabs = document.getElementById('lm-tabs') as HTMLElement;
+    const titleEl = document.getElementById('lm-title') as HTMLElement;
+    const catEl = document.getElementById('lm-cat') as HTMLElement;
+    const pathEl = document.getElementById('lm-path') as HTMLElement;
+    const countEl = document.getElementById('lm-count') as HTMLElement;
+    let opener: HTMLElement | null = null;
+    let current: Item | null = null;
+    let page = 0;
+    let closeTimer: ReturnType<typeof setTimeout> | undefined;
+
+    function bilingual(en: string, es: string) {
+      const a = document.createElement('span'); a.setAttribute('data-en', ''); a.textContent = en;
+      const b = document.createElement('span'); b.setAttribute('data-es', ''); b.textContent = es;
+      return [a, b];
+    }
+
+    function renderPage(i: number) {
+      if (!current) return;
+      page = i;
+      scroller.replaceChildren();
+      const pg = current.pages[i];
+      const img = document.createElement('img');
+      img.src = pg.src; img.width = pg.w; img.height = pg.h;
+      img.alt = `${current.title} — ${pg.en}`;
+      img.decoding = 'async';
+      scroller.appendChild(img);
+      scroller.scrollTop = 0;
+      tabs.querySelectorAll('.lm-tab').forEach((t, k) => t.setAttribute('aria-selected', String(k === i)));
+      countEl.textContent = current.pages.length > 1 ? `${i + 1}/${current.pages.length}` : '';
+    }
+
+    function open(id: string, from: HTMLElement) {
+      const item = items.find((x) => x.id === id);
+      if (!item) return;
+      clearTimeout(closeTimer);
+      current = item; opener = from;
+      titleEl.textContent = item.title;
+      pathEl.textContent = item.id;
+      catEl.replaceChildren(...bilingual(item.catEn, item.catEs));
+      tabs.replaceChildren();
+      if (item.pages.length > 1) {
+        item.pages.forEach((pg, i) => {
+          const t = document.createElement('button');
+          t.type = 'button'; t.className = 'lm-tab'; t.setAttribute('role', 'tab');
+          t.append(...bilingual(pg.en, pg.es));
+          t.addEventListener('click', () => renderPage(i));
+          tabs.appendChild(t);
+        });
+      }
+      renderPage(0);
+      modal!.hidden = false;
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => { modal!.classList.add('is-open'); scroller.focus({ preventScroll: true }); });
+    }
+
+    function close() {
+      if (modal!.hidden) return;
+      modal!.classList.remove('is-open');
+      document.body.style.overflow = '';
+      closeTimer = setTimeout(() => { modal!.hidden = true; scroller.replaceChildren(); }, 260);
+      opener?.focus({ preventScroll: true });
+    }
+
+    document.querySelectorAll<HTMLElement>('[data-landing]').forEach((el) => {
+      el.addEventListener('click', () => open(el.dataset.landing!, el));
+    });
+    modal.querySelectorAll('[data-lm-close]').forEach((el) => el.addEventListener('click', close));
+
+    document.addEventListener('keydown', (e) => {
+      if (modal!.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (current && current.pages.length > 1 && (e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !(e.target as HTMLElement).closest('input,textarea')) {
+        const n = current.pages.length;
+        renderPage((page + (e.key === 'ArrowRight' ? 1 : n - 1)) % n);
+      }
+      if (e.key === 'Tab') {
+        const f = Array.from(modal!.querySelectorAll<HTMLElement>('button, [tabindex="0"]')).filter((x) => x.offsetParent !== null);
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+  })();
+
   // WORK SHOWCASE — sidebar picks + autoplay progress + hover pause
   (function workShowcase() {
     const showcase = document.getElementById('work-showcase'); if (!showcase) return;
@@ -898,7 +1138,7 @@ const EMAIL_URL_ES = "mailto:franespindola71@gmail.com?subject=Hablemos%20sobre%
         });
         dots.forEach((dot, i) => {
           dot.style.width = i === cur ? '18px' : '5px';
-          dot.style.background = i === cur ? 'var(--acc)' : 'var(--line)';
+          dot.style.background = i === cur ? 'var(--acc)' : 'rgba(255,255,255,.45)';
         });
         if (badge) badge.textContent = `${cur + 1}/3`;
       });

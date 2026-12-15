@@ -13,6 +13,7 @@ interface Props {
   imageAlt?: string;
   jsonLdExtra?: object[];
   faviconDir?: string;
+  themes?: boolean;
 }
 
 const {
@@ -25,6 +26,7 @@ const {
   imageWidth = 1920,
   imageHeight = 819,
   imageAlt = "YSC — Francisco Espindola",
+  themes = false,
 } = Astro.props;
 
 const siteURL = Astro.site ?? new URL(Astro.url.href);
@@ -63,7 +65,7 @@ const jsonLd = JSON.stringify({
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-themable={themes ? "" : undefined}>
   <head>
     <meta charset="UTF-8" />
     <script is:inline>
@@ -76,6 +78,11 @@ const jsonLd = JSON.stringify({
           }
           if (localStorage.getItem('ysc-theme') === 'light') {
             document.documentElement.setAttribute('data-theme', 'light');
+          }
+          if (document.documentElement.hasAttribute('data-themable')) {
+            var mode = localStorage.getItem('ysc-theme') === 'light' ? 'light' : 'dark';
+            var pal = localStorage.getItem('ysc-palette-' + mode);
+            if (pal && /^[a-z]+$/.test(pal)) document.documentElement.setAttribute('data-palette', pal);
           }
           if (localStorage.getItem('ysc-lang') === 'es') {
             document.documentElement.setAttribute('data-lang', 'es');
@@ -206,6 +213,31 @@ const jsonLd = JSON.stringify({
           var t = e.target;
           if (t && t.closest && t.closest('.lang-switch button')) store(CHOSEN, '1');
         });
+
+        {
+          var IMG_SEL = 'img, picture, video, .landing-thumb, .lm-scroll, .carousel-slide';
+          var guard = function (e) {
+            var t = e.target;
+            if (t && t.closest && t.closest(IMG_SEL)) e.preventDefault();
+          };
+          document.addEventListener('contextmenu', guard);
+          document.addEventListener('dragstart', guard);
+          document.addEventListener('selectstart', function (e) {
+            var t = e.target;
+            if (t && t.nodeType === 1 && t.tagName === 'IMG') e.preventDefault();
+          });
+          var lock = function (img) { img.setAttribute('draggable', 'false'); };
+          document.querySelectorAll('img').forEach(lock);
+          new MutationObserver(function (muts) {
+            muts.forEach(function (m) {
+              m.addedNodes.forEach(function (n) {
+                if (n.nodeType !== 1) return;
+                if (n.tagName === 'IMG') lock(n);
+                else if (n.querySelectorAll) n.querySelectorAll('img').forEach(lock);
+              });
+            });
+          }).observe(document.body, { childList: true, subtree: true });
+        }
 
         new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-lang'] });
         sync();

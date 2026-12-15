@@ -1,0 +1,94 @@
+---
+const GROUPS = [
+  {
+    mode: "dark",
+    items: [
+      { id: "lime", en: "Lime", es: "Lima", bg: "#0a0b0a", a: "oklch(0.88 0.19 125)", b: "oklch(0.78 0.12 250)" },
+      { id: "violet", en: "Violet", es: "Violeta", bg: "#0b0a10", a: "oklch(0.78 0.15 295)", b: "oklch(0.8 0.12 200)" },
+      { id: "ember", en: "Ember", es: "Brasa", bg: "#0f0a08", a: "oklch(0.78 0.16 55)", b: "oklch(0.74 0.14 20)" },
+    ],
+  },
+  {
+    mode: "light",
+    items: [
+      { id: "sage", en: "Sage", es: "Salvia", bg: "#f2f3ef", a: "oklch(0.58 0.17 135)", b: "oklch(0.52 0.15 255)" },
+      { id: "rose", en: "Rose", es: "Rosa", bg: "#f6f0ee", a: "oklch(0.56 0.19 10)", b: "oklch(0.5 0.14 300)" },
+      { id: "sky", en: "Sky", es: "Cielo", bg: "#eef3f7", a: "oklch(0.55 0.17 255)", b: "oklch(0.58 0.14 175)" },
+    ],
+  },
+];
+---
+
+<div class="tp" id="tp">
+  <button type="button" class="tp-btn" id="tp-btn" aria-haspopup="true" aria-expanded="false">
+    <span class="tp-dot"></span><span data-en="">palette</span><span data-es="">paleta</span>
+  </button>
+  <div class="tp-menu" id="tp-menu" role="menu">
+    <div class="tp-inner">
+      <div class="tp-head"><span data-en="">Palette</span><span data-es="">Paleta</span><span>◐</span></div>
+      {GROUPS.map((g) => (
+        <div class="tp-group" data-mode={g.mode} role="radiogroup">
+          {g.items.map((it) => (
+            <button type="button" class="tp-opt" role="radio" aria-checked="false" data-palette={it.id} data-mode={g.mode} style={`--sw-bg:${it.bg};--sw-a:${it.a};--sw-b:${it.b}`}>
+              <span class="tp-swatch"><i></i><i></i></span>
+              <span class="tp-name"><span data-en="">{it.en}</span><span data-es="">{it.es}</span></span>
+              <span class="tp-check">✓</span>
+            </button>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script>
+  const root = document.documentElement;
+  const DEFAULTS: Record<string, string> = { dark: 'lime', light: 'sage' };
+  const wrap = document.getElementById('tp');
+  const btn = document.getElementById('tp-btn');
+
+  function mode() { return root.dataset.theme === 'light' ? 'light' : 'dark'; }
+
+  function saved(m: string) {
+    try { return localStorage.getItem('ysc-palette-' + m); } catch (e) { return null; }
+  }
+
+  function sync() {
+    const m = mode();
+    const valid = Array.from(document.querySelectorAll<HTMLElement>(`.tp-opt[data-mode="${m}"]`)).map((o) => o.dataset.palette);
+    let p = saved(m);
+    if (!p || !valid.includes(p)) p = DEFAULTS[m];
+    root.dataset.palette = p;
+    document.querySelectorAll<HTMLElement>('.tp-opt').forEach((o) => {
+      o.setAttribute('aria-checked', o.dataset.mode === m && o.dataset.palette === p ? 'true' : 'false');
+    });
+  }
+
+  function close() {
+    wrap?.classList.remove('is-open');
+    btn?.setAttribute('aria-expanded', 'false');
+  }
+
+  btn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = wrap!.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+
+  document.querySelectorAll<HTMLElement>('.tp-opt').forEach((o) => {
+    o.addEventListener('click', () => {
+      try { localStorage.setItem('ysc-palette-' + o.dataset.mode, o.dataset.palette!); } catch (e) {}
+      sync();
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (wrap && !wrap.contains(e.target as Node)) close();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && wrap?.classList.contains('is-open')) { close(); (btn as HTMLElement | null)?.focus(); }
+  });
+
+  new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  sync();
+</script>

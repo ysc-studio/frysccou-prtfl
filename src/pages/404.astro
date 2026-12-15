@@ -1,17 +1,12 @@
 ---
 import Layout from "../layouts/Layout.astro";
-
-const BG = "#0E0E0E";
-const FG = "#FFFFFF";
-const MUTED = "rgba(255,255,255,.58)";
-const FAINT = "rgba(255,255,255,.34)";
-const LINE = "rgba(255,255,255,.1)";
-const ACCENT = "#554070";
+import ThemePicker from "../components/ThemePicker.astro";
 ---
 
-<Layout title="404 — Francisco Espindola" description="Page not found.">
-  <div class="root" style={`background:${BG}; color:${FG}; min-height:100vh; font-family:'Inter',sans-serif;`}>
+<Layout themes title="404 — Francisco Espindola" description="Page not found.">
+  <div class="root" style="background:var(--bg); color:var(--fg); min-height:100vh; font-family:'Inter',sans-serif;">
     <div class="dot-grid" aria-hidden="true"></div>
+    <div style="position:fixed;top:16px;right:16px;z-index:5;font-family:'Martian Mono',monospace;font-size:11px;text-transform:uppercase"><ThemePicker /></div>
 
     <div class="wrap">
       <span class="corner corner-tl" aria-hidden="true">+</span>
@@ -36,7 +31,7 @@ const ACCENT = "#554070";
 
   const LANG_KEY = 'site-lang';
   let storedLang = 'en';
-  try { storedLang = localStorage.getItem(LANG_KEY) || 'en'; } catch {}
+  try { storedLang = localStorage.getItem('ysc-lang') || localStorage.getItem(LANG_KEY) || 'en'; } catch {}
 
   if (storedLang === 'es') {
     document.documentElement.lang = 'es';
@@ -47,12 +42,12 @@ const ACCENT = "#554070";
   }
 </script>
 
-<style define:vars={{ accent: ACCENT, muted: MUTED, faint: FAINT, line: LINE }}>
-  .root { --accent: var(--accent); position: relative; overflow: hidden; display: flex; align-items: center; }
+<style>
+  .root { --accent: var(--acc); --muted: var(--mute); --faint: color-mix(in oklab, var(--fg) 34%, transparent); position: relative; overflow: hidden; display: flex; align-items: center; }
 
   .dot-grid {
     position: fixed; inset: 0; z-index: 0; pointer-events: none;
-    background-image: radial-gradient(rgba(255,255,255,.09) 1px, transparent 1px);
+    background-image: radial-gradient(color-mix(in oklab, var(--fg) 9%, transparent) 1px, transparent 1px);
     background-size: 24px 24px;
     background-position: 18px 18px;
     mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 40%, transparent 92%);
@@ -81,7 +76,7 @@ const ACCENT = "#554070";
 
   .back-link {
     display: inline-flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px;
-    letter-spacing: .06em; text-transform: uppercase; color: #fff; text-decoration: none;
+    letter-spacing: .06em; text-transform: uppercase; color: var(--fg); text-decoration: none;
     border: 1px solid var(--line); padding: 12px 20px; transition: border-color .2s ease;
   }
   .back-link:hover { border-color: var(--accent); }

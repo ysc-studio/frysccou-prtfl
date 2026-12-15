@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import LangSwitch from "../components/LangSwitch.astro";
+import ThemePicker from "../components/ThemePicker.astro";
 
 const EXPERIENCE = [
   {
@@ -96,7 +97,7 @@ const Ls = makeCounter();
 const Ll = makeCounter();
 ---
 
-<Layout title="Resume — Francisco Espindola · Full Stack Engineer" description="Francisco Espindola's resume, rendered as code — experience, education and skills.">
+<Layout themes title="Resume — Francisco Espindola · Full Stack Engineer" description="Francisco Espindola's resume, rendered as code — experience, education and skills.">
 <div style="min-height:100vh;background:var(--bg);color:var(--fg);transition:background .35s,color .35s;overflow-x:clip">
 
   <header style="position:sticky;top:0;z-index:30;background:color-mix(in oklab,var(--bg) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)">
@@ -111,6 +112,7 @@ const Ll = makeCounter();
         <a href="#skills" style="text-decoration:none;color:var(--mute)">./skills</a>
         <a href="/" style="text-decoration:none;color:var(--mute)">cd ~ ↑</a>
         <button id="theme-toggle" type="button" aria-label="Toggle theme" class="hover-fg" style="all:unset;cursor:pointer;padding:6px 9px;border:1px solid var(--line);border-radius:6px;color:var(--mute)">◐ dark</button>
+        <ThemePicker />
       </nav>
       <LangSwitch />
       <button id="mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false" style="all:unset;cursor:pointer;display:none;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid var(--line);border-radius:7px;color:var(--mute);font-size:15px">☰</button>
