@@ -1,0 +1,154 @@
+---
+import { Image } from "astro:assets";
+import lilaLogo from "../assets/software/logo.png";
+import lilaVideos from "../assets/software/lila-videos.png";
+import lilaImages from "../assets/software/lila-images.png";
+
+const SOFTWARE = [
+  {
+    id: "lila",
+    name: "Lila",
+    logo: lilaLogo,
+    taglineEn: "Download video and music. Shrink your images.",
+    taglineEs: "Descargá videos y música. Achicá tus imágenes.",
+    descEn: "Paste a YouTube link and keep the video or just the audio, playlists included. Then drop a whole batch of images to convert and compress them, losslessly if you want. A small Windows app with no ads and no shady sites.",
+    descEs: "Pegás un link de YouTube y te quedás con el video o solo el audio, playlists incluidas. Después arrastrás un lote de imágenes para convertirlas y comprimirlas, sin pérdida si querés. Una app chiquita para Windows, sin publicidad ni páginas raras.",
+    features: [
+      { labelEn: "Video", labelEs: "Video", value: "MP4 · MKV · WEBM · MOV" },
+      { labelEn: "Audio", labelEs: "Audio", value: "MP3 · WAV · FLAC · M4A · OPUS · OGG · AAC" },
+      { labelEn: "Images", labelEs: "Imágenes", value: "WebP · AVIF · PNG" },
+    ],
+    shots: [
+      { img: lilaVideos, en: "Download", es: "Descargar", altEn: "Lila download screen with a field to paste a YouTube link" },
+      { img: lilaImages, en: "Images", es: "Imágenes", altEn: "Lila image converter with format and quality options" },
+    ],
+    installer: "https://github.com/ysc-studio/Lila/releases/latest/download/lila-setup.exe",
+    portable: "https://github.com/ysc-studio/Lila/releases/latest/download/lila.exe",
+    releases: "https://github.com/ysc-studio/Lila/releases",
+  },
+];
+---
+
+<section id="software" class="sw">
+  <div data-reveal="" class="sw-label"><span class="sw-num">02</span><span><span data-en="">Software</span><span data-es="">Software</span></span><span class="sw-rule"></span><span>~/software</span></div>
+  <h2 data-reveal="" class="sw-title"><span data-en="">Tools you can download.</span><span data-es="">Herramientas para descargar.</span></h2>
+  <p data-reveal="" class="sw-sign"><span data-en="">made by me</span><span data-es="">hecho por mí</span> <span class="sw-heart" aria-hidden="true">&lt;3</span></p>
+
+  <div class="sw-grid">
+    {SOFTWARE.map((app) => (
+      <article data-reveal="" class="sw-card" data-software={app.id}>
+        <div class="sw-stage">
+          <div class="sw-tabs" role="group" aria-label={app.name}>
+            {app.shots.map((shot, i) => (
+              <button type="button" data-sw-tab={i} aria-pressed={i === 0 ? "true" : "false"}><span data-en="">{shot.en}</span><span data-es="">{shot.es}</span></button>
+            ))}
+          </div>
+          <div class="sw-window">
+            {app.shots.map((shot, i) => (
+              <div class:list={["sw-shot", { "is-on": i === 0 }]} data-sw-shot={i}>
+                <Image src={shot.img} alt={shot.altEn} width={931} height={1004} />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="sw-body">
+          <div class="sw-head">
+            <Image src={app.logo} alt="" width={128} height={128} class="sw-logo" />
+            <div>
+              <h3>{app.name}</h3>
+              <p class="sw-meta">Windows 10 / 11 · <span data-en="">Free</span><span data-es="">Gratis</span> · Beta</p>
+            </div>
+          </div>
+          <p class="sw-tagline"><span data-en="">{app.taglineEn}</span><span data-es="">{app.taglineEs}</span></p>
+          <p class="sw-desc"><span data-en="">{app.descEn}</span><span data-es="">{app.descEs}</span></p>
+          <dl class="sw-specs">
+            {app.features.map((f) => (
+              <div>
+                <dt><span data-en="">{f.labelEn}</span><span data-es="">{f.labelEs}</span></dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <div class="sw-actions">
+            <a href={app.installer} class="sw-btn sw-btn-main"><span data-en="">Download installer</span><span data-es="">Descargar instalador</span><span aria-hidden="true">↓</span></a>
+            <a href={app.portable} class="sw-btn">Portable .exe <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="sw-note">
+            <a href={app.releases} target="_blank" rel="noopener"><span data-en="">All versions on GitHub</span><span data-es="">Todas las versiones en GitHub</span> ↗</a>
+            <span data-en="">Only download content you own or have permission to.</span><span data-es="">Descargá solo contenido propio o con permiso.</span>
+          </p>
+        </div>
+      </article>
+    ))}
+
+    {SOFTWARE.length < 2 && (
+      <div data-reveal="" class="sw-next">
+        <span class="sw-next-mark" aria-hidden="true">+</span>
+        <p class="sw-next-title"><span data-en="">Another one is on the way.</span><span data-es="">Viene otro en camino.</span></p>
+        <p class="sw-next-sub"><span data-en="">Still in the workshop.</span><span data-es="">Todavía está en el taller.</span></p>
+      </div>
+    )}
+  </div>
+</section>
+
+<style is:global>
+  .sw { padding-bottom: clamp(72px, 10vw, 128px); }
+  .sw-label { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; font: 400 11px 'Martian Mono', monospace; text-transform: uppercase; color: var(--mute); }
+  .sw-num { color: var(--acc); }
+  .sw-rule { flex: 1; height: 1px; background: var(--line); }
+  .sw-title { margin: 0 0 12px; font-size: clamp(36px, 5.6vw, 76px); line-height: 1; font-weight: 600; letter-spacing: -.035em; }
+  .sw-sign { margin: 0 0 clamp(32px, 5vw, 56px); font: 400 14px 'Martian Mono', monospace; color: var(--mute); }
+  .sw-heart { color: var(--acc); }
+  .sw-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 20px; align-items: stretch; }
+  .sw-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: 20px; background: var(--card); overflow: hidden; }
+  .sw-stage { position: relative; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 18px clamp(16px, 3vw, 32px) 0; background: radial-gradient(120% 90% at 50% 110%, color-mix(in oklab, #b58cf2 34%, transparent), transparent 70%), var(--bg); }
+  .sw-stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 150px; z-index: 1; pointer-events: none; background: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--card) 55%, transparent) 55%, var(--card)); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); -webkit-mask-image: linear-gradient(to bottom, transparent, #000 60%); mask-image: linear-gradient(to bottom, transparent, #000 60%); }
+  .sw-tabs { display: flex; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
+  .sw-tabs button { all: unset; box-sizing: border-box; cursor: pointer; padding: 6px 13px; border-radius: 999px; font: 500 11px 'Martian Mono', monospace; color: var(--mute); transition: background .2s, color .2s; }
+  .sw-tabs button[aria-pressed="true"] { background: var(--acc); color: var(--on-acc); font-weight: 600; }
+  .sw-tabs button:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  .sw-window { position: relative; width: 100%; aspect-ratio: 931 / 700; border: 1px solid rgba(236, 233, 244, .14); border-bottom: 0; border-radius: 12px 12px 0 0; overflow: hidden; background: #121114; box-shadow: 0 -10px 50px rgba(0, 0, 0, .28); -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 96%); mask-image: linear-gradient(to bottom, #000 45%, transparent 96%); }
+  .sw-shot { position: absolute; inset: 0; opacity: 0; transition: opacity .4s ease; }
+  .sw-shot.is-on { opacity: 1; }
+  .sw-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .sw-body { position: relative; z-index: 2; display: flex; flex: 1; flex-direction: column; gap: 18px; padding: 4px clamp(22px, 3vw, 34px) clamp(22px, 3vw, 34px); }
+  .sw-head { display: flex; align-items: center; gap: 16px; }
+  .sw-logo { flex: none; width: 64px; height: 64px; }
+  .sw-head h3 { margin: 0; font-size: clamp(34px, 4vw, 48px); line-height: 1; font-weight: 600; letter-spacing: -.035em; }
+  .sw-meta { margin: 6px 0 0; font: 400 10px 'Martian Mono', monospace; text-transform: uppercase; color: var(--mute); }
+  .sw-tagline { margin: 0; font-size: 21px; font-weight: 600; line-height: 1.3; letter-spacing: -.015em; }
+  .sw-desc { margin: 0; font-size: 16px; line-height: 1.6; color: var(--mute); text-wrap: pretty; }
+  .sw-specs { display: flex; flex-direction: column; margin: 0; font: 400 11px/1.6 'Martian Mono', monospace; }
+  .sw-specs div { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); }
+  .sw-specs dt { color: var(--acc); text-transform: uppercase; }
+  .sw-specs dd { margin: 0; color: var(--mute); }
+  .sw-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+  .sw a.sw-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--fg); text-decoration: none; font: 500 12px 'Martian Mono', monospace; text-transform: uppercase; transition: border-color .2s, filter .2s; }
+  .sw a.sw-btn:hover { border-color: var(--acc); }
+  .sw a.sw-btn-main { background: var(--acc); border-color: var(--acc); color: var(--on-acc); }
+  .sw a.sw-btn-main:hover { filter: brightness(1.08); }
+  .sw-note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin: 0; font: 400 10px/1.6 'Martian Mono', monospace; color: var(--mute); }
+  .sw-next { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 260px; padding: 32px; border: 1px dashed color-mix(in oklab, var(--fg) 22%, transparent); border-radius: 20px; text-align: center; }
+  .sw-next-mark { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; margin-bottom: 8px; border: 1px solid var(--line); border-radius: 14px; color: var(--acc); font: 400 24px 'Martian Mono', monospace; }
+  .sw-next-title { margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -.02em; }
+  .sw-next-sub { margin: 0; font: 400 11px 'Martian Mono', monospace; color: var(--mute); }
+  @media (max-width: 560px) {
+    .sw a.sw-btn { flex: 1 1 100%; }
+    .sw-specs div { grid-template-columns: 1fr; gap: 2px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .sw-shot { transition: none; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-software]").forEach((card) => {
+    const tabs = card.querySelectorAll<HTMLButtonElement>("[data-sw-tab]");
+    const shots = card.querySelectorAll<HTMLElement>("[data-sw-shot]");
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => t.setAttribute("aria-pressed", String(t === tab)));
+        shots.forEach((s) => s.classList.toggle("is-on", s.dataset.swShot === tab.dataset.swTab));
+      });
+    });
+  });
+</script>

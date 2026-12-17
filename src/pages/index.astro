@@ -3,6 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import LangSwitch from "../components/LangSwitch.astro";
 import ThemePicker from "../components/ThemePicker.astro";
 import ShotCarousel from "../components/ShotCarousel.astro";
+import Software from "../components/Software.astro";
 import { Image, getImage } from "astro:assets";
 import { PenLine, Copy } from "lucide-astro";
 
@@ -186,6 +187,7 @@ const EMAIL_URL_ES = "mailto:franespindola71@gmail.com?subject=Hablemos%20sobre%
       <div class="hdr-right">
       <nav id="site-nav" style="display:flex;align-items:center;gap:clamp(10px,2.4vw,24px);flex-wrap:wrap;justify-content:flex-end">
         <a href="#work" style="text-decoration:none;color:var(--mute)">./<span data-en="">work</span><span data-es="">proyectos</span></a>
+        <a href="#software" style="text-decoration:none;color:var(--mute)">./software</a>
         <a href="#log" style="text-decoration:none;color:var(--mute)">./log</a>
         <a href="#contact" style="text-decoration:none;color:var(--mute)">./<span data-en="">contact</span><span data-es="">contacto</span></a>
         <a href="/resume" style="text-decoration:none;color:var(--mute)">./resume</a>
@@ -361,8 +363,10 @@ const EMAIL_URL_ES = "mailto:franespindola71@gmail.com?subject=Hablemos%20sobre%
       </div>
     </section>
 
+    <Software />
+
     <section style="padding-bottom:clamp(72px,10vw,128px)">
-      <div data-reveal="" style="display:flex;align-items:center;gap:14px;margin-bottom:20px;font-family:'Martian Mono',monospace;font-size:11px;text-transform:uppercase;color:var(--mute)"><span style="color:var(--acc)">02</span><span><span data-en="">More work</span><span data-es="">Más trabajos</span></span><span style="flex:1;height:1px;background:var(--line)"></span><span>~/work/more</span></div>
+      <div data-reveal="" style="display:flex;align-items:center;gap:14px;margin-bottom:20px;font-family:'Martian Mono',monospace;font-size:11px;text-transform:uppercase;color:var(--mute)"><span style="color:var(--acc)">03</span><span><span data-en="">More work</span><span data-es="">Más trabajos</span></span><span style="flex:1;height:1px;background:var(--line)"></span><span>~/work/more</span></div>
       <h2 data-reveal="" style="margin:0 0 clamp(32px,5vw,56px);font-size:clamp(36px,5.6vw,76px);line-height:1;font-weight:600;letter-spacing:-.035em"><span data-en="">More from the studio.</span><span data-es="">Más del estudio.</span></h2>
       <div class="bento">
         {MORE_WORK_FULL.map(({ id, title, num, pages }) => (
@@ -400,7 +404,7 @@ const EMAIL_URL_ES = "mailto:franespindola71@gmail.com?subject=Hablemos%20sobre%
     </section>
 
     <section id="log" style="padding-bottom:clamp(72px,10vw,128px)">
-      <div data-reveal="" style="display:flex;align-items:center;gap:14px;margin-bottom:20px;font-family:'Martian Mono',monospace;font-size:11px;text-transform:uppercase;color:var(--mute)"><span style="color:var(--acc)">03</span><span><span data-en="">Experience &amp; education</span><span data-es="">Experiencia y educación</span></span><span style="flex:1;height:1px;background:var(--line)"></span><span>git log</span></div>
+      <div data-reveal="" style="display:flex;align-items:center;gap:14px;margin-bottom:20px;font-family:'Martian Mono',monospace;font-size:11px;text-transform:uppercase;color:var(--mute)"><span style="color:var(--acc)">04</span><span><span data-en="">Experience &amp; education</span><span data-es="">Experiencia y educación</span></span><span style="flex:1;height:1px;background:var(--line)"></span><span>git log</span></div>
       <h2 data-reveal="" style="margin:0 0 18px;font-size:clamp(36px,5.6vw,76px);line-height:1;font-weight:600;letter-spacing:-.035em"><span data-en="">The commit history.</span><span data-es="">El historial de commits.</span></h2>
       <div data-reveal="" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-bottom:28px;font-family:'Martian Mono',monospace;font-size:11px;color:var(--mute)">
         <span><span style="color:var(--acc)">$</span> git log --graph --filter=<span id="log-filter-label">all</span></span>
@@ -476,7 +480,7 @@ const EMAIL_URL_ES = "mailto:franespindola71@gmail.com?subject=Hablemos%20sobre%
           <div style="position:relative"><span style="position:absolute;left:11px;top:0;height:28px;width:2px;background:var(--acc)"></span><span style="position:absolute;left:5px;top:22px;width:14px;height:14px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 5px color-mix(in oklab,var(--acc) 20%,transparent)"></span></div>
           <div style="padding:18px 0 22px;display:flex;flex-direction:column;gap:8px">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:'Martian Mono',monospace;font-size:11px;color:var(--mute)"><span style="color:var(--acc)">3a7e910</span><span style="padding:2px 7px;border-radius:4px;border:1px solid var(--acc);color:var(--acc)">origin/studio</span><span style="padding:2px 7px;border-radius:4px;border:1px solid var(--line)">init</span><span style="flex:1"></span><span><span data-en="">Aug 2024 — Present</span><span data-es="">Ago 2024 — Actual</span></span></div>
-            <div style="font-size:clamp(20px,2.2vw,26px);font-weight:600;letter-spacing:-.02em">YSC <span style="font-weight:400;color:var(--mute)">· <span data-en="">Full Stack Engineer &amp; Content Creator</span><span data-es="">Full Stack Engineer y Creador de Contenido</span></span></div>
+            <div style="font-size:clamp(20px,2.2vw,26px);font-weight:600;letter-spacing:-.02em">YSC <span style="font-weight:400;color:var(--mute)">· <span data-en="">Full Stack Engineer | Independent Software Developer</span><span data-es="">Full Stack Engineer | Desarrollador de Software Independiente</span></span></div>
             <div style="font-size:15px;line-height:1.55;color:var(--mute);max-width:70ch"><span data-en="">Independent developer building functional, well-structured digital solutions and creating tech content.</span><span data-es="">Desarrollador independiente construyendo soluciones digitales funcionales y creando contenido tech.</span></div>
           </div>
         </div>
@@ -484,7 +488,7 @@ const EMAIL_URL_ES = "mailto:franespindola71@gmail.com?subject=Hablemos%20sobre%
     </section>
 
     <section style="padding-bottom:clamp(72px,10vw,128px)">
-      <div data-reveal="" style="display:flex;align-items:center;gap:14px;margin-bottom:20px;font-family:'Martian Mono',monospace;font-size:11px;text-transform:uppercase;color:var(--mute)"><span style="color:var(--acc)">04</span><span><span data-en="">Knowledge</span><span data-es="">Conocimientos</span></span><span style="flex:1;height:1px;background:var(--line)"></span><span>stack.ts</span></div>
+      <div data-reveal="" style="display:flex;align-items:center;gap:14px;margin-bottom:20px;font-family:'Martian Mono',monospace;font-size:11px;text-transform:uppercase;color:var(--mute)"><span style="color:var(--acc)">05</span><span><span data-en="">Knowledge</span><span data-es="">Conocimientos</span></span><span style="flex:1;height:1px;background:var(--line)"></span><span>stack.ts</span></div>
       <h2 data-reveal="" style="margin:0 0 clamp(28px,4vw,44px);font-size:clamp(36px,5.6vw,76px);line-height:1;font-weight:600;letter-spacing:-.035em"><span data-en="">The toolbox.</span><span data-es="">La caja de herramientas.</span></h2>
       <div data-reveal="" style="border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden">
         <div style="display:flex;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);font-family:'Martian Mono',monospace;font-size:10px;text-transform:uppercase;color:var(--mute)"><span>src/stack.ts</span><span>TypeScript</span></div>
