@@ -2,8 +2,8 @@
 import Layout from "../layouts/Layout.astro";
 import LangSwitch from "../components/LangSwitch.astro";
 import ThemePicker from "../components/ThemePicker.astro";
-import ShotCarousel from "../components/ShotCarousel.astro";
 import Software from "../components/Software.astro";
+import Rift from "../components/Rift.astro";
 import { Image, getImage } from "astro:assets";
 import { PenLine, Copy } from "lucide-astro";
 
@@ -177,6 +177,7 @@ const EMAIL_URL_ES = "mailto:franespindola71@gmail.com?subject=Hablemos%20sobre%
 ---
 
 <Layout themes>
+<link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Patrick+Hand&family=Space+Grotesk:wght@500;700&family=Manrope:wght@600;800&family=Space+Mono:wght@700&family=Fraunces:opsz,wght@9..144,600&display=swap" />
 <div style="min-height:100vh;background:var(--bg);color:var(--fg);transition:background .35s,color .35s;overflow-x:clip">
 
   <header style="position:sticky;top:0;z-index:30;background:color-mix(in oklab,var(--bg) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)">
@@ -185,7 +186,7 @@ const EMAIL_URL_ES = "mailto:franespindola71@gmail.com?subject=Hablemos%20sobre%
         <img src="/YSC/logo+text.png" alt="YSC" style="height:38px;width:auto;display:block" />
       </a>
       <div class="hdr-right">
-      <nav id="site-nav" style="display:flex;align-items:center;gap:clamp(10px,2.4vw,24px);flex-wrap:wrap;justify-content:flex-end">
+      <nav id="site-nav" style="display:flex;align-items:center;gap:clamp(8px,1.2vw,15px);flex-wrap:wrap;justify-content:flex-end">
         <a href="#work" style="text-decoration:none;color:var(--mute)">./<span data-en="">work</span><span data-es="">proyectos</span></a>
         <a href="#software" style="text-decoration:none;color:var(--mute)">./software</a>
         <a href="#log" style="text-decoration:none;color:var(--mute)">./log</a>
@@ -276,75 +277,7 @@ const EMAIL_URL_ES = "mailto:franespindola71@gmail.com?subject=Hablemos%20sobre%
       <div data-reveal="" style="display:flex;align-items:center;gap:14px;margin-bottom:20px;font-family:'Martian Mono',monospace;font-size:11px;text-transform:uppercase;color:var(--mute)"><span style="color:var(--acc)">01</span><span><span data-en="">Selected work</span><span data-es="">Proyectos</span></span><span style="flex:1;height:1px;background:var(--line)"></span><span>~/work</span></div>
       <h2 data-reveal="" style="margin:0 0 clamp(32px,5vw,56px);font-size:clamp(36px,5.6vw,76px);line-height:1;font-weight:600;letter-spacing:-.035em"><span data-en="">Things I've shipped.</span><span data-es="">Cosas que lancé.</span></h2>
 
-      <div id="work-showcase" style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
-        <div style="flex:1 1 280px;display:flex;flex-direction:column;gap:4px;position:sticky;top:80px">
-          {PROJECTS.map((p, i) => (
-            <button type="button" data-work-pick={i} style="all:unset;cursor:pointer;display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:12px;padding:16px 14px;border-radius:10px;transition:background .3s">
-              <span data-work-num={i} style={`font-family:'Martian Mono',monospace;font-size:11px;color:${i === 0 ? "var(--acc)" : "var(--mute)"}`}>{p.num}</span>
-              <span style={`display:flex;flex-direction:column;gap:3px${p.archived ? ";color:var(--mute)" : ""}`}><span style="font-size:19px;font-weight:600;letter-spacing:-.01em">{p.title}{p.archived && " †"}</span><span style="font-family:'Martian Mono',monospace;font-size:10px;color:var(--mute)">{p.stackShort}</span></span>
-              {p.badge ? (
-                <span style="font-family:'Martian Mono',monospace;font-size:9px;text-transform:uppercase;padding:3px 7px;border-radius:4px;background:var(--acc);color:var(--on-acc)"><span data-en="">latest</span><span data-es="">nuevo</span></span>
-              ) : p.archived ? (
-                <span style="width:7px;height:7px;border-radius:50%;border:1.5px solid var(--mute);box-sizing:border-box"></span>
-              ) : (
-                <span style="width:7px;height:7px;border-radius:50%;background:var(--acc)"></span>
-              )}
-            </button>
-          ))}
-          <div style="margin:12px 14px 0;height:2px;background:var(--line);border-radius:2px;overflow:hidden"><div id="work-progress" style="height:100%;width:0;background:var(--acc)"></div></div>
-        </div>
-
-        <div style="flex:999 1 480px;min-width:0;display:grid">
-          {PROJECTS.map((p, i) => (
-            <article data-work-article={i} style={`grid-area:1/1;display:flex;flex-direction:column;gap:18px;transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1);opacity:${i === 0 ? 1 : 0};transform:${i === 0 ? "none" : "translateY(14px)"};pointer-events:${i === 0 ? "auto" : "none"}`}>
-              {p.archived ? (
-                <div id="zatobox-media" style="position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);filter:grayscale(1)">
-                  <div data-zb-slide="0" style="position:absolute;inset:0;transition:opacity .4s ease">
-                    <Image src={p.img} alt={p.alt} width={960} height={600} style="width:100%;height:100%;object-fit:cover;display:block" />
-                  </div>
-                  <div data-zb-slide="1" style="position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .4s ease">
-                    <video style="width:100%;height:100%;object-fit:cover;display:block" poster={zatobox.src} muted loop playsinline controls preload="none">
-                      <source src={zatoboxVideo} type="video/mp4" />
-                    </video>
-                  </div>
-                  <div style="position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:999px;background:rgba(10,11,10,.72);backdrop-filter:blur(4px);z-index:2">
-                    <button type="button" data-zb-dot="0" aria-label="Screenshot" style="all:unset;cursor:pointer;font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:#eceee8;padding:2px 6px;border-radius:999px;background:oklch(0.88 0.19 125);transition:all .3s"><span data-en="">image</span><span data-es="">imagen</span></button>
-                    <button type="button" data-zb-dot="1" aria-label="Video" style="all:unset;cursor:pointer;font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:#8b8f87;padding:2px 6px;border-radius:999px;background:transparent;transition:all .3s">video</button>
-                  </div>
-                </div>
-              ) : p.shots ? (
-                <ShotCarousel shots={p.shots} width={960} interval={2600} />
-              ) : (
-                <div style="position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line)">
-                  <Image src={p.img} alt={p.alt} width={960} height={600} style="width:100%;height:100%;object-fit:cover;display:block" />
-                </div>
-              )}
-              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-family:'Martian Mono',monospace;font-size:11px;text-transform:uppercase;color:var(--mute)">
-                <span><span data-en="">{p.catEn}</span><span data-es="">{p.catEs}</span></span>
-                {p.archived ? (
-                  <span style="display:flex;align-items:center;gap:8px;text-transform:none"><span style="width:6px;height:6px;border-radius:50%;border:1.5px solid var(--mute)"></span>410 Gone · in memoriam</span>
-                ) : (
-                  <a href={p.url} target="_blank" style="display:flex;align-items:center;gap:8px;text-transform:none;text-decoration:none;color:var(--acc)"><span style="width:6px;height:6px;border-radius:50%;background:var(--acc);animation:pulse 2s infinite"></span>200 · {p.domain} ↗</a>
-                )}
-              </div>
-              <h3 style={`margin:0;font-size:clamp(34px,4.4vw,56px);line-height:1;font-weight:600;letter-spacing:-.035em${p.archived ? ";color:var(--mute)" : ""}`}>{p.title}{p.archived && <span style="font-weight:300"> †</span>}</h3>
-              <p style="margin:0;font-size:17px;line-height:1.6;color:var(--mute);max-width:62ch;text-wrap:pretty"><span data-en="">{p.descEn}</span><span data-es="">{p.descEs}</span></p>
-              {p.archived && (
-                <code style="font-family:'Martian Mono',monospace;font-size:12px;line-height:1.7;color:var(--mute)">// <span data-en="">{p.memorialEn}</span><span data-es="">{p.memorialEs}</span></code>
-              )}
-              <code style="font-family:'Martian Mono',monospace;font-size:12px;line-height:1.8;color:var(--mute)"><span style="color:var(--acc2)">stack</span> = [{p.stack.map((s, si) => <>{si > 0 && ", "}<span style="color:var(--acc)">"{s}"</span></>)}]</code>
-              {p.caseStudy && (
-                <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px">
-                  <a href={p.caseStudy} class="hover-bright" style="display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:10px;background:var(--acc);color:var(--on-acc);text-decoration:none;font-family:'Martian Mono',monospace;font-size:12px;font-weight:500;text-transform:uppercase"><span data-en="">Read case study</span><span data-es="">Ver case study</span> →</a>
-                  {p.landing && (
-                    <a href={p.landing} class="hover-acc-border" style="display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);text-decoration:none;font-family:'Martian Mono',monospace;font-size:12px;font-weight:500;text-transform:uppercase"><span data-en="">Game landing</span><span data-es="">Landing del juego</span> ↗</a>
-                  )}
-                </div>
-              )}
-            </article>
-          ))}
-        </div>
-      </div>
+      <Rift projects={PROJECTS} video={zatoboxVideo} />
     </section>
 
     <section id="contact" style="padding-bottom:clamp(72px,10vw,128px)">
@@ -661,11 +594,6 @@ const EMAIL_URL_ES = "mailto:franespindola71@gmail.com?subject=Hablemos%20sobre%
 
   .pan-shot { object-position: center top; animation: pan-shot 11s ease-in-out infinite alternate; }
   @keyframes pan-shot { from { object-position: center top; } to { object-position: center bottom; } }
-
-  @media (max-width: 760px) {
-    #work-showcase > * { flex: 1 1 100% !important; }
-    #work-showcase > div:first-child { position: static !important; top: auto !important; }
-  }
 
   .pdf-dd { position: relative; }
   .pdf-dd-menu {
@@ -1061,65 +989,6 @@ const EMAIL_URL_ES = "mailto:franespindola71@gmail.com?subject=Hablemos%20sobre%
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
     });
-  })();
-
-  // WORK SHOWCASE — sidebar picks + autoplay progress + hover pause
-  (function workShowcase() {
-    const showcase = document.getElementById('work-showcase'); if (!showcase) return;
-    const rows = Array.from(showcase.querySelectorAll('[data-work-pick]')) as HTMLElement[];
-    const articles = Array.from(showcase.querySelectorAll('[data-work-article]')) as HTMLElement[];
-    const progress = document.getElementById('work-progress');
-    const total = rows.length;
-    let active = 0, hover = false, swStart = performance.now(), swPaused = 0;
-
-    function setActive(i: number) {
-      active = i;
-      rows.forEach((row, ri) => {
-        row.style.background = ri === active ? 'var(--card)' : 'transparent';
-        const num = row.querySelector('[data-work-num]') as HTMLElement | null;
-        if (num) num.style.color = ri === active ? 'var(--acc)' : 'var(--mute)';
-      });
-      articles.forEach((art, ai) => {
-        art.style.opacity = ai === active ? '1' : '0';
-        art.style.transform = ai === active ? 'none' : `translateY(${ai < active ? -14 : 14}px)`;
-        art.style.pointerEvents = ai === active ? 'auto' : 'none';
-      });
-    }
-    setActive(0);
-
-    rows.forEach((row, i) => row.addEventListener('click', () => { swStart = performance.now(); swPaused = 0; setActive(i); }));
-    showcase.addEventListener('mouseenter', () => { hover = true; });
-    showcase.addEventListener('mouseleave', () => { hover = false; });
-
-    function frame(now: number) {
-      requestAnimationFrame(frame);
-      if (!progress) return;
-      if (!motion || hover) swStart = now - swPaused;
-      const el = now - swStart; swPaused = el;
-      const p = Math.min(1, el / 6500);
-      progress.style.width = (p * 100) + '%';
-      if (p >= 1) { swStart = now; swPaused = 0; setActive((active + 1) % total); }
-    }
-    requestAnimationFrame(frame);
-  })();
-
-  // ZATOBOX MEDIA — tiny manual-only carousel (screenshot / video), independent from the autoplay system
-  (function zatoboxMedia() {
-    const media = document.getElementById('zatobox-media'); if (!media) return;
-    const slides = Array.from(media.querySelectorAll('[data-zb-slide]')) as HTMLElement[];
-    const dots = Array.from(media.querySelectorAll('[data-zb-dot]')) as HTMLElement[];
-    function go(i: number) {
-      slides.forEach((s, si) => {
-        s.style.opacity = si === i ? '1' : '0';
-        s.style.pointerEvents = si === i ? 'auto' : 'none';
-        if (si !== i) s.querySelector('video')?.pause();
-      });
-      dots.forEach((d, di) => {
-        d.style.background = di === i ? 'oklch(0.88 0.19 125)' : 'transparent';
-        d.style.color = di === i ? '#eceee8' : '#8b8f87';
-      });
-    }
-    dots.forEach((dot, i) => dot.addEventListener('click', () => go(i)));
   })();
 
   // MORE-WORK CAROUSELS — shared tick, per-carousel manual override
