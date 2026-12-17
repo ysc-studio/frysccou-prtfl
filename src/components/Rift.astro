@@ -439,6 +439,35 @@ const seed = (i: number, m: number) => ((i * 73 + 29) % m);
         trace(pen, line);
       });
 
+      if (document.documentElement.dataset.xmas === "on") {
+        const lamps = ["#ff3b4e", "#ffd23f", "#35d07f", "#4ea8ff"];
+        lines.forEach((line, side) => {
+          const hangs = side ? -13 : 13;
+          pen.globalCompositeOperation = "source-over";
+          pen.strokeStyle = "#2f8a57";
+          pen.lineWidth = 2;
+          pen.globalAlpha = shut * 0.95;
+          trace(pen, line.map((p) => ({ x: p.x, y: p.y + hangs * 0.45 })));
+          for (let i = 1; i < line.length; i += 2) {
+            const color = lamps[(i + side) % lamps.length];
+            const glow = alive ? 0.6 + 0.4 * Math.sin(time / 260 + i * 1.9 + side) : 0.9;
+            const x = line[i].x;
+            const y = line[i].y + hangs;
+            pen.fillStyle = color;
+            pen.globalAlpha = shut * 0.3 * glow;
+            pen.beginPath();
+            pen.arc(x, y, 13, 0, Math.PI * 2);
+            pen.fill();
+            pen.globalAlpha = shut * glow;
+            pen.beginPath();
+            pen.ellipse(x, y, 4.5, 7, 0, 0, Math.PI * 2);
+            pen.fill();
+          }
+        });
+        pen.globalCompositeOperation = light ? "source-over" : "lighter";
+        pen.fillStyle = color;
+      }
+
       if (alive) {
         lines.forEach((line, side) => {
           const head = (time / (side ? 2600 : 3300) + side * 0.5) % 1;
