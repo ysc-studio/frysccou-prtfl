@@ -1,0 +1,118 @@
+---
+import { Image } from "astro:assets";
+import ShotCarousel from "./ShotCarousel.astro";
+
+interface Props {
+  projects: any[];
+  video: string;
+}
+
+const { projects, video } = Astro.props as Props;
+const last = projects.length - 1;
+const wide = (i: number) => i === 0 || (i === last && last % 2 === 1);
+---
+
+<div class="wk">
+  {projects.map((p, i) => (
+    <article class:list={["wk-card", "xm-capped", { "is-wide": wide(i), "is-flip": i === last && wide(i), "is-archived": p.archived }]} data-reveal="">
+      <div class="wk-media">
+        {p.shots ? (
+          <ShotCarousel shots={p.shots} width={960} interval={3200} />
+        ) : p.archived ? (
+          <div class="wk-frame wk-zb">
+            <div class="wk-zb-slide is-on" data-zb="0"><Image src={p.img} alt={p.alt} width={960} height={600} /></div>
+            <div class="wk-zb-slide" data-zb="1"><video poster={p.img.src} muted loop playsinline controls preload="none"><source src={video} type="video/mp4" /></video></div>
+            <div class="wk-zb-tabs">
+              <button type="button" data-zbtab="0" aria-pressed="true"><span data-en="">image</span><span data-es="">imagen</span></button>
+              <button type="button" data-zbtab="1" aria-pressed="false">video</button>
+            </div>
+          </div>
+        ) : (
+          <a class="wk-frame" href={p.caseStudy || p.url} tabindex="-1" aria-hidden="true"><Image src={p.img} alt="" width={960} height={600} /></a>
+        )}
+      </div>
+
+      <div class="wk-body">
+        <p class="wk-meta"><span class="wk-num">{p.num}</span><span data-en="">{p.catEn}</span><span data-es="">{p.catEs}</span></p>
+        <h3 class="wk-title">{p.title}{p.badge && <span class="wk-new"><span data-en="">new</span><span data-es="">nuevo</span></span>}</h3>
+        <p class="wk-desc"><span data-en="">{p.descEn}</span><span data-es="">{p.descEs}</span></p>
+        {p.archived && <p class="wk-memo"><span data-en="">{p.memorialEn}</span><span data-es="">{p.memorialEs}</span></p>}
+        <ul class="wk-stack">{p.stack.map((s: string) => <li>{s}</li>)}</ul>
+        <div class="wk-foot">
+          {p.caseStudy && <a class="wk-btn wk-btn-main" href={p.caseStudy}><span data-en="">Read case study</span><span data-es="">Ver case study</span> <span aria-hidden="true">→</span></a>}
+          {p.landing && <a class="wk-btn" href={p.landing}><span data-en="">Game landing</span><span data-es="">Landing del juego</span> <span aria-hidden="true">↗</span></a>}
+          {p.url ? (
+            <a class="wk-live" href={p.url} target="_blank" rel="noopener"><i></i>{p.domain} <span aria-hidden="true">↗</span></a>
+          ) : (
+            <span class="wk-gone"><i></i>410 Gone · in memoriam</span>
+          )}
+        </div>
+      </div>
+    </article>
+  ))}
+</div>
+
+<style is:global>
+  .wk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .wk-card { position: relative; display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: 20px; background: var(--card); overflow: hidden; transition: border-color .3s, transform .4s cubic-bezier(.2,.7,.2,1); }
+  .wk-card:hover, .wk-card:focus-within { border-color: color-mix(in oklab, var(--acc) 60%, var(--line)); transform: translateY(-3px); }
+  .wk-card.is-wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .wk-card.is-flip .wk-media { order: 2; }
+  .wk-media { min-width: 0; padding: 14px 14px 0; }
+  .wk-card.is-wide .wk-media { padding: 14px; display: flex; flex-direction: column; justify-content: center; }
+  .wk-frame { position: relative; display: block; aspect-ratio: 16 / 10; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bg); }
+  .wk-frame img, .wk-frame video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+  .wk-card:hover .wk-frame > img { transform: scale(1.03); }
+  .wk-body { display: flex; flex: 1; flex-direction: column; gap: 14px; padding: 22px clamp(20px, 2.6vw, 32px) clamp(22px, 2.6vw, 30px); }
+  .wk-card.is-wide .wk-body { justify-content: center; padding: clamp(24px, 3.4vw, 48px); }
+  .wk-meta { display: flex; align-items: center; gap: 12px; margin: 0; font: 400 11px 'Martian Mono', monospace; text-transform: uppercase; color: var(--mute); }
+  .wk-num { color: var(--acc); }
+  .wk-title { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 0; font-size: clamp(28px, 3vw, 40px); line-height: 1.05; font-weight: 600; letter-spacing: -.03em; }
+  .wk-card.is-wide .wk-title { font-size: clamp(32px, 3.6vw, 52px); }
+  .wk-new { padding: 3px 9px; border-radius: 999px; background: var(--acc); color: var(--on-acc); font: 600 10px 'Martian Mono', monospace; letter-spacing: 0; text-transform: uppercase; }
+  .wk-desc { margin: 0; font-size: 16px; line-height: 1.6; color: var(--mute); text-wrap: pretty; }
+  .wk-card:not(.is-wide) .wk-desc { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .wk-memo { margin: 0; font: 400 11px/1.7 'Martian Mono', monospace; color: var(--mute); }
+  .wk-stack { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .wk-stack li { padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; font: 500 11px 'Martian Mono', monospace; color: var(--mute); }
+  .wk-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: auto; padding-top: 6px; }
+  .wk a.wk-btn, .wk-card a.wk-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--fg); text-decoration: none; font: 500 12px 'Martian Mono', monospace; text-transform: uppercase; transition: border-color .2s, filter .2s; }
+  .wk-card a.wk-btn:hover { border-color: var(--acc); }
+  .wk-card a.wk-btn-main { background: var(--acc); border-color: var(--acc); color: var(--on-acc); }
+  .wk-card a.wk-btn-main:hover { filter: brightness(1.08); }
+  .wk-live, .wk-gone { display: inline-flex; align-items: center; gap: 8px; font: 400 11px 'Martian Mono', monospace; color: var(--mute); text-decoration: none; }
+  .wk-card a.wk-live:hover { color: var(--acc); }
+  .wk-live i, .wk-gone i { width: 6px; height: 6px; border-radius: 50%; background: var(--acc); }
+  .wk-gone i { background: transparent; border: 1.5px solid var(--mute); box-sizing: border-box; }
+  .wk-card.is-archived .wk-frame img, .wk-card.is-archived .wk-frame video { filter: grayscale(1); }
+  .wk-zb-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .4s; }
+  .wk-zb-slide.is-on { opacity: 1; visibility: visible; }
+  .wk-zb-tabs { position: absolute; z-index: 2; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: color-mix(in oklab, var(--bg) 85%, transparent); backdrop-filter: blur(6px); }
+  .wk-zb-tabs button { all: unset; cursor: pointer; padding: 4px 11px; border-radius: 999px; font: 500 10px 'Martian Mono', monospace; text-transform: uppercase; color: var(--mute); }
+  .wk-zb-tabs button[aria-pressed="true"] { background: var(--acc); color: var(--on-acc); }
+  .wk-zb-tabs button:focus-visible { outline: 2px solid var(--acc); }
+  @media (max-width: 860px) {
+    .wk { grid-template-columns: minmax(0, 1fr); }
+    .wk-card.is-wide { display: flex; }
+    .wk-card.is-flip .wk-media { order: 0; }
+    .wk-card.is-wide .wk-media { display: block; padding: 14px 14px 0; }
+    .wk-card.is-wide .wk-body { padding: 22px 20px 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .wk-card, .wk-frame img { transition: none; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".wk-zb").forEach((media) => {
+    const buttons = media.querySelectorAll<HTMLElement>("[data-zbtab]");
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+        media.querySelectorAll<HTMLElement>("[data-zb]").forEach((slide) => {
+          const on = slide.dataset.zb === button.dataset.zbtab;
+          slide.classList.toggle("is-on", on);
+          if (!on) slide.querySelector("video")?.pause();
+        });
+      });
+    });
+  });
+</script>

@@ -1,12 +1,11 @@
 ---
-import { DEFS, hat, sleigh, tree } from "../lib/xmasArt";
+import { DEFS, sleigh, tree } from "../lib/xmasArt";
 
-const hatUri = `url("data:image/svg+xml,${encodeURIComponent(hat(true).replace('width="100%" height="100%"', 'width="72" height="60"'))}")`;
 ---
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" set:html={DEFS} />
 
-<div class="xm" data-xm style={`--xm-hat:${hatUri}`}>
+<div class="xm" data-xm>
   <canvas class="xm-snow" data-xm-snow aria-hidden="true"></canvas>
 
   <div class="xm-santa" data-xm-santa aria-hidden="true" set:html={sleigh()} />
@@ -72,8 +71,6 @@ const hatUri = `url("data:image/svg+xml,${encodeURIComponent(hat(true).replace('
   .xm-santa svg { display: block; }
   @media (max-width: 560px) { .xm-santa svg { width: 240px; height: 80px; } }
 
-  html[data-xmas="on"] .rf-giant { position: relative; }
-  html[data-xmas="on"] .rf-giant::after { content: ""; position: absolute; left: -.2em; top: .02em; width: .42em; height: .35em; transform: rotate(-24deg); background: var(--xm-hat-art) center / contain no-repeat; text-shadow: none; pointer-events: none; }
 
   html[data-motion="off"] .xm-snow, html[data-motion="off"] .xm-santa { display: none; }
   html[data-motion="off"] .xm *, html[data-motion="off"] [data-xm-deco], html[data-motion="off"] [data-xm-deco] * { animation: none !important; }
@@ -104,8 +101,6 @@ const hatUri = `url("data:image/svg+xml,${encodeURIComponent(hat(true).replace('
     root.dataset.xmas = read() === "off" ? "off" : "on";
 
     const COLORS = ["#ff3b4e", "#ffd23f", "#35d07f", "#4ea8ff"];
-    const art = host.style.getPropertyValue("--xm-hat");
-    root.style.setProperty("--xm-hat-art", art);
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const moving = () => (root.dataset.motion ? root.dataset.motion !== "off" : !reduced.matches);
     const on = () => root.dataset.xmas === "on";
