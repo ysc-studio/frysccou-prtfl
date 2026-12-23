@@ -1,0 +1,21 @@
+---
+import { Image } from "astro:assets";
+import { WALL } from "../../data/services/wall";
+---
+
+<div class="wall" aria-hidden="true">
+  {WALL.map((column, i) => (
+    <div class="column" style={`--time:${52 + i * 9}s;--way:${i === 1 ? "reverse" : "normal"}`}>
+      {[...column, ...column].map((img) => (
+        <Image src={img} alt="" width={720} height={480} loading="eager" />
+      ))}
+    </div>
+  ))}
+</div>
+
+<style>
+  .wall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 20px; transform: rotate(-9deg); }
+  .column { display: flex; flex-direction: column; animation: roll var(--time) linear infinite; animation-direction: var(--way); }
+  .column :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; margin-bottom: 20px; object-fit: cover; object-position: top; border-radius: 14px; }
+  @keyframes roll { to { transform: translateY(-50%); } }
+</style>

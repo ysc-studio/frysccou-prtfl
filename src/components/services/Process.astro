@@ -1,0 +1,41 @@
+---
+import { Image } from "astro:assets";
+import T from "../T.astro";
+import profile from "../../assets/profile.jpg";
+import { STEPS } from "../../data/services/process";
+---
+
+<section class="sv-sec sv-wrap" aria-labelledby="sv-how">
+  <div class="head">
+    <Image src={profile} alt="Francisco Espindola" width={240} height={240} />
+    <div>
+      <h2 id="sv-how"><T en="You talk to the person who builds it." es="Hablás con la persona que lo construye." /></h2>
+      <p class="sv-lead"><T en="I'm Francisco, a Full Stack Engineer from Buenos Aires." es="Soy Francisco, Full Stack Engineer de Buenos Aires." /></p>
+    </div>
+  </div>
+  <ol>
+    {STEPS.map((step, i) => (
+      <li>
+        <b aria-hidden="true">{i + 1}</b>
+        <h3><T en={step.title.en} es={step.title.es} /></h3>
+        <p><T en={step.text.en} es={step.text.es} /></p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .head { display: flex; align-items: center; gap: 36px; }
+  .head :global(img) { flex: none; width: 120px; height: 120px; border: 2px solid var(--acc); border-radius: 50%; object-fit: cover; }
+  .head .sv-lead { margin-top: 10px; }
+  ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 72px !important; }
+  li { position: relative; padding-top: 32px; border-top: 1px solid var(--line); }
+  li::before { content: ""; position: absolute; top: -2px; left: 0; width: 72px; height: 3px; background: var(--acc); }
+  li b { color: var(--acc); font-size: 14px; }
+  h3 { margin-block: 8px !important; }
+  li p { color: var(--mute); font-size: 15px; }
+  @media (max-width: 760px) {
+    .head { flex-direction: column; align-items: flex-start; }
+    ol { grid-template-columns: minmax(0, 1fr); margin-top: 48px !important; }
+  }
+</style>

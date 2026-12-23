@@ -1,0 +1,30 @@
+---
+import T from "../T.astro";
+import { FAQ } from "../../data/services/faq";
+---
+
+<section class="sv-sec sv-wrap" aria-labelledby="sv-faq">
+  <h2 id="sv-faq"><T en="Before you write to me." es="Antes de escribirme." /></h2>
+  <div>
+    {FAQ.map((item) => (
+      <details>
+        <summary><T en={item.q.en} es={item.q.es} /></summary>
+        <p><T en={item.a.en} es={item.a.es} /></p>
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  section { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: start; gap: 40px; }
+  details { border-top: 1px solid var(--line); }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 24px; font-size: 18px; font-weight: 600; list-style: none; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--acc); font-size: 26px; font-weight: 400; line-height: 1; }
+  details[open] summary::after { content: "−"; }
+  details p { padding-bottom: 24px !important; color: var(--mute); }
+  @media (max-width: 860px) {
+    section { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

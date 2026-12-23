@@ -1,0 +1,26 @@
+---
+import T from "../T.astro";
+import Wall from "./Wall.astro";
+import { EMAIL, whatsapp } from "../../data/services/contact";
+---
+
+<section id="contact" aria-labelledby="sv-end">
+  <div class="back"><Wall /></div>
+  <div class="sv-wrap front">
+    <h2 id="sv-end"><T en="Your business could be up there." es="Tu negocio podría estar ahí." /></h2>
+    <p class="sv-lead"><T en="Tell me what you do and I'll send you a quote." es="Contame qué hacés y te paso un presupuesto." /></p>
+    <a class="sv-btn" href={whatsapp("Hi Francisco! I'd like a quote. My business is: ")} target="_blank" rel="noopener" data-en="">Write on WhatsApp</a>
+    <a class="sv-btn" href={whatsapp("¡Hola Francisco! Quiero un presupuesto. Mi negocio es: ")} target="_blank" rel="noopener" data-es="">Escribir por WhatsApp</a>
+    <a class="sv-link" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+  </div>
+</section>
+
+<style>
+  section { position: relative; isolation: isolate; overflow: hidden; min-height: 680px; display: flex; align-items: center; text-align: center; }
+  .back { position: absolute; z-index: -2; left: -10%; top: -260px; width: 120%; opacity: .5; }
+  section::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(56% 62% at 50% 50%, var(--bg) 45%, rgba(10, 11, 10, .55)), linear-gradient(var(--bg), rgba(10, 11, 10, 0) 22%, rgba(10, 11, 10, 0) 78%, var(--bg)); }
+  .front { display: flex; flex-direction: column; align-items: center; }
+  h2 { max-width: 16ch; font-size: clamp(38px, 5.6vw, 76px) !important; }
+  .sv-btn { margin-top: 36px; }
+  .sv-link { margin-top: 18px; font-size: 15px; }
+</style>

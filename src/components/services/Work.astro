@@ -1,0 +1,40 @@
+---
+import { Image } from "astro:assets";
+import T from "../T.astro";
+import { WORK } from "../../data/services/work";
+---
+
+<section id="work" class="sv-sec sv-wrap" aria-labelledby="sv-work">
+  <h2 id="sv-work"><T en="Work you can open." es="Trabajos que podés abrir." /></h2>
+  <p class="sv-lead"><T en="Real projects, built from start to finish. Go in and try them." es="Proyectos reales, hechos de principio a fin. Entrá y probalos." /></p>
+  <ul>
+    {WORK.map((work) => (
+      <li>
+        <figure><Image src={work.img} alt={work.name} width={1400} height={875} /></figure>
+        <div>
+          <h3>{work.name}</h3>
+          <span class="kind"><T en={work.kind.en} es={work.kind.es} /></span>
+          <p><T en={work.text.en} es={work.text.es} /></p>
+          {work.url && <a class="sv-link" href={work.url} target="_blank" rel="noopener"><T en="Open it" es="Abrirlo" /><span class="sv-sr"> {work.name}</span> ↗</a>}
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  ul { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 64px 28px; margin-top: 64px !important; }
+  li { grid-column: span 5; display: flex; flex-direction: column; gap: 18px; }
+  li:nth-child(4n + 1), li:nth-child(4n) { grid-column: span 7; }
+  figure { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+  figure :global(img) { display: block; width: 100%; height: 400px; object-fit: cover; object-position: top; transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
+  li:hover figure :global(img) { transform: scale(1.04); }
+  h3 { display: inline; margin-right: 12px !important; }
+  .kind { color: var(--acc); font-size: 14px; }
+  p { margin-block: 6px 2px !important; color: var(--mute); font-size: 15px; }
+  @media (max-width: 860px) {
+    ul { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+    li, li:nth-child(4n + 1), li:nth-child(4n) { grid-column: auto; }
+    figure :global(img) { height: auto; aspect-ratio: 16 / 10; }
+  }
+</style>

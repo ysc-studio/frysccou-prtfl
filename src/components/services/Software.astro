@@ -1,0 +1,51 @@
+---
+import { Image } from "astro:assets";
+import T from "../T.astro";
+import { NEEDS } from "../../data/services/software";
+import { WORK } from "../../data/services/work";
+import { whatsapp } from "../../data/services/contact";
+
+const shots = [WORK[2], WORK[4], WORK[3]];
+---
+
+<section id="software" class="sv-sec" aria-labelledby="sv-soft">
+  <div class="sv-wrap split">
+    <div>
+      <h2 id="sv-soft"><T en="Need software? I build that too." es="¿Necesitás software? También lo hago." /></h2>
+      <p class="sv-lead"><T en="What do you need to get in order? Tap it and tell me." es="¿Qué necesitás ordenar? Tocalo y contame." /></p>
+      <ul>
+        {NEEDS.map((need) => (
+          <li>
+            <a href={whatsapp(`Hi Francisco! I need software. About: ${need.name.en}.`)} target="_blank" rel="noopener" data-en=""><b>{need.name.en}</b><span>{need.text.en}</span><i aria-hidden="true">→</i></a>
+            <a href={whatsapp(`¡Hola Francisco! Necesito un software. Tema: ${need.name.es}.`)} target="_blank" rel="noopener" data-es=""><b>{need.name.es}</b><span>{need.text.es}</span><i aria-hidden="true">→</i></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="stack" aria-hidden="true">
+      {shots.map((shot) => <Image src={shot.img} alt="" width={900} height={563} />)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 6vw, 96px); }
+  ul { margin-top: 36px !important; }
+  li { border-top: 1px solid var(--line); }
+  li:last-child { border-bottom: 1px solid var(--line); }
+  a { display: grid; grid-template-columns: 1fr auto; gap: 2px 20px; align-items: center; padding: 18px 0; text-decoration: none; }
+  a b { font-size: 19px; font-weight: 600; }
+  a span { color: var(--mute); font-size: 14px; }
+  a i { grid-column: 2; grid-row: 1 / span 2; color: var(--acc); font-style: normal; font-size: 22px; transition: transform .2s; }
+  a:hover b { color: var(--acc); }
+  a:hover i { transform: translateX(6px); }
+  .stack { position: relative; height: 560px; transform: rotate(-6deg); }
+  .stack :global(img) { position: absolute; width: 78%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 30px 70px rgba(0, 0, 0, .65); }
+  .stack :global(img:nth-child(1)) { top: 0; right: 0; }
+  .stack :global(img:nth-child(2)) { top: 32%; left: 0; }
+  .stack :global(img:nth-child(3)) { bottom: 0; right: 4%; }
+  @media (max-width: 900px) {
+    .split { grid-template-columns: minmax(0, 1fr); }
+    .stack { height: 62vw; }
+  }
+</style>

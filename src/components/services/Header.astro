@@ -1,0 +1,36 @@
+---
+import { Image } from "astro:assets";
+import LangSwitch from "../LangSwitch.astro";
+import T from "../T.astro";
+import profile from "../../assets/profile.jpg";
+import { whatsapp } from "../../data/services/contact";
+---
+
+<a class="skip" href="#main"><T en="Skip to content" es="Saltar al contenido" /></a>
+<header class="sv-wrap">
+  <p><Image src={profile} alt="" width={80} height={80} />Francisco Espindola</p>
+  <div>
+    <LangSwitch />
+    <a class="sv-btn quote" href={whatsapp("Hi Francisco! I'd like a quote.")} target="_blank" rel="noopener" data-en="">Ask for a quote</a>
+    <a class="sv-btn quote" href={whatsapp("¡Hola Francisco! Quiero pedir un presupuesto.")} target="_blank" rel="noopener" data-es="">Pedir presupuesto</a>
+  </div>
+</header>
+
+<style>
+  header { position: absolute; inset: 0 0 auto; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 22px; }
+  p { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; }
+  p :global(img) { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+  div { display: flex; align-items: center; gap: 14px; }
+  .sv-wrap .quote { min-height: 46px; padding: 10px 20px; font-size: 14px; }
+  .skip { position: absolute; left: 12px; top: -90px; z-index: 60; padding: 12px 18px; background: var(--acc); color: var(--on-acc); }
+  .skip:focus { top: 12px; }
+  @media (max-width: 640px) {
+    .sv-wrap .quote { display: none; }
+    p { font-size: 13px; }
+  }
+</style>
+
+<script>
+  import { bindLangSwitch } from "../../lib/services/lang";
+  bindLangSwitch();
+</script>

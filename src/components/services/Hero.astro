@@ -1,0 +1,59 @@
+---
+import T from "../T.astro";
+import Wall from "./Wall.astro";
+import { FACTS } from "../../data/services/facts";
+---
+
+<section aria-labelledby="sv-h1">
+  <div class="back"><Wall /></div>
+  <div class="fade"></div>
+  <div class="sv-wrap front">
+    <div class="copy">
+      <h1 id="sv-h1"><T en="See what I can do for your business." es="Mirá lo que puedo hacer por tu negocio." /></h1>
+      <p class="sv-lead"><T en="Websites and custom software. Pick a style you like and we'll make it yours." es="Páginas web y software a medida. Elegí un estilo que te guste y lo adaptamos a lo tuyo." /></p>
+      <div class="actions">
+        <a class="sv-btn" href="#contact"><T en="Ask for a quote" es="Pedir presupuesto" /></a>
+        <a class="sv-btn sv-btn-ghost" href="#work"><T en="Explore the work" es="Explorar trabajos" /></a>
+      </div>
+    </div>
+    <ul>
+      {FACTS.map((fact) => (
+        <li><b><T en={fact.title.en} es={fact.title.es} /></b><span><T en={fact.text.en} es={fact.text.es} /></span></li>
+      ))}
+    </ul>
+  </div>
+  <button type="button" data-pause aria-pressed="false">
+    <span class="on" aria-hidden="true">❚❚</span><span class="off" aria-hidden="true">▶</span>
+    <span class="sv-sr"><T en="Pause animation" es="Pausar animación" /></span>
+  </button>
+</section>
+
+<style>
+  section { position: relative; isolation: isolate; overflow: hidden; min-height: clamp(720px, 100svh, 900px); display: flex; }
+  .back { position: absolute; z-index: -2; left: 40%; top: -180px; width: max(1100px, 80vw); }
+  .fade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--bg) 36%, rgba(10, 11, 10, .84) 47%, rgba(10, 11, 10, 0) 68%), linear-gradient(0deg, var(--bg), rgba(10, 11, 10, 0) 18%); }
+  .front { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding-top: 170px; padding-bottom: 48px; }
+  .copy { max-width: 620px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px; }
+  ul { display: flex; flex-wrap: wrap; gap: 18px 48px; }
+  li { display: flex; flex-direction: column; font-size: 14px; color: var(--mute); }
+  li b { color: var(--fg); font-size: 16px; font-weight: 600; }
+  button { position: absolute; right: 20px; bottom: 20px; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--bg); color: var(--fg); font-size: 12px; cursor: pointer; }
+  .off, button[aria-pressed="true"] .on { display: none; }
+  button[aria-pressed="true"] .off { display: inline; }
+  @media (max-width: 900px) {
+    section { flex-direction: column; min-height: 0; }
+    .back { position: relative; order: 2; left: -30%; top: 0; width: 170%; height: 380px; overflow: hidden; margin-bottom: -20px; }
+    .fade { display: none; }
+    .front { padding-top: 120px; padding-bottom: 40px; gap: 32px; }
+    ul { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    button { display: none; }
+  }
+</style>
+
+<script>
+  import { initWall } from "../../lib/services/wall";
+  document.querySelectorAll<HTMLButtonElement>("[data-pause]").forEach(initWall);
+</script>
