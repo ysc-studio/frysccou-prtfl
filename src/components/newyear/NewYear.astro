@@ -1,0 +1,23 @@
+---
+import { DEFS } from "../../lib/newyear/art/defs";
+import Greeting from "./Greeting.astro";
+import Hud from "./Hud.astro";
+import Rocket from "./Rocket.astro";
+import "../../styles/newyear/layer.css";
+import "../../styles/newyear/hud.css";
+import "../../styles/newyear/decor.css";
+---
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" set:html={DEFS} />
+
+<div class="ny" data-ny>
+  <canvas class="ny-canvas" data-ny-canvas aria-hidden="true"></canvas>
+  <Rocket />
+  <Greeting />
+  <Hud />
+</div>
+
+<script>
+  import { initNewYear } from "../../lib/newyear";
+  initNewYear();
+</script>

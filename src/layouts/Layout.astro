@@ -1,5 +1,5 @@
 ---
-import Xmas from '../components/Xmas.astro';
+import NewYear from '../components/newyear/NewYear.astro';
 import "../styles/globals.css";
 import Analytics from "@vercel/analytics/astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
@@ -148,7 +148,7 @@ const jsonLd = JSON.stringify({
   </head>
   <body>
     <slot />
-    {festive && <Xmas />}
+    {festive && <NewYear />}
     <script is:inline>
       (function () {
         var root = document.documentElement;
