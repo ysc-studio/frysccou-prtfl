@@ -14,7 +14,7 @@ const wide = (i: number) => i === 0 || (i === last && last % 2 === 1);
 
 <div class="wk">
   {projects.map((p, i) => (
-    <article class:list={["wk-card", "ny-capped", { "is-wide": wide(i), "is-flip": i === last && wide(i), "is-archived": p.archived }]} data-reveal="">
+    <article class:list={["wk-card", { "is-wide": wide(i), "is-flip": i === last && wide(i), "is-archived": p.archived }]} data-reveal="">
       <div class="wk-media">
         {p.shots ? (
           <ShotCarousel shots={p.shots} width={960} interval={3200} />

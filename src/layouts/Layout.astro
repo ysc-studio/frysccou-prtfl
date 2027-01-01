@@ -1,5 +1,4 @@
 ---
-import NewYear from '../components/newyear/NewYear.astro';
 import "../styles/globals.css";
 import Analytics from "@vercel/analytics/astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
@@ -15,7 +14,6 @@ interface Props {
   jsonLdExtra?: object[];
   faviconDir?: string;
   themes?: boolean;
-  festive?: boolean;
 }
 
 const {
@@ -29,7 +27,6 @@ const {
   imageHeight = 819,
   imageAlt = "YSC — Francisco Espindola",
   themes = false,
-  festive = true,
 } = Astro.props;
 
 const siteURL = Astro.site ?? new URL(Astro.url.href);
@@ -148,7 +145,6 @@ const jsonLd = JSON.stringify({
   </head>
   <body>
     <slot />
-    {festive && <NewYear />}
     <script is:inline>
       (function () {
         var root = document.documentElement;
