@@ -41,7 +41,7 @@ Live at [ysc.com.ar](https://ysc.com.ar). My personal site: portfolio and resume
 - **📂 Case studies (`/work/*`):** write-ups for Laizy, TikLiveTTS, Tokenit, ZatoBox and ConSentido Cognitivo.
 - **✍️ Sign PDF (`/sign`):** draw or type a signature, add text and dates, place them on the page and export, all client-side.
 - **📎 Edit PDF (`/edit-pdf`):** reorder, rotate, merge, split and insert image pages into a PDF, entirely in the browser.
-- **🎮 Laizy (`/laizy`):** a standalone landing page for a game I built, plus `/laizy/play`, which proxies into the game's Cloudflare Worker.
+- **🎮 Laizy (`/laizy`):** a standalone landing page for a game I built.
 - **🧢 `/cap`:** a short link that redirects (302) to my cap in the Roblox catalog.
 
 ### 🎨 Across the site
@@ -115,7 +115,7 @@ src/
 - **📂 Case studies (`/work/*`):** artículos sobre Laizy, TikLiveTTS, Tokenit, ZatoBox y ConSentido Cognitivo.
 - **✍️ Firmar PDF (`/sign`):** dibujá o escribí tu firma, agregá textos y fechas, ubicalos en la página y exportá, todo del lado del cliente.
 - **📎 Editar PDF (`/edit-pdf`):** reordená, rotá, combiná, dividí e insertá páginas de imagen en un PDF, directo en el navegador.
-- **🎮 Laizy (`/laizy`):** landing independiente de un juego que desarrollé, más `/laizy/play`, que proxea hacia el Cloudflare Worker del juego.
+- **🎮 Laizy (`/laizy`):** landing independiente de un juego que desarrollé.
 - **🧢 `/cap`:** link corto que redirige (302) a mi gorra en el catálogo de Roblox.
 
 ### 🎨 En todo el sitio
