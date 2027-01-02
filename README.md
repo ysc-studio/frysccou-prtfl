@@ -7,7 +7,7 @@
 
 > **"I believe the web deserves craftsmanship, not just code. That's why I don't just develop — I engineer every detail, from interface design to system architecture."**
 
-Live at [ysc.com.ar](https://ysc.com.ar). My personal site: portfolio and resume, my own software, a services landing page for businesses, and two small PDF tools, all bilingual (EN/ES).
+Live at [ysc.com.ar](https://ysc.com.ar). My personal site: portfolio and resume, my own software, and two small PDF tools, all bilingual (EN/ES).
 
 ---
 
@@ -36,7 +36,6 @@ Live at [ysc.com.ar](https://ysc.com.ar). My personal site: portfolio and resume
 
 - **💎 Portfolio home (`/`):** featured projects in a card grid (Laizy, TikLiveTTS, Tokenit, ZatoBox, ConSentido Cognitivo), my software, side builds and landing pages, experience, skills, a live Buenos Aires clock and contact by WhatsApp or email.
 - **📦 Software:** downloads for my own apps, starting with [Lila](https://github.com/ysc-studio/Lila/releases), a video/music downloader and image compressor for Windows.
-- **🛍️ Services (`/services`):** a landing page for businesses that need a website or custom software. It has its own look and no portfolio navigation.
 - **📄 Resume (`/resume`):** full experience, education and skills.
 - **📂 Case studies (`/work/*`):** write-ups for Laizy, TikLiveTTS, Tokenit, ZatoBox and ConSentido Cognitivo.
 - **✍️ Sign PDF (`/sign`):** draw or type a signature, add text and dates, place them on the page and export, all client-side.
@@ -55,8 +54,7 @@ Live at [ysc.com.ar](https://ysc.com.ar). My personal site: portfolio and resume
 ```text
 src/
 ├── assets/       images used by the pages
-├── components/   shared .astro components, plus services/, sign/ and editpdf/
-├── data/         content for the services landing
+├── components/   shared .astro components, plus sign/ and editpdf/
 ├── layouts/      base layouts
 ├── lib/          client-side logic
 ├── pages/        one file per route
@@ -110,7 +108,6 @@ src/
 
 - **💎 Home del portfolio (`/`):** proyectos destacados en una grilla de tarjetas (Laizy, TikLiveTTS, Tokenit, ZatoBox, ConSentido Cognitivo), mi software, otros proyectos y landings, trayectoria, habilidades, un reloj en vivo de Buenos Aires y contacto por WhatsApp o email.
 - **📦 Software:** descargas de mis propias apps, empezando por [Lila](https://github.com/ysc-studio/Lila/releases), un descargador de video/música y compresor de imágenes para Windows.
-- **🛍️ Servicios (`/services`):** landing para negocios que necesitan una web o software a medida. Tiene su propia estética y no lleva la navegación del portfolio.
 - **📄 Currículum (`/resume`):** experiencia, educación y habilidades completas.
 - **📂 Case studies (`/work/*`):** artículos sobre Laizy, TikLiveTTS, Tokenit, ZatoBox y ConSentido Cognitivo.
 - **✍️ Firmar PDF (`/sign`):** dibujá o escribí tu firma, agregá textos y fechas, ubicalos en la página y exportá, todo del lado del cliente.
@@ -129,8 +126,7 @@ src/
 ```text
 src/
 ├── assets/       imágenes que usan las páginas
-├── components/   componentes .astro compartidos, más services/, sign/ y editpdf/
-├── data/         contenido de la landing de servicios
+├── components/   componentes .astro compartidos, más sign/ y editpdf/
 ├── layouts/      layouts base
 ├── lib/          lógica del cliente
 ├── pages/        un archivo por ruta
